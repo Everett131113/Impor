@@ -941,9 +941,9 @@ print("sum =", add(42, 8))</pre>
               </div>
               <div class="code" style="padding:14px 0;font-size:12.5px;line-height:1.95;min-height:0">
                 <div class="ln"><i>1</i><span><b class="k">def</b> compile(src) {</span></div>
-                <div class="ln"><i>2</i><span>    <b class="k">let</b> ast = parse(src)</span></div>
-                <div class="ln"><i>3</i><span>    <b class="k">let</b> opt = optimize(ast)</span></div>
-                <div class="ln"><i>4</i><span>    <b class="k">let</b> code = generate(opt)</span></div>
+                <div class="ln"><i>2</i><span>    <b class="k">var</b> ast = parse(src)</span></div>
+                <div class="ln"><i>3</i><span>    <b class="k">var</b> opt = optimize(ast)</span></div>
+                <div class="ln"><i>4</i><span>    <b class="k">var</b> code = generate(opt)</span></div>
                 <div class="ln"><i>5</i><span>    <b class="k">return</b> code</span></div>
                 <div class="ln"><i>6</i><span>}</span></div>
               </div>
@@ -1446,8 +1446,8 @@ impor run main.imp</pre>
   var samples = [
     { badge:'编译 0.001s', status:'build ok', lines:[
       '<b class="k">def</b> main() {',
-      '    <b class="k">let</b> name = <em class="s">"Impor"</em>',
-      '    <b class="k">let</b> version = <em class="n">5.17</em>',
+      '    <b class="k">var</b> name = <em class="s">"Impor"</em>',
+      '    <b class="k">var</b> version = <em class="n">5.17</em>',
       '    print(<em class="s">"hello, "</em> + name)',
       '    <b class="k">return</b> <em class="n">0</em>',
       '}'
@@ -1455,14 +1455,14 @@ impor run main.imp</pre>
     { badge:'2 个文件', status:'linked', lines:[
       '<b class="k">import</b> native64',
       '<b class="k">def</b> build(src) {',
-      '    <b class="k">let</b> ast = parse(src)',
+      '    <b class="k">var</b> ast = parse(src)',
       '    <b class="k">return</b> native64.gen(ast)',
       '}'
     ]},
     { badge:'60 fps', status:'running', lines:[
       '<b class="k">import</b> igame',
       '<b class="k">def</b> main() {',
-      '    <b class="k">let</b> w = igame.world(<em class="n">320</em>, <em class="n">240</em>)',
+      '    <b class="k">var</b> w = igame.world(<em class="n">320</em>, <em class="n">240</em>)',
       '    w.spawn(<em class="s">"player"</em>)',
       '    w.loop()   <em class="c">// 帧循环</em>',
       '}'
