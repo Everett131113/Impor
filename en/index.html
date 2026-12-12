@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impor (I++) — a programming language built from scratch</title>
+<meta name="description" content="Impor (I++) is a small programming language with its lexer, parser, semantic checker and backends all written in-house: 55 reserved words, millisecond compiles, a self-contained exe, a C ABI library and a WebAssembly backend.">
+<meta name="author" content="Everett131113">
+<meta name="theme-color" content="#0c0c10">
+<link rel="canonical" href="https://impor.js.org/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://impor.js.org/">
+<link rel="alternate" hreflang="en" href="https://impor.js.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://impor.js.org/">
+<meta property="og:title" content="Impor (I++) — a programming language built from scratch">
+<meta property="og:description" content="55 reserved words, millisecond compiles, self-contained exe, C ABI, WebAssembly. Documentation, downloads and the online playground.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://impor.js.org/en/">
+<meta property="og:image" content="https://impor-lang.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://impor-lang.netlify.app/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b6cf6'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='27' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EI%2B%2B%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0c0c10;--surface:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);--line-soft:rgba(255,255,255,.05);
+  --txt:#eceaf4;--muted:#95939f;--muted-2:#6f6d7d;--accent:#7b6cf6;--accent-2:#a99bf8;--ok:#7fd1b9;--radius:14px;
+  --sans:"Inter","Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(820px 560px at 82% -6%,rgba(123,108,246,.22),transparent 68%),
+    radial-gradient(680px 460px at 96% 34%,rgba(91,91,214,.13),transparent 70%),
+    radial-gradient(700px 420px at 4% 92%,rgba(123,108,246,.08),transparent 72%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.026) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.026) 1px,transparent 1px);
+  background-size:88px 88px;
+  mask-image:radial-gradient(1200px 780px at 50% -10%,#000 10%,transparent 72%);
+  -webkit-mask-image:radial-gradient(1200px 780px at 50% -10%,#000 10%,transparent 72%);
+}
+::selection{background:rgba(123,108,246,.38);color:#fff}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px;position:relative;z-index:1}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(12,12,16,.76);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line-soft)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 40px;height:64px;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.brand-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#7b6cf6,#5b5bd6);display:grid;place-items:center}
+.brand-mark span{width:8px;height:8px;border-radius:2px;background:#fff}
+.brand-alias{font-family:var(--mono);font-size:10px;color:var(--accent-2);border:1px solid rgba(123,108,246,.35);border-radius:5px;padding:1px 5px;margin-left:6px}
+.nav-links{display:flex;align-items:center;gap:26px;margin-left:auto}
+.nav-links a{font-size:14px;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--txt)}
+.lang{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);padding:6px 9px;border:1px solid var(--line);border-radius:8px}
+.lang:hover{color:var(--txt);border-color:rgba(123,108,246,.5)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:500;transition:.22s;white-space:nowrap}
+.btn-primary{background:linear-gradient(120deg,#7b6cf6,#5b5bd6);color:#fff}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);color:var(--txt)}
+.btn-ghost:hover{border-color:rgba(123,108,246,.5);background:rgba(123,108,246,.07)}
+.btn-sm{padding:8px 14px;font-size:13px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:84px 0 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);border:1px solid rgba(123,108,246,.28);background:rgba(123,108,246,.07);padding:6px 12px;border-radius:100px}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 8px var(--accent-2)}
+h1{font-size:clamp(34px,4.4vw,58px);line-height:1.08;letter-spacing:-.03em;font-weight:600;margin:22px 0 0}
+h1 em{font-style:normal;background:linear-gradient(100deg,#c9bffb,#8e7ef8 45%,#6662e0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin-top:20px;font-size:16px;color:var(--muted);max-width:34em;font-weight:300}
+.hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:44px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+.stat{background:#0d0d12;padding:18px 16px}
+.stat b{display:block;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.stat span{display:block;margin-top:5px;font-size:12px;color:var(--muted-2);line-height:1.45}
+
+/* code card */
+.card{background:#0d0d12;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.9)}
+.card-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11.5px;color:var(--muted-2)}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.13)}
+.card-bar span:last-child{margin-left:auto}
+pre{padding:18px 20px;font-family:var(--mono);font-size:13px;line-height:1.85;color:#c9c7d6;overflow-x:auto;white-space:pre}
+.k{color:#a99bf8}.s{color:#7fd1b9}.n{color:#e0b877}.c{color:#6f6d7d}
+.out{border-top:1px solid var(--line-soft);padding:14px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#9d9aad;background:rgba(127,209,185,.03)}
+.out b{color:var(--ok);font-weight:400}
+
+/* sections */
+.section{padding:72px 0;border-top:1px solid var(--line-soft)}
+.section h2{font-size:clamp(24px,2.6vw,34px);font-weight:600;letter-spacing:-.02em}
+.section .sub{margin-top:12px;color:var(--muted);font-size:15px;font-weight:300;max-width:44em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.feat{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;transition:.24s}
+.feat:hover{border-color:rgba(123,108,246,.3);background:rgba(123,108,246,.05)}
+.feat h3{font-size:15.5px;font-weight:500;letter-spacing:-.01em}
+.feat p{margin-top:9px;font-size:13.5px;color:var(--muted);line-height:1.75;font-weight:300}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);display:block;margin-bottom:12px}
+
+/* download rows */
+.dl{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;margin-top:32px}
+.dl-row{display:grid;grid-template-columns:1.1fr 1.5fr .7fr .9fr;gap:16px;align-items:center;background:#0d0d12;padding:16px 20px;font-size:13.5px}
+.dl-row.head{background:#0a0a0e;color:var(--muted-2);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:12px 20px}
+.dl-row b{font-weight:500}
+.dl-row .mono{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.dl-row a.btn{justify-self:end}
+
+/* eco list */
+.eco{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}
+.eco-item{display:flex;gap:12px;align-items:baseline;background:rgba(255,255,255,.025);border:1px solid var(--line-soft);border-radius:11px;padding:14px 16px;font-size:13.5px;transition:.2s}
+.eco-item:hover{border-color:rgba(123,108,246,.32)}
+.eco-item code{font-family:var(--mono);font-size:12.5px;color:var(--accent-2);white-space:nowrap}
+.eco-item span{color:var(--muted);font-size:12.5px;font-weight:300}
+
+/* cta */
+.cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 72px;padding:34px 38px;border-radius:18px;border:1px solid rgba(123,108,246,.24);background:linear-gradient(120deg,rgba(123,108,246,.14),rgba(12,12,16,.2) 60%)}
+.cta h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.cta p{margin-top:8px;color:var(--muted);font-size:13.5px;font-weight:300}
+
+/* footer */
+.foot{border-top:1px solid var(--line-soft);padding:38px 0 44px;position:relative;z-index:1}
+.foot-inner{max-width:1180px;margin:0 auto;padding:0 40px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--muted-2)}
+.foot a{color:var(--muted)}
+.foot a:hover{color:var(--txt)}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:38px;padding:52px 0 40px}
+  .grid3,.eco{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .dl-row{grid-template-columns:1fr;gap:6px}
+  .dl-row a.btn{justify-self:start}
+  .dl-row.head{display:none}
+  .cta{flex-direction:column;align-items:flex-start;padding:26px 22px}
+}
+@media (max-width:640px){
+  .wrap,.nav-inner,.foot-inner{padding:0 20px}
+  .nav-links{gap:16px}
+  .nav-links a:not(.lang){display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .hero-actions .btn{flex:1 1 auto;justify-content:center}
+  .section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/en/">
+      <span class="brand-mark"><span></span></span>
+      <span>Impor</span><span class="brand-alias">I++</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#syntax">Syntax</a>
+      <a href="#download">Download</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a class="lang" href="/" hreflang="zh-Hans">中文</a>
+      <a class="btn btn-primary btn-sm" href="#download">Get v5.17.0</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><i></i>v5.17.0 · released 2026-12-05</span>
+      <h1>A programming language<br>written <em>from scratch</em>.</h1>
+      <p class="lede">Impor (I++) owns its whole pipeline — lexer, parser, semantic checker, interpreter and two native backends. No parser generator, no borrowed runtime. 55 reserved words, millisecond compiles, and artifacts you can copy to another machine and just run.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#download">Download for Windows</a>
+        <a class="btn btn-ghost" href="https://impor-lang.netlify.app/#/run">Run in the browser →</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>55</b><span>reserved words</span></div>
+        <div class="stat"><b>40</b><span>CLI subcommands</span></div>
+        <div class="stat"><b>3</b><span>backends: interp · native · wasm</span></div>
+        <div class="stat"><b>0</b><span>runtime deps in the exe</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>hello.imp</span></div>
+<pre><span class="c"># every statement is real v5 syntax</span>
+<span class="k">print</span>(<span class="s">"hello, impor"</span>)
+
+<span class="k">var</span> i = <span class="n">0</span>
+<span class="k">while</span> i &lt; <span class="n">3</span> {
+    <span class="k">print</span>(<span class="s">"line"</span>, i)
+    i = i + <span class="n">1</span>
+}
+
+<span class="k">def</span> add(a: <span class="k">int</span>, b: <span class="k">int</span>) -&gt; <span class="k">int</span> {
+    <span class="k">return</span> a + b
+}
+<span class="k">print</span>(<span class="s">"sum ="</span>, add(<span class="n">42</span>, <span class="n">8</span>))</pre>
+      <div class="out">$ impor run hello.imp<br><b>hello, impor</b><br>line 0<br>line 1<br>line 2<br><b>sum = 50</b></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <h2>Everything is in the repository</h2>
+    <p class="sub">The compiler is a few hundred kilobytes of Python, and the native backend emits C. You can read the entire language implementation in an afternoon.</p>
+    <div class="grid3">
+      <div class="feat">
+        <span class="tag">Pipeline</span>
+        <h3>Hand-written front end</h3>
+        <p>Lexer, recursive-descent parser, semantic analysis and a typed AST — all in-tree, with diagnostics that point at line and column.</p>
+      </div>
+      <div class="feat">
+        <span class="tag">Speed</span>
+        <h3>Compiles in milliseconds</h3>
+        <p>Small grammar, no codegen framework. <code>impor build</code> on a normal program finishes before the shell redraws the prompt.</p>
+      </div>
+      <div class="feat">
+        <span class="tag">Artifacts</span>
+        <h3>Self-contained exe</h3>
+        <p>The output for Windows is a single executable with no runtime to install. Copy it to another machine and it runs.</p>
+      </div>
+      <div class="feat">
+        <span class="tag">Interop</span>
+        <h3>C ABI library</h3>
+        <p>Compile to a shared library with a stable C ABI and call it from C or C++ — or call back into C from Impor.</p>
+      </div>
+      <div class="feat">
+        <span class="tag">Web</span>
+        <h3>WebAssembly backend</h3>
+        <p>The same compiler emits WASM, which is what powers the playground on this site: your browser really executes it.</p>
+      </div>
+      <div class="feat">
+        <span class="tag">Tooling</span>
+        <h3>Lint, format, test</h3>
+        <p>A 40-subcommand CLI with <code>check</code>, <code>fmt</code>, <code>lint</code>, <code>test</code>, <code>pkg</code>, an LSP and a DAP debugger.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="syntax">
+    <h2>A small, boring syntax</h2>
+    <p class="sub">Braces or indentation, both work. Variables use <code>var</code> and are reassigned with <code>set</code>; functions use <code>def</code>. That is most of the language.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>types.imp</span></div>
+<pre><span class="k">var</span> n = <span class="n">42</span>
+<span class="k">var</span> name = <span class="s">"Impor"</span>
+<span class="k">var</span> ok = <span class="k">true</span>
+<span class="k">var</span> list = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>]
+<span class="k">set</span> n = n + <span class="n">1</span></pre>
+      </div>
+      <div class="card">
+        <div class="card-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>fn.imp</span></div>
+<pre><span class="k">def</span> add(a: <span class="k">int</span>, b: <span class="k">int</span>) -&gt; <span class="k">int</span> {
+    <span class="k">return</span> a + b
+}
+
+<span class="k">print</span>(<span class="s">"sum ="</span>, add(<span class="n">42</span>, <span class="n">8</span>))</pre>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:22px">Both snippets above were compiled by the released v5.17.0 toolchain before being published here. The Chinese site carries the full walkthrough: <a href="/#/docs" style="color:var(--accent-2)">documentation</a>.</p>
+  </section>
+
+  <section class="section" id="download">
+    <h2>Download</h2>
+    <p class="sub">Current release <b>v5.17.0</b>, published 2026-12-05. Every asset below is a real file on the release page, with checksums next to it.</p>
+    <div class="dl">
+      <div class="dl-row head"><span>Target</span><span>File</span><span>Size</span><span></span></div>
+      <div class="dl-row">
+        <b>Windows x64</b>
+        <span class="mono">Impor-5.17.0-Windows-x64.zip</span>
+        <span class="mono">79.4 MB</span>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Everett131113/impor-lang/releases/download/v5.17.0/Impor-5.17.0-Windows-x64.zip">Download</a>
+      </div>
+      <div class="dl-row">
+        <b>VS Code extension</b>
+        <span class="mono">vscode-impor-5.17.0.vsix</span>
+        <span class="mono">20.7 KB</span>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Everett131113/impor-lang/releases/download/v5.17.0/vscode-impor-5.17.0.vsix">Download</a>
+      </div>
+      <div class="dl-row">
+        <b>Downloader</b>
+        <span class="mono">Impor-Downloader.exe</span>
+        <span class="mono">14.5 KB</span>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Everett131113/impor-lang/releases/download/v5.17.0/Impor-Downloader.exe">Download</a>
+      </div>
+      <div class="dl-row">
+        <b>macOS / Linux</b>
+        <span class="mono">build from source: tools/build_posix.sh</span>
+        <span class="mono">source</span>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Everett131113/impor-lang">Open repo</a>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:20px">Prebuilt binaries are published for Windows x64 only. On macOS and Linux, clone the repository and run the POSIX build script — the toolchain is plain Python, so nothing else is required.</p>
+  </section>
+
+  <section class="section" id="ecosystem">
+    <h2>Ecosystem</h2>
+    <p class="sub">Fifteen real projects live in the <code>apps/</code> directory of the language repository — an HTTP server, a browser DOM layer, a static site generator, a SQLite report tool, a VS Code extension and more.</p>
+    <div class="eco">
+      <a class="eco-item" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_httpd"><code>impor_httpd</code><span>HTTP server written in Impor</span></a>
+      <a class="eco-item" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_httpbin"><code>impor_httpbin</code><span>request/response test endpoints</span></a>
+      <a class="eco-item" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_ui"><code>impor_ui</code><span>native UI toolkit</span></a>
+      <a class="eco-item" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_wasm_dom"><code>impor_wasm_dom</code><span>DOM bindings for the WASM backend</span></a>
+      <a class="eco-item" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_ssg"><code>impor_ssg</code><span>static site generator</span></a>
+      <a class="eco-item" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_sqlite_report"><code>impor_sqlite_report</code><span>SQLite reporting tool</span></a>
+      <a class="eco-item" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_supervise"><code>impor_supervise</code><span>process supervisor</span></a>
+      <a class="eco-item" href="https://github.com/Everett131113/impor-lang/tree/main/vscode-impor"><code>vscode-impor</code><span>editor extension (JS client)</span></a>
+    </div>
+    <p class="sub" style="margin-top:22px"><a href="/#/eco" style="color:var(--accent-2)">See all 15 projects →</a></p>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h2>Compile something in the next 30 seconds</h2>
+      <p>The playground runs real WASM produced by the released compiler — no server involved.</p>
+    </div>
+    <a class="btn btn-primary" href="https://impor-lang.netlify.app/#/run">Open playground</a>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div>Impor (I++) · MIT licensed · <a href="https://github.com/Everett131113/impor-lang">GitHub</a></div>
+    <div class="foot-links">
+      <a href="/" hreflang="zh-Hans">中文站点</a>
+      <a href="/#/docs">Documentation</a>
+      <a href="https://github.com/Everett131113/impor-lang/releases">Releases</a>
+      <a href="https://github.com/Everett131113/impor-lang/issues">Issues</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
