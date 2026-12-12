@@ -650,10 +650,75 @@ body.menu-open{overflow:hidden;}
 .run-code .c{color:#6f6d7d;}
 .run-out{margin:0;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.8;color:#d8d6e4;white-space:pre-wrap;overflow:auto;min-height:150px;max-height:360px;flex:1;}
 .run-out .dim{color:var(--muted-2);}
+.run-hint{font-size:11.5px;color:var(--muted-2);font-family:var(--mono);letter-spacing:.02em;}
 @media (max-width:860px){
   .run-grid{grid-template-columns:1fr;}
   .run-bar #runBtn{margin-left:0;width:100%;justify-content:center;}
 }
+/* 关键字速查 */
+.kw-panel{margin:8px 0 0;padding:26px 24px 22px;border:1px solid var(--line);border-radius:var(--radius);background:#0d0d12;}
+.kw-total{font-family:var(--mono);font-size:13px;color:var(--accent-2);border:1px solid rgba(123,108,246,.35);border-radius:20px;padding:2px 9px;vertical-align:middle;margin-left:8px;}
+.kw-sub{margin-top:10px;font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.75;max-width:52em;}
+.kw-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 18px;}
+.kw-bar .chips{margin:0;}
+.kw-search{flex:1 1 220px;min-width:170px;background:#0a0a0e;border:1px solid var(--line);border-radius:9px;padding:9px 13px;color:var(--txt);font-size:13px;font-family:var(--sans);}
+.kw-search:focus{outline:none;border-color:rgba(123,108,246,.55);}
+.kw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:8px;}
+.kw-item{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line-soft);border-radius:9px;
+  padding:9px 11px;font-family:var(--mono);font-size:12.5px;color:#d8d6e4;
+  cursor:pointer;transition:.18s;text-align:left;
+}
+.kw-item:hover{border-color:rgba(123,108,246,.45);color:#fff;transform:translateY(-1px);}
+.kw-item b{font-weight:400;}
+.kw-item i{width:5px;height:5px;border-radius:50%;flex:none;}
+.kw-item.ok i{background:var(--ok);}
+.kw-item.todo i{background:#e0b877;}
+.kw-item.gone i{background:var(--muted-2);}
+.kw-item.gone b{color:var(--muted-2);text-decoration:line-through;}
+.kw-note{margin-top:16px;font-size:12.5px;color:var(--muted-2);line-height:1.75;}
+.kw-empty{grid-column:1/-1;padding:18px 0;font-size:13px;color:var(--muted-2);}
+/* 首屏代码逐行入场 */
+#heroCode .ln{opacity:0;animation:lnIn .34s cubic-bezier(.22,.7,.3,1) forwards;animation-delay:calc(var(--i,0) * 55ms);}
+@keyframes lnIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.code.ready .ln{opacity:1;animation:none;}
+/* 鼠标光晕 */
+.cursor-glow{
+  position:fixed;left:0;top:0;width:560px;height:560px;border-radius:50%;z-index:0;
+  pointer-events:none;opacity:0;transition:opacity .5s ease;
+  background:radial-gradient(circle,rgba(123,108,246,.13),rgba(123,108,246,.05) 42%,transparent 66%);
+  transform:translate3d(-50%,-50%,0);will-change:transform;
+}
+.cursor-glow.on{opacity:1;}
+@media (hover:none){.cursor-glow{display:none;}}
+/* 热身小测验 */
+.quiz{margin:48px 0 0;padding:28px 26px 22px;border:1px solid var(--line);border-radius:var(--radius);background:#0d0d12;}
+.quiz-sub{margin-top:10px;font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.75;max-width:50em;}
+.quiz-list{display:grid;gap:14px;margin-top:22px;}
+.quiz-card{border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.02);}
+.quiz-q{display:flex;align-items:baseline;gap:10px;font-size:13.5px;color:var(--muted);}
+.quiz-q b{font-family:var(--mono);color:var(--accent-2);font-weight:400;}
+.quiz-code{
+  margin:12px 0 14px;padding:14px 16px;background:#08080c;border:1px solid var(--line-soft);
+  border-radius:9px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#c9c7d6;
+  white-space:pre;overflow-x:auto;
+}
+.quiz-opts{display:flex;flex-wrap:wrap;gap:8px;}
+.quiz-opt{
+  font-family:var(--mono);font-size:12.5px;color:var(--txt);background:transparent;
+  border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;transition:.18s;
+}
+.quiz-opt:hover{border-color:rgba(123,108,246,.5);background:rgba(123,108,246,.07);}
+.quiz-opt.right{border-color:rgba(127,209,185,.6);background:rgba(127,209,185,.12);color:#a7e8d6;}
+.quiz-opt.wrong{border-color:rgba(224,145,145,.55);background:rgba(224,145,145,.1);color:#e7b6b6;}
+.quiz-opt:disabled{cursor:default;}
+.quiz-why{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.75;display:none;}
+.quiz-why.show{display:block;}
+.quiz-why em{font-style:normal;color:var(--ok);}
+.quiz-why a{color:var(--accent-2);}
+.quiz-score{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;font-size:13px;color:var(--muted);}
+.quiz-score b{color:var(--txt);font-weight:500;}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important;}
   html{scroll-behavior:auto;}
@@ -665,6 +730,7 @@ body.menu-open{overflow:hidden;}
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div class="bg-grid"></div>
 <div class="bg-glow"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
 <!-- ===== 顶部导航 ===== -->
 <header class="nav">
@@ -973,11 +1039,35 @@ print("sum =", add(42, 8))</pre>
             <p class="cap"><span>运行时依赖</span></p>
           </div>
           <div class="mini-card anim" style="--d:400ms">
-            <p class="num"><span>4</span></p>
-            <p class="cap"><span>目标平台</span></p>
+            <p class="num"><span>3</span></p>
+            <p class="cap"><span>后端：解释 / 原生 / WASM</span></p>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="kw-panel anim" style="--d:120ms">
+      <div class="kw-head">
+        <div>
+          <p class="section-kicker"><span>Keyword map</span></p>
+          <h2 class="section-title">关键字速查 <span class="kw-total">69</span></h2>
+          <p class="kw-sub">清单直接来自仓库里的 <code>impor/lexer.py</code>：55 个硬关键字、7 个软关键字，外加 7 个 v4 已删除的旧写法。点任意一个复制，搜索框可以即时筛。</p>
+        </div>
+      </div>
+      <div class="kw-bar">
+        <div class="chips" id="kwChips">
+          <button class="chip on" data-kw="all">全部</button>
+          <button class="chip" data-kw="hard">硬关键字</button>
+          <button class="chip" data-kw="soft">软关键字</button>
+          <button class="chip" data-kw="gone">已删除</button>
+          <button class="chip" data-kw="todo">未实现</button>
+        </div>
+        <input class="kw-search" id="kwSearch" type="search" placeholder="搜索关键字，如 def / have / async" aria-label="搜索关键字">
+      </div>
+      <div class="kw-grid" id="kwGrid"></div>
+      <p class="kw-note">软关键字能当普通变量名用（<code>var have = 1</code> 合法），硬关键字不行。标「未实现」的那几个，词法层就拒绝，不会写了像支持。</p>
     </div>
   </div>
 </section>
@@ -996,6 +1086,7 @@ print("sum =", add(42, 8))</pre>
       <button class="chip" data-run="1"><span>fib.impor</span></button>
       <button class="chip" data-run="2"><span>float.impor</span></button>
       <button class="btn btn-primary" id="runBtn" style="margin-left:auto"><span>运行</span></button>
+      <span class="run-hint">Ctrl / ⌘ + Enter 运行 · 1 / 2 / 3 切示例</span>
     </div>
 
     <div class="run-grid anim" style="--d:180ms">
@@ -1235,6 +1326,19 @@ print("sum =", add(42, 8))</pre>
           <h4>评审</h4>
           <p>按完成度、代码质量与创意三个维度打分，01.06 公布结果。</p>
         </div>
+      </div>
+    </div>
+
+    <div class="quiz anim" id="quiz" style="--d:200ms">
+      <div class="quiz-head">
+        <p class="section-kicker"><span>Warm-up</span></p>
+        <h2 class="section-title">热身题：猜输出</h2>
+        <p class="quiz-sub">三道题的代码都是 v5.17.0 真编译跑过的。选错不扣分，点「去试用页跑」可以自己验一遍。</p>
+      </div>
+      <div class="quiz-list" id="quizList"></div>
+      <div class="quiz-score">
+        <span id="quizScore"><b>0</b> / 3 答对</span>
+        <button class="mini" id="quizReset"><span>重做</span></button>
       </div>
     </div>
 
@@ -1484,7 +1588,7 @@ impor run main.imp</pre>
   function renderSample(i){
     var s = samples[i];
     heroCode.innerHTML = s.lines.map(function(line, idx){
-      return '<div class="ln"><i>' + (idx + 1) + '</i><span>' + line + '</span></div>';
+      return '<div class="ln" style="--i:' + idx + '"><i>' + (idx + 1) + '</i><span>' + line + '</span></div>';
     }).join('');
     codeBadge.textContent = s.badge;
     codeStatus.textContent = s.status;
@@ -1503,6 +1607,177 @@ impor run main.imp</pre>
     var text = Array.prototype.map.call(lines, function(l){ return l.textContent; }).join('\n');
     copyText(text, this);
   });
+  /* 动画兜底：万一动画没跑，1.4s 后强制显示 */
+  setTimeout(function(){ heroCode.classList.add('ready'); }, 1400);
+
+  /* ========== 鼠标光晕 ========== */
+  (function(){
+    if(window.matchMedia && window.matchMedia('(hover:none)').matches){ return; }
+    var glow = document.getElementById('cursorGlow');
+    if(!glow){ return; }
+    var gx = 0, gy = 0, cx = 0, cy = 0, raf = 0, shown = false;
+    function tick(){
+      cx += (gx - cx) * 0.16;
+      cy += (gy - cy) * 0.16;
+      glow.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0) translate(-50%,-50%)';
+      if(Math.abs(gx - cx) > 0.4 || Math.abs(gy - cy) > 0.4){
+        raf = requestAnimationFrame(tick);
+      } else { raf = 0; }
+    }
+    document.addEventListener('pointermove', function(e){
+      gx = e.clientX; gy = e.clientY;
+      if(!shown){ cx = gx; cy = gy; shown = true; glow.classList.add('on'); }
+      if(!raf){ raf = requestAnimationFrame(tick); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function(){ glow.classList.remove('on'); shown = false; });
+  })();
+
+  /* ========== 关键字速查 ========== */
+  var KW_HARD = ('if else elseif while for in def var set return true false and or not ' +
+    'break continue import as try catch finally nonlocal global class new super exception ' +
+    'raise exit cls from export assert use yield with const switch elif until case default ' +
+    'nil null none interface namespace public private protected abstract override implements sealed').split(' ');
+  var KW_SOFT = ['static', 'readonly', 'this', 'have', 'async', 'await', 'defer'];
+  var KW_GONE = ['func', 'loop', 'local', 'let', 'then', 'unless', 'do'];
+  var KW_TODO = { 'final': 1, 'async': 1, 'await': 1, 'defer': 1 };
+  var KW_ALIAS = { 'elseif': 'elif', 'switch': 'match' };
+  var KW_NOTE = {
+    static: 'const 的别名', readonly: '只读字段', this: '当前实例', have: '类型判定，三后端支持（软关键字，只在比较位置生效）',
+    'final': '仍属预留，写了会报错', async: '尚未实现', await: '尚未实现', defer: '尚未实现'
+  };
+
+  var kwItems = [];
+  KW_HARD.forEach(function(k){ kwItems.push({ name: k, kind: 'hard' }); });
+  KW_SOFT.forEach(function(k){ kwItems.push({ name: k, kind: 'soft' }); });
+  KW_GONE.forEach(function(k){ kwItems.push({ name: k, kind: 'gone' }); });
+
+  function kwClass(it){
+    if(it.kind === 'gone'){ return 'gone'; }
+    if(KW_TODO[it.name]){ return 'todo'; }
+    return 'ok';
+  }
+  function kwTip(it){
+    if(it.kind === 'gone'){ return 'v4 已删除，现在写会报错'; }
+    if(KW_TODO[it.name]){ return '预留未实现：' + (KW_NOTE[it.name] || ''); }
+    if(KW_ALIAS[it.name]){ return '弃用别名，推荐写 ' + KW_ALIAS[it.name]; }
+    if(it.kind === 'soft'){ return '软关键字，可作普通标识符' + (KW_NOTE[it.name] ? '：' + KW_NOTE[it.name] : ''); }
+    return '硬关键字，不能作标识符';
+  }
+
+  var kwGrid = document.getElementById('kwGrid');
+  var kwState = { filter: 'all', q: '' };
+
+  function renderKw(){
+    var list = kwItems.filter(function(it){
+      if(kwState.filter === 'todo' && !KW_TODO[it.name]){ return false; }
+      if(kwState.filter === 'gone' && it.kind !== 'gone'){ return false; }
+      if(kwState.filter === 'soft' && it.kind !== 'soft'){ return false; }
+      if(kwState.filter === 'hard' && it.kind !== 'hard'){ return false; }
+      if(kwState.q && it.name.indexOf(kwState.q) < 0){ return false; }
+      return true;
+    });
+    if(!list.length){
+      kwGrid.innerHTML = '<p class="kw-empty">没有匹配的关键字。</p>';
+      return;
+    }
+    kwGrid.innerHTML = list.map(function(it){
+      return '<button class="kw-item ' + kwClass(it) + '" data-kw-name="' + it.name + '" title="' + kwTip(it) + '">' +
+        '<b>' + it.name + '</b><i></i></button>';
+    }).join('');
+  }
+  renderKw();
+
+  document.getElementById('kwChips').addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if(!chip){ return; }
+    kwState.filter = chip.getAttribute('data-kw');
+    Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(c){
+      c.classList.toggle('on', c === chip);
+    });
+    renderKw();
+  });
+  var kwSearch = document.getElementById('kwSearch');
+  kwSearch.addEventListener('input', function(){
+    kwState.q = this.value.trim().toLowerCase();
+    renderKw();
+  });
+  kwGrid.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-kw-name]');
+    if(!btn){ return; }
+    copyText(btn.getAttribute('data-kw-name'), null);
+    showToast('已复制 ' + btn.getAttribute('data-kw-name'));
+  });
+
+  /* ========== 热身小测验 ========== */
+  var QUIZ = [
+    {
+      code:'var i = 2\nwhile i < 5 {\n    print(i)\n    i = i + 1\n}',
+      opts:['2 3 4（每行一个）', '2 3 4 5（每行一个）', '0 1 2 3 4', '无限循环'],
+      right:0,
+      why:'循环体里先打印再自增，所以打印的是 2、3、4；i 变成 5 时条件 <code>i &lt; 5</code> 不成立，循环结束。'
+    },
+    {
+      code:'def f(n: int) -> int {\n    if n <= 1 {\n        return 1\n    }\n    return n * f(n - 1)\n}\nprint(f(4))',
+      opts:['10', '24', '4', '120'],
+      right:1,
+      why:'这是阶乘：4 × 3 × 2 × 1 = <em>24</em>。WASM 后端支持递归调用，所以这段能在试用页直接跑。'
+    },
+    {
+      code:'print("a", 1)',
+      opts:['a1', 'a 1', 'a, 1', '编译报错'],
+      right:1,
+      why:'多参数打印用<em>空格</em>分隔，不会自动加逗号：输出是 a 空格 1。'
+    }
+  ];
+  var quizList = document.getElementById('quizList');
+  var quizScoreEl = document.getElementById('quizScore');
+  var quizDone = 0, quizRight = 0;
+
+  function renderQuiz(){
+    quizDone = 0; quizRight = 0;
+    quizList.innerHTML = QUIZ.map(function(q, qi){
+      return '<div class="quiz-card">' +
+        '<p class="quiz-q"><b>Q' + (qi + 1) + '</b><span>这段代码输出什么？</span></p>' +
+        '<div class="quiz-code">' + q.code.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>' +
+        '<div class="quiz-opts">' + q.opts.map(function(o, oi){
+          return '<button class="quiz-opt" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>';
+        }).join('') + '</div>' +
+        '<p class="quiz-why" data-why="' + qi + '">' + q.why + ' <a href="#/run">去试用页跑 →</a></p>' +
+        '</div>';
+    }).join('');
+    updateScore();
+  }
+  function updateScore(){
+    quizScoreEl.innerHTML = '<b>' + quizRight + '</b> / ' + QUIZ.length + ' 答对';
+  }
+  quizList.addEventListener('click', function(e){
+    var btn = e.target.closest('.quiz-opt');
+    if(!btn){ return; }
+    var card = btn.closest('.quiz-card');
+    if(card.getAttribute('data-answered')){ return; }
+    var qi = Number(btn.getAttribute('data-q')), oi = Number(btn.getAttribute('data-o'));
+    var q = QUIZ[qi];
+    card.setAttribute('data-answered', '1');
+    quizDone++;
+    if(oi === q.right){
+      btn.classList.add('right');
+      quizRight++;
+      showToast('答对了');
+    } else {
+      btn.classList.add('wrong');
+      var rightBtn = card.querySelector('[data-o="' + q.right + '"]');
+      if(rightBtn){ rightBtn.classList.add('right'); }
+    }
+    Array.prototype.forEach.call(card.querySelectorAll('.quiz-opt'), function(b){ b.disabled = true; });
+    var why = card.querySelector('[data-why]');
+    if(why){ why.classList.add('show'); }
+    updateScore();
+  });
+  document.getElementById('quizReset').addEventListener('click', function(){
+    renderQuiz();
+    showToast('已重做');
+  });
+  renderQuiz();
 
   /* ========== 视图路由 ========== */
   var VIEWS = ['home','docs','features','run','eco','event','download'];
@@ -1700,6 +1975,15 @@ impor run main.imp</pre>
   }
   document.getElementById('runBtn').addEventListener('click', doRun);
   showRun(0);
+
+  /* 试用页键盘：Ctrl/⌘ + Enter 运行，1/2/3 切示例 */
+  document.addEventListener('keydown', function(e){
+    if(location.hash.indexOf('/run') < 0){ return; }
+    var tag = (e.target.tagName || '').toLowerCase();
+    if(tag === 'input' || tag === 'textarea' || tag === 'select'){ return; }
+    if((e.ctrlKey || e.metaKey) && (e.key === 'Enter' || e.key === 'Enter')){ e.preventDefault(); doRun(); return; }
+    if(e.key === '1' || e.key === '2' || e.key === '3'){ showRun(Number(e.key) - 1); }
+  });
 
   /* ========== 下载页 ========== */
   var REPO = 'https://github.com/Everett131113/impor-lang';
