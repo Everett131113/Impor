@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impor（I++） · 从零写起的语言</title>
-<meta name="description" content="Impor（I++）是一门从词法分析到后端全部自研的编程语言，中文关键字可用，编译只需毫秒，产出自包含的 exe 与 C ABI 动态库。">
+<meta name="description" content="Impor（I++）是一门从词法分析到后端全部自研的编程语言：55 个保留字，编译只需毫秒，产出自包含的 exe、C ABI 动态库与 WebAssembly。">
 <meta property="og:title" content="Impor（I++） · 从零写起的语言">
 <meta property="og:description" content="Impor（I++）官方站点：语言文档、生态、下载与首届挑战赛。">
 <meta property="og:type" content="website">
@@ -18,10 +18,13 @@
 <meta name="theme-color" content="#0c0c10">
 <meta name="author" content="Everett131113">
 <link rel="canonical" href="https://impor.js.org/">
+<link rel="alternate" hreflang="zh-Hans" href="https://impor.js.org/">
+<link rel="alternate" hreflang="en" href="https://impor.js.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://impor.js.org/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b6cf6'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='27' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EI%2B%2B%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Impor","alternateName":"Impor（I++）","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Impor（I++）是一门从词法分析到后端全部自研的编程语言，中文关键字可用，编译只需毫秒，产出自包含的 exe 与 C ABI 动态库。","url":"https://impor.js.org/","downloadUrl":"https://github.com/Everett131113/impor-lang/releases/latest","codeRepository":"https://github.com/Everett131113/impor-lang","softwareVersion":"5.17.0","license":"https://github.com/Everett131113/impor-lang/blob/main/LICENSE"}</script>
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Impor","alternateName":"Impor（I++）","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Impor（I++）是一门从词法分析到后端全部自研的编程语言：55 个保留字，编译只需毫秒，产出自包含的 exe、C ABI 动态库与 WebAssembly。","url":"https://impor.js.org/","downloadUrl":"https://github.com/Everett131113/impor-lang/releases/latest","codeRepository":"https://github.com/Everett131113/impor-lang","softwareVersion":"5.17.0","license":"https://github.com/Everett131113/impor-lang/blob/main/LICENSE"}</script>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* ========== 基础变量 ========== */
@@ -45,7 +48,7 @@
 html{scroll-behavior:smooth;}
 body{
   background:var(--bg);color:var(--txt);font-family:var(--sans);font-weight:400;
-  -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:transparent;
 }
 ::selection{background:rgba(123,108,246,.4);}
 /* ========== 背景层 ========== */
@@ -105,6 +108,11 @@ body{
   border:1px solid rgba(123,108,246,.34);border-radius:999px;
   padding:3px 10px;background:rgba(123,108,246,.08);
 }
+.lang-toggle{
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--muted);text-decoration:none;
+  padding:6px 9px;border:1px solid var(--line);border-radius:8px;transition:.2s;
+}
+.lang-toggle:hover{color:var(--txt);border-color:rgba(123,108,246,.5);}
 .search-btn{
   display:flex;align-items:center;gap:8px;cursor:pointer;
   border:1px solid var(--line);background:rgba(255,255,255,.03);
@@ -536,13 +544,22 @@ kbd{
   .nav-inner{gap:12px;}
   .menu-btn{display:flex;}
   .nav-links{
-    display:none;position:absolute;top:64px;left:0;right:0;
-    flex-direction:column;align-items:flex-start;gap:4px;
-    background:#0f0f14;border-bottom:1px solid var(--line);padding:12px 22px 18px;
+    display:flex;position:fixed;top:64px;left:0;right:0;bottom:0;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#0c0c10;padding:8px 22px 30px;overflow-y:auto;
+    opacity:0;transform:translateY(-10px);pointer-events:none;
+    transition:opacity .18s ease,transform .18s ease;
+    -webkit-overflow-scrolling:touch;
   }
-  .nav-links.open{display:flex;}
-  .nav-links a{padding:7px 0;font-size:15px;}
+  .nav-links.open{opacity:1;transform:none;pointer-events:auto;}
+  .nav-links a{
+    padding:17px 4px;font-size:17px;min-height:52px;display:flex;align-items:center;
+    border-bottom:1px solid var(--line-soft);
+  }
   .nav-links a.on::after{display:none;}
+  .menu-btn{min-width:42px;min-height:42px;justify-content:center;}
+  .btn{min-height:44px;}
+  .hero-actions .btn,.cta .btn{min-height:46px;}
   .nav-right .pill{display:none;}
   .search-btn kbd{display:none;}
   .hero{grid-template-columns:1fr;padding:40px 0 36px;}
@@ -569,6 +586,7 @@ kbd{
   .eco-search{min-width:100%;}
   .code{min-height:0;}
 }
+body.menu-open{overflow:hidden;}
 /* ========== 细节打磨 ========== */
 ::selection{background:rgba(123,108,246,.38);color:#fff;}
 :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:6px;}
@@ -657,6 +675,7 @@ kbd{
       <a href="#/download" data-nav="download"><span>下载</span></a>
     </nav>
     <div class="nav-right">
+      <a class="lang-toggle" href="/en/" hreflang="en" title="English">EN</a>
       <button class="search-btn" id="searchOpen">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <span>搜索</span><kbd>Ctrl K</kbd>
@@ -741,7 +760,7 @@ kbd{
 
     <div class="spec-strip anim" style="--d:320ms">
       <div class="spec-cell"><div class="spec-k">55</div><div class="spec-v">个保留字，语法尽量压到最小</div></div>
-      <div class="spec-cell"><div class="spec-k">中文关键字</div><div class="spec-v">关键字与标识符都能直接写中文</div></div>
+      <div class="spec-cell"><div class="spec-k">WASM</div><div class="spec-v">编译成 WebAssembly，浏览器里直接跑</div></div>
       <div class="spec-cell"><div class="spec-k">单文件 exe</div><div class="spec-v">产物零依赖，拷到别的机器直接跑</div></div>
       <div class="spec-cell"><div class="spec-k">C ABI</div><div class="spec-v">编译成动态库，交给 C / C++ 调用</div></div>
     </div>
@@ -784,23 +803,28 @@ impor run main.imp</pre>
         <div class="note"><span>还没下载？Windows x64 有预编译包，macOS 与 Linux 用仓库里的 tools/build_posix.sh 从源码构建。也可以直接从 Releases 页面拿全部资产。</span></div>
 
         <h2 id="docHello">第一个程序</h2>
-        <p class="doc-p">新建一个 <code>main.imp</code>，入口函数是 <code>main</code>，运行后会把字符串打印到终端。</p>
+        <p class="doc-p">新建一个 <code>main.imp</code>，顶层语句从上到下执行，运行后会把字符串打印到终端。</p>
         <div class="codeblock">
-          <div class="codeblock-bar"><span>main.imp</span><button class="mini" data-copy-text="func main() {&#10;    print(&quot;hello, world&quot;)&#10;}"><span>复制</span></button></div>
-          <pre>func main() {
-    print("hello, world")
+          <div class="codeblock-bar"><span>main.imp</span><button class="mini" data-copy-text="print(&quot;hello, world&quot;)&#10;var i = 0&#10;while i &lt; 3 {&#10;    print(&quot;line&quot;, i)&#10;    i = i + 1&#10;}"><span>复制</span></button></div>
+          <pre>print("hello, world")
+
+var i = 0
+while i &lt; 3 {
+    print("line", i)
+    i = i + 1
 }</pre>
         </div>
         <p class="doc-p">执行 <code>impor run main.imp</code>，输出 <code>hello, world</code>。整个编译加运行通常在毫秒级完成。</p>
 
         <h2 id="docTypes">变量与类型</h2>
-        <p class="doc-p">变量用 <code>let</code> 声明，类型可以由字面量推断，也可以显式标注。字符串是不可变的，集合类型默认带边界检查。</p>
+        <p class="doc-p">变量用 <code>var</code> 声明，用 <code>set</code> 重新赋值，类型可以由字面量推断，也可以显式标注。字符串是不可变的，集合类型默认带边界检查。</p>
         <div class="codeblock">
-          <div class="codeblock-bar"><span>types.imp</span><button class="mini" data-copy-text="let n = 42&#10;let name = &quot;Impor&quot;&#10;let ok = true&#10;let list = [1, 2, 3]"><span>复制</span></button></div>
-          <pre>let n = 42
-let name = "Impor"
-let ok = true
-let list = [1, 2, 3]</pre>
+          <div class="codeblock-bar"><span>types.imp</span><button class="mini" data-copy-text="var n = 42&#10;var name = &quot;Impor&quot;&#10;var ok = true&#10;var list = [1, 2, 3]&#10;set n = n + 1"><span>复制</span></button></div>
+          <pre>var n = 42
+var name = "Impor"
+var ok = true
+var list = [1, 2, 3]
+set n = n + 1</pre>
         </div>
         <table class="doctable">
           <thead><tr><th><span>类型</span></th><th><span>示例</span></th><th><span>说明</span></th></tr></thead>
@@ -815,18 +839,22 @@ let list = [1, 2, 3]</pre>
         <h2 id="docFunc">函数</h2>
         <p class="doc-p">参数与返回值都可以标注类型。函数是一等公民，可以作为参数传递，也可以直接返回。</p>
         <div class="codeblock">
-          <div class="codeblock-bar"><span>func.imp</span><button class="mini" data-copy-text="func add(a: int, b: int) -&gt; int {&#10;    return a + b&#10;}"><span>复制</span></button></div>
-          <pre>func add(a: int, b: int) -> int {
+          <div class="codeblock-bar"><span>fn.imp</span><button class="mini" data-copy-text="def add(a: int, b: int) -&gt; int {&#10;    return a + b&#10;}&#10;&#10;print(&quot;sum =&quot;, add(42, 8))"><span>复制</span></button></div>
+          <pre>def add(a: int, b: int) -&gt; int {
     return a + b
-}</pre>
+}
+
+print("sum =", add(42, 8))</pre>
         </div>
 
         <h2 id="docTool">工具链</h2>
-        <p class="doc-p">官方工具链只有四个子命令，覆盖从编译到依赖管理的全部日常操作。</p>
+        <p class="doc-p">官方工具链有 40 个子命令，覆盖编译、检查、格式化、打包与测试。常用的几条：</p>
         <ul class="doc-ul">
           <li><code>impor run</code> —— 编译并立即运行，适合本地开发</li>
           <li><code>impor build</code> —— 生成可执行文件，可指定目标平台</li>
-          <li><code>impor get</code> —— 拉取生态里的包到本地</li>
+          <li><code>impor wasm</code> —— 编译成 WebAssembly，浏览器里直接跑</li>
+          <li><code>impor fmt</code> —— 按官方风格格式化源码</li>
+          <li><code>impor pkg</code> —— 打包与依赖管理</li>
           <li><code>impor test</code> —— 跑项目内的测试文件</li>
         </ul>
 
@@ -912,7 +940,7 @@ let list = [1, 2, 3]</pre>
                 <div class="tree-item sub"><span>test</span></div>
               </div>
               <div class="code" style="padding:14px 0;font-size:12.5px;line-height:1.95;min-height:0">
-                <div class="ln"><i>1</i><span><b class="k">func</b> compile(src) {</span></div>
+                <div class="ln"><i>1</i><span><b class="k">def</b> compile(src) {</span></div>
                 <div class="ln"><i>2</i><span>    <b class="k">let</b> ast = parse(src)</span></div>
                 <div class="ln"><i>3</i><span>    <b class="k">let</b> opt = optimize(ast)</span></div>
                 <div class="ln"><i>4</i><span>    <b class="k">let</b> code = generate(opt)</span></div>
@@ -1357,6 +1385,7 @@ impor run main.imp</pre>
         <a href="#/docs"><span>文档</span></a>
         <a href="#/docs"><span>语法参考</span></a>
         <a href="https://github.com/Everett131113/impor-lang" target="_blank" rel="noopener"><span>GitHub 仓库 ↗</span></a>
+        <a href="/en/" hreflang="en"><span>English</span></a>
       </div>
       <div class="foot-col">
         <b>社区</b>
@@ -1416,7 +1445,7 @@ impor run main.imp</pre>
   /* ========== 首页代码示例切换 ========== */
   var samples = [
     { badge:'编译 0.001s', status:'build ok', lines:[
-      '<b class="k">func</b> main() {',
+      '<b class="k">def</b> main() {',
       '    <b class="k">let</b> name = <em class="s">"Impor"</em>',
       '    <b class="k">let</b> version = <em class="n">5.17</em>',
       '    print(<em class="s">"hello, "</em> + name)',
@@ -1425,14 +1454,14 @@ impor run main.imp</pre>
     ]},
     { badge:'2 个文件', status:'linked', lines:[
       '<b class="k">import</b> native64',
-      '<b class="k">func</b> build(src) {',
+      '<b class="k">def</b> build(src) {',
       '    <b class="k">let</b> ast = parse(src)',
       '    <b class="k">return</b> native64.gen(ast)',
       '}'
     ]},
     { badge:'60 fps', status:'running', lines:[
       '<b class="k">import</b> igame',
-      '<b class="k">func</b> main() {',
+      '<b class="k">def</b> main() {',
       '    <b class="k">let</b> w = igame.world(<em class="n">320</em>, <em class="n">240</em>)',
       '    w.spawn(<em class="s">"player"</em>)',
       '    w.loop()   <em class="c">// 帧循环</em>',
@@ -1497,7 +1526,7 @@ impor run main.imp</pre>
     navLinks.forEach(function(a){
       a.classList.toggle('on', a.getAttribute('data-nav') === key);
     });
-    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('navLinks').classList.remove('open'); document.body.classList.remove('menu-open');
     if(lastKey !== key){ window.scrollTo({top:0, behavior:'auto'}); }
     lastKey = key;
   }
@@ -1513,8 +1542,21 @@ impor run main.imp</pre>
   render();
 
   /* ========== 移动端菜单 ========== */
-  document.getElementById('menuBtn').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
+  var menuBtnEl = document.getElementById('menuBtn');
+  var navLinksEl = document.getElementById('navLinks');
+  function setMenu(open){
+    navLinksEl.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    menuBtnEl.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtnEl.addEventListener('click', function(){
+    setMenu(!navLinksEl.classList.contains('open'));
+  });
+  Array.prototype.forEach.call(navLinksEl.querySelectorAll('a'), function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  window.addEventListener('resize', function(){
+    if(window.innerWidth > 860 && navLinksEl.classList.contains('open')){ setMenu(false); }
   });
 
   /* ========== 功能页侧栏 ========== */
@@ -1803,7 +1845,7 @@ impor run main.imp</pre>
     { t:'第一个程序', d:'文档 · 入门', h:'#/docs', type:'文档' },
     { t:'变量与类型', d:'文档 · 语法', h:'#/docs', type:'文档' },
     { t:'函数', d:'文档 · 语法', h:'#/docs', type:'文档' },
-    { t:'工具链命令', d:'impor run / build / get / test', h:'#/docs', type:'文档' },
+    { t:'工具链命令', d:'impor run / build / wasm / fmt / test', h:'#/docs', type:'文档' },
     { t:'生态与包', d:'core / igame / native64', h:'#/eco', type:'生态' },
     { t:'下载 v5.17.0', d:'Windows x64 预编译 · VS Code 扩展 · 源码构建', h:'#/download', type:'页面' },
     { t:'首届 Impor 挑战赛', d:'12.20 开启 · 线上', h:'#/event', type:'活动' },
@@ -1885,7 +1927,7 @@ impor run main.imp</pre>
   /* Esc 收起移动端菜单 / 关闭搜索 */
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
-      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('navLinks').classList.remove('open'); document.body.classList.remove('menu-open');
     }
   });
 })();
