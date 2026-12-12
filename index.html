@@ -130,6 +130,9 @@ kbd{
   border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;
 }
 .menu-btn svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:1.6;}
+.menu-btn .i-close{display:none;}
+body.menu-open .menu-btn .i-menu{display:none;}
+body.menu-open .menu-btn .i-close{display:block;}
 /* ========== 按钮 ========== */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -544,7 +547,7 @@ kbd{
   .nav-inner{gap:12px;}
   .menu-btn{display:flex;}
   .nav-links{
-    display:flex;position:fixed;top:64px;left:0;right:0;bottom:0;
+    display:flex;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);
     flex-direction:column;align-items:stretch;gap:0;
     background:#0c0c10;padding:8px 22px 30px;overflow-y:auto;
     opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;
@@ -622,7 +625,7 @@ body.menu-open{overflow:hidden;}
   .hero-actions{width:100%;}
   .hero-actions .btn{flex:1 1 auto;justify-content:center;}
   .stats{gap:18px 20px;flex-wrap:wrap;}
-  .stats li{flex:1 1 40%;}
+  .stats li{flex:1 1 28%;}
   .spec-strip{grid-template-columns:1fr;}
   .spec-cell{padding:16px;}
   .plat-grid,.info-bar{grid-template-columns:1fr;}
@@ -630,6 +633,10 @@ body.menu-open{overflow:hidden;}
   .info-col:last-child{border-bottom:none;}
   .section{padding:44px 0;}
   .cta{padding:24px 18px;}
+  .nav-right .btn.btn-primary{display:none;}
+  .search-btn span{display:none;}
+  .search-btn{padding:8px 10px;}
+  .hero-title{font-size:36px;}
 }
 /* 在线试用 */
 .run-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
@@ -682,8 +689,9 @@ body.menu-open{overflow:hidden;}
       </button>
       <span class="pill"><span>v5.17</span></span>
       <a class="btn btn-primary btn-sm" href="#/download"><span>下载</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="菜单">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button class="menu-btn" id="menuBtn" aria-label="菜单" aria-expanded="false">
+        <svg class="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
   </div>
@@ -698,7 +706,7 @@ body.menu-open{overflow:hidden;}
       <div class="hero-copy anim" style="--d:60ms">
         <p class="eyebrow"><span class="eyebrow-dot"></span><span>Impor（I++）· 自研编程语言</span></p>
         <h1 class="hero-title"><span>从零写起的</span><span class="grad">语言</span></h1>
-        <p class="hero-sub">Impor（I++）是一门完全自研的编程语言，从词法分析到机器码全部自己实现，编译只需毫秒。</p>
+        <p class="hero-sub">Impor（I++）是一门完全自研的编程语言，从词法分析到后端代码生成全部自己实现，编译只需毫秒。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/download"><span>下载编译</span></a>
           <a class="btn btn-ghost" href="#/run"><span>在线试用</span></a>
@@ -737,13 +745,13 @@ body.menu-open{overflow:hidden;}
       <div class="section-head anim" style="--d:120ms">
         <p class="section-kicker"><span>Design principle</span></p>
         <h2 class="section-title">少一层抽象，快一个数量级</h2>
-        <p class="section-desc">没有虚拟机、没有运行时依赖，源码直接落到机器码。语法尽量少，工具链尽量全。</p>
+        <p class="section-desc">没有虚拟机、没有运行时依赖，源码最终编译成本地可执行文件。语法尽量少，工具链尽量全。</p>
       </div>
       <div class="feat-grid">
         <article class="feat anim" style="--d:200ms">
           <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
           <h3>即时编译</h3>
-          <p>一次解析直出机器码，改一行就重编一次，反馈周期压到毫秒级。</p>
+          <p>解析完直接进入代码生成，改一行就重编一次，反馈周期压到毫秒级。</p>
         </article>
         <article class="feat anim" style="--d:280ms">
           <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 4.5 3.4 7.4 8 8 4.6-.6 8-3.5 8-8V7l-8-4z"/></svg></div>
@@ -886,7 +894,7 @@ print("sum =", add(42, 8))</pre>
       <div class="feat-main">
         <div class="page-head anim" style="--d:60ms">
           <h1 class="page-title">即时编译</h1>
-          <p class="page-sub">一次解析，直出机器码，无需虚拟机。</p>
+          <p class="page-sub">解析后直接生成代码，产物是本地可执行文件，无需虚拟机。</p>
         </div>
 
         <div class="duo">
@@ -918,7 +926,7 @@ print("sum =", add(42, 8))</pre>
               <span class="pipe-line"></span>
               <span class="node"><span>优化</span></span>
               <span class="pipe-line"></span>
-              <span class="node end"><span>机器码</span></span>
+              <span class="node end"><span>原生代码</span></span>
             </div>
             <p style="font-size:12.5px;color:var(--muted-2);margin-top:16px;line-height:1.85;font-weight:300">
               <span>四个阶段全部在同一次进程内完成，中间不落盘、不生成临时文件。</span>
@@ -1198,7 +1206,7 @@ print("sum =", add(42, 8))</pre>
       </div>
       <div class="info-col">
         <h4><svg viewBox="0 0 24 24"><path d="M8 7l-4 5 4 5"/><path d="M16 7l4 5-4 5"/></svg><span>编译器</span></h4>
-        <p><span>从词法到机器码，自己做一条完整流水线。</span></p>
+        <p><span>从词法到原生代码，自己做一条完整流水线。</span></p>
       </div>
       <div class="info-col">
         <h4><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 12h3M9.5 10.5v3"/><circle cx="16" cy="13" r="1.2"/></svg><span>游戏</span></h4>
