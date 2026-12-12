@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impor · 从零写起的语言</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ========== 基础变量 ========== */
+:root{
+  --bg:#0c0c10;
+  --surface:rgba(255,255,255,.035);
+  --line:rgba(255,255,255,.08);
+  --line-soft:rgba(255,255,255,.05);
+  --txt:#eceaf4;
+  --muted:#95939f;
+  --muted-2:#6f6d7d;
+  --accent:#7b6cf6;
+  --accent-2:#a99bf8;
+  --accent-3:#5b5bd6;
+  --ok:#7fd1b9;
+  --radius:14px;
+  --sans:"Noto Sans SC","Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--sans);font-weight:400;
+  -webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden;
+}
+::selection{background:rgba(123,108,246,.4);}
+/* ========== 背景层 ========== */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:88px 88px;
+  mask-image:radial-gradient(1200px 780px at 50% -10%,#000 10%,transparent 72%);
+  -webkit-mask-image:radial-gradient(1200px 780px at 50% -10%,#000 10%,transparent 72%);
+}
+.bg-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(820px 560px at 82% -6%,rgba(123,108,246,.22),transparent 68%),
+    radial-gradient(680px 460px at 96% 34%,rgba(91,91,214,.13),transparent 70%),
+    radial-gradient(700px 420px at 4% 92%,rgba(123,108,246,.08),transparent 72%);
+}
+/* ========== 导航 ========== */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(12,12,16,.74);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width:1240px;margin:0 auto;padding:0 40px;height:64px;
+  display:flex;align-items:center;gap:30px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--txt);}
+.brand-mark{
+  width:20px;height:20px;border-radius:6px;
+  background:linear-gradient(140deg,var(--accent-2),var(--accent-3));
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 0 16px rgba(123,108,246,.45);
+}
+.brand-mark span{width:6px;height:6px;border-radius:2px;background:#0c0c10;display:block;}
+.brand-name{font-family:"Inter",var(--sans);font-weight:600;font-size:17px;}
+.nav-links{display:flex;align-items:center;gap:26px;}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-size:14px;
+  padding:4px 0;position:relative;transition:color .22s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--txt);}
+.nav-links a.on{color:var(--txt);}
+.nav-links a.on::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent-2),transparent);
+}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.pill{
+  font-family:var(--mono);font-size:11px;color:var(--accent-2);
+  border:1px solid rgba(123,108,246,.34);border-radius:999px;
+  padding:3px 10px;background:rgba(123,108,246,.08);
+}
+.search-btn{
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);
+  border-radius:8px;padding:6px 9px;color:var(--muted-2);font-size:12.5px;
+  font-family:var(--sans);transition:.2s;
+}
+.search-btn:hover{border-color:rgba(255,255,255,.2);color:var(--muted);}
+.search-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;}
+kbd{
+  font-family:var(--mono);font-size:10px;border:1px solid var(--line);
+  border-radius:4px;padding:1px 5px;color:var(--muted-2);
+}
+.menu-btn{
+  display:none;width:34px;height:30px;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;
+}
+.menu-btn svg{width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:1.6;}
+/* ========== 按钮 ========== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:10px;border:1px solid transparent;cursor:pointer;
+  font-family:var(--sans);font-size:14px;font-weight:500;
+  padding:11px 22px;text-decoration:none;transition:.22s ease;white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#8a7bf9,#5b58cf 70%);color:#fff;
+  box-shadow:0 8px 26px -10px rgba(123,108,246,.85),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 34px -12px rgba(123,108,246,.95),inset 0 1px 0 rgba(255,255,255,.28);}
+.btn-ghost{border-color:var(--line);color:var(--txt);background:rgba(255,255,255,.02);}
+.btn-ghost:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.05);}
+.btn-sm{padding:7px 15px;font-size:13px;border-radius:8px;}
+/* ========== 容器 ========== */
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
+.view{position:relative;z-index:1;}
+.view[hidden]{display:none;}
+@keyframes rise{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+.view.active .anim{animation:rise .78s cubic-bezier(.16,.84,.44,1) both;animation-delay:var(--d,0ms);}
+/* ========== 首页 Hero ========== */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;padding:82px 0 70px;}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--muted);letter-spacing:.14em;margin-bottom:24px;}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px rgba(123,108,246,.16);}
+.hero-title{
+  font-size:clamp(46px,5.4vw,80px);line-height:1.08;font-weight:500;
+  letter-spacing:-.035em;display:flex;flex-direction:column;
+}
+.grad{
+  background:linear-gradient(100deg,#c9bffb 0%,#8e7ef8 45%,#6662e0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{margin-top:24px;font-size:16px;line-height:1.85;color:var(--muted);max-width:430px;font-weight:300;}
+.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;}
+.stats{list-style:none;display:flex;gap:42px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line-soft);}
+.stats li{display:flex;flex-direction:column;gap:2px;}
+.stat-num{font-family:"Inter",var(--sans);font-size:19px;font-weight:600;}
+.stat-label{font-size:12.5px;color:var(--muted-2);letter-spacing:.08em;}
+/* ========== 编辑器卡片 ========== */
+.editor{
+  border-radius:var(--radius);border:1px solid var(--line);
+  background:linear-gradient(165deg,rgba(30,29,40,.94),rgba(16,16,22,.96));
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(123,108,246,.12),0 0 60px -30px rgba(123,108,246,.5);
+  overflow:hidden;position:relative;
+}
+.editor-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02);}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16);display:block;}
+.tabs{display:flex;gap:2px;margin-left:6px;}
+.tab{
+  font-family:var(--mono);font-size:11px;color:var(--muted-2);cursor:pointer;
+  background:transparent;border:none;border-radius:6px;padding:4px 9px;transition:.2s;
+}
+.tab:hover{color:var(--muted);background:rgba(255,255,255,.04);}
+.tab.on{color:var(--accent-2);background:rgba(123,108,246,.14);}
+.badge{
+  margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--accent-2);
+  border:1px solid rgba(123,108,246,.3);background:rgba(123,108,246,.1);
+  border-radius:6px;padding:2px 8px;
+}
+.code{padding:18px 0;font-family:var(--mono);font-size:13px;line-height:2;min-height:216px;}
+.ln{display:flex;gap:16px;padding-right:18px;}
+.ln i{width:34px;flex:none;text-align:right;color:#43414f;font-style:normal;font-size:11.5px;user-select:none;padding-top:2px;}
+.ln span{white-space:pre;color:#c6c3d4;}
+.ln b{font-weight:500;}
+.ln em{font-style:normal;}
+.k{color:#a99bf8;}
+.s{color:var(--ok);}
+.c{color:#5c5a6b;}
+.n{color:#e3c79a;}
+.editor-foot{padding:0 0 14px;}
+.progress{
+  display:block;height:2px;width:62%;
+  background:linear-gradient(90deg,rgba(123,108,246,0),var(--accent),var(--accent-2));
+  border-radius:2px;animation:slide 3.6s ease-in-out infinite;
+}
+@keyframes slide{0%,100%{width:24%;opacity:.5;}50%{width:86%;opacity:1;}}
+.code-actions{display:flex;align-items:center;gap:10px;padding:0 16px 10px;}
+.mini{
+  font-family:var(--mono);font-size:10.5px;color:var(--muted-2);cursor:pointer;
+  border:1px solid var(--line-soft);background:transparent;border-radius:6px;
+  padding:3px 9px;transition:.2s;
+}
+.mini:hover{color:var(--accent-2);border-color:rgba(123,108,246,.4);}
+/* ========== 通用区块 ========== */
+.section{padding:60px 0;}
+.section-head{margin-bottom:40px;}
+.section-kicker{font-size:12px;letter-spacing:.16em;color:var(--accent-2);margin-bottom:12px;}
+.section-title{font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-.02em;}
+.section-desc{margin-top:12px;color:var(--muted);font-size:15px;font-weight:300;max-width:560px;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.feat{
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+  background:linear-gradient(170deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  padding:28px 24px 30px;transition:.28s ease;
+}
+.feat:hover{border-color:rgba(123,108,246,.34);transform:translateY(-3px);}
+.feat-icon{
+  width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:rgba(123,108,246,.12);border:1px solid rgba(123,108,246,.22);margin-bottom:18px;
+}
+.feat-icon svg{width:16px;height:16px;stroke:var(--accent-2);fill:none;stroke-width:1.5;}
+.feat h3{font-size:16.5px;font-weight:500;margin-bottom:9px;}
+.feat p{font-size:13.5px;line-height:1.85;color:var(--muted);font-weight:300;}
+.cta{
+  border:1px solid var(--line);border-radius:18px;padding:42px 46px;
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  background:
+    radial-gradient(600px 240px at 88% 10%,rgba(123,108,246,.22),transparent 70%),
+    linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,.014));
+  margin:20px 0 84px;
+}
+.cta h3{font-size:24px;font-weight:500;letter-spacing:-.015em;}
+.cta p{margin-top:8px;color:var(--muted);font-size:14px;font-weight:300;}
+/* ========== 功能页 ========== */
+.feat-layout{display:grid;grid-template-columns:196px 1fr;gap:56px;padding:52px 0 80px;}
+.sidebar{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:2px;}
+.side-label{font-size:11px;letter-spacing:.16em;color:var(--muted-2);margin:0 0 12px 12px;}
+.side-link{
+  display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);
+  font-size:14px;padding:9px 12px;border-radius:8px;transition:.2s;
+  border-left:2px solid transparent;
+}
+.side-link:hover{color:var(--txt);background:rgba(255,255,255,.03);}
+.side-link.on{
+  color:#fff;background:linear-gradient(90deg,rgba(123,108,246,.22),rgba(123,108,246,.02));
+  border-left-color:var(--accent-2);
+}
+.side-foot{margin-top:18px;padding-left:12px;font-family:var(--mono);font-size:11px;color:var(--muted-2);}
+.page-head{margin-bottom:32px;}
+.page-title{font-size:clamp(28px,3vw,38px);font-weight:500;letter-spacing:-.025em;}
+.page-sub{margin-top:12px;color:var(--muted);font-size:14.5px;font-weight:300;}
+.card{
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+  background:linear-gradient(170deg,rgba(255,255,255,.042),rgba(255,255,255,.01));
+  padding:24px 26px;
+}
+.card-title{font-size:13px;color:var(--muted);letter-spacing:.08em;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.card-title::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--accent);display:block;}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.bar-row{display:grid;grid-template-columns:44px 1fr 52px;align-items:center;gap:14px;margin-bottom:16px;}
+.bar-name{font-size:12.5px;color:var(--muted);}
+.bar-track{height:6px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;display:block;}
+.bar-fill{display:block;height:100%;border-radius:99px;width:0;background:linear-gradient(90deg,#5b58cf,#a99bf8);box-shadow:0 0 12px rgba(123,108,246,.55);}
+.view.active .bar-fill{animation:grow .95s cubic-bezier(.16,.84,.44,1) forwards;animation-delay:var(--d,.2s);}
+@keyframes grow{from{width:0;}to{width:var(--w);}}
+.bar-val{font-family:var(--mono);font-size:12px;color:var(--accent-2);text-align:right;}
+.pipe{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 0 6px;}
+.node{font-size:12px;color:var(--txt);border:1px solid rgba(123,108,246,.26);background:rgba(123,108,246,.09);border-radius:8px;padding:8px 12px;white-space:nowrap;}
+.node.end{border-color:rgba(127,209,185,.3);background:rgba(127,209,185,.08);color:var(--ok);}
+.pipe-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(123,108,246,.5),rgba(123,108,246,.16));position:relative;}
+.pipe-line::after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 8px rgba(169,155,248,.9);}
+.ide{border-radius:12px;border:1px solid var(--line-soft);overflow:hidden;background:rgba(8,8,12,.55);}
+.ide-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02);}
+.ide-tab{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:8px;padding:2px 8px;border-radius:5px;background:rgba(255,255,255,.05);}
+.ide-body{display:grid;grid-template-columns:170px 1fr 190px;min-height:266px;}
+.tree{padding:12px 10px;border-right:1px solid var(--line-soft);}
+.tree-item{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:5px 8px;border-radius:5px;}
+.tree-item.on{background:rgba(123,108,246,.13);color:var(--accent-2);}
+.tree-item.sub{padding-left:22px;color:var(--muted-2);}
+.terminal{padding:14px;border-left:1px solid var(--line-soft);font-family:var(--mono);font-size:11.5px;line-height:1.9;}
+.t-ok{color:var(--ok);}
+.t-dim{color:var(--muted-2);}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px;}
+.mini-card{border:1px solid var(--line-soft);border-radius:12px;padding:20px;background:rgba(255,255,255,.025);}
+.mini-card .num{
+  font-family:"Inter",var(--sans);font-size:24px;font-weight:600;
+  background:linear-gradient(120deg,#d5ccff,#8e7ef8);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.mini-card .cap{margin-top:6px;font-size:12.5px;color:var(--muted-2);}
+/* ========== 文档页 ========== */
+.doc-layout{display:grid;grid-template-columns:206px 1fr;gap:56px;padding:46px 0 80px;align-items:start;}
+.doc-toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:1px;}
+.doc-toc a{
+  text-decoration:none;color:var(--muted-2);font-size:13px;padding:7px 12px;
+  border-left:2px solid transparent;transition:.2s;
+}
+.doc-toc a:hover{color:var(--txt);background:rgba(255,255,255,.03);}
+.doc-toc a.on{color:var(--accent-2);border-left-color:var(--accent-2);background:rgba(123,108,246,.09);}
+.doc-body{max-width:760px;}
+.doc-body>h2{
+  font-size:24px;font-weight:500;letter-spacing:-.02em;margin:44px 0 14px;
+  padding-top:8px;scroll-margin-top:92px;
+}
+.doc-body>h2:first-child{margin-top:0;}
+.doc-p{color:var(--muted);font-size:14.5px;line-height:1.95;margin-bottom:14px;font-weight:300;}
+.doc-p code,.doc-li code,.doc-ul code{
+  font-family:var(--mono);font-size:12.5px;color:var(--accent-2);
+  background:rgba(123,108,246,.12);border-radius:4px;padding:1px 6px;
+}
+.doc-ul{margin:0 0 18px 18px;}
+.doc-ul li{color:var(--muted);font-size:14px;line-height:1.95;font-weight:300;}
+.codeblock{border:1px solid var(--line-soft);border-radius:10px;background:rgba(255,255,255,.022);margin:14px 0 22px;overflow:hidden;}
+.codeblock-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:11px;color:var(--muted-2);}
+.codeblock pre{padding:15px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.95;color:#c6c3d4;overflow:auto;}
+.doctable{width:100%;border-collapse:collapse;margin:6px 0 22px;}
+.doctable th{text-align:left;font-size:12px;font-weight:500;color:var(--muted-2);letter-spacing:.06em;padding:9px 12px;border-bottom:1px solid var(--line);}
+.doctable td{font-size:13.5px;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line-soft);}
+.doctable td.mono span{font-family:var(--mono);color:#c6c3d4;font-size:12.5px;}
+.note{
+  border:1px solid rgba(123,108,246,.24);background:rgba(123,108,246,.07);
+  border-radius:10px;padding:13px 16px;font-size:13px;color:var(--muted);margin:16px 0 22px;font-weight:300;
+}
+.doc-pager{display:flex;justify-content:space-between;gap:16px;margin-top:50px;padding-top:22px;border-top:1px solid var(--line-soft);}
+.pager-link{
+  text-decoration:none;color:var(--muted);font-size:13px;border:1px solid var(--line-soft);
+  border-radius:9px;padding:10px 16px;transition:.2s;
+}
+.pager-link:hover{color:var(--txt);border-color:rgba(123,108,246,.4);}
+/* ========== 生态页 ========== */
+.eco-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:52px 0 8px;flex-wrap:wrap;}
+.eco-search{
+  display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:9px;
+  background:rgba(255,255,255,.03);padding:8px 13px;min-width:250px;
+}
+.eco-search svg{width:14px;height:14px;stroke:var(--muted-2);fill:none;stroke-width:1.6;flex:none;}
+.eco-search input{background:transparent;border:none;outline:none;color:var(--txt);font-size:13.5px;font-family:var(--sans);width:100%;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 26px;}
+.chip{
+  font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+  padding:5px 14px;cursor:pointer;background:transparent;font-family:var(--sans);transition:.2s;
+}
+.chip:hover{color:var(--txt);border-color:rgba(255,255,255,.22);}
+.chip.on{color:#fff;background:rgba(123,108,246,.2);border-color:rgba(123,108,246,.5);}
+.pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.pkg{
+  border:1px solid var(--line-soft);border-radius:12px;padding:20px 20px 18px;
+  background:linear-gradient(170deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  display:flex;flex-direction:column;gap:9px;transition:.24s;
+}
+.pkg:hover{border-color:rgba(123,108,246,.34);transform:translateY(-2px);}
+.pkg-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.pkg-name{font-family:var(--mono);font-size:14px;color:#fff;}
+.pkg-ver{font-family:var(--mono);font-size:11px;color:var(--muted-2);}
+.pkg-desc{font-size:13px;color:var(--muted);line-height:1.8;font-weight:300;flex:1;}
+.pkg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;}
+.tag{font-size:11px;color:var(--accent-2);border:1px solid rgba(123,108,246,.24);background:rgba(123,108,246,.08);border-radius:5px;padding:2px 8px;}
+.empty{padding:46px 0 20px;text-align:center;color:var(--muted-2);font-size:13.5px;}
+/* ========== 下载页 ========== */
+.dl-head{padding:52px 0 26px;}
+.plat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.plat{
+  text-align:left;cursor:pointer;font-family:var(--sans);
+  border:1px solid var(--line-soft);border-radius:12px;padding:18px 18px 20px;
+  background:linear-gradient(170deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  color:var(--txt);transition:.22s;
+}
+.plat:hover{border-color:rgba(255,255,255,.2);}
+.plat.on{border-color:rgba(123,108,246,.5);background:rgba(123,108,246,.11);box-shadow:0 0 0 1px rgba(123,108,246,.2),0 12px 30px -20px rgba(123,108,246,.9);}
+.plat-os{font-size:14px;font-weight:500;display:block;}
+.plat-arch{font-family:var(--mono);font-size:11px;color:var(--muted-2);display:block;margin-top:4px;}
+.dl-panel{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px;padding-bottom:80px;}
+.spec{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:13px;}
+.spec:last-child{border-bottom:none;}
+.spec dt{color:var(--muted-2);font-size:12.5px;}
+.spec dd{color:var(--txt);font-family:var(--mono);font-size:12px;text-align:right;word-break:break-all;}
+.step-row{display:grid;grid-template-columns:22px 1fr;gap:12px;margin-bottom:16px;font-size:13px;color:var(--muted);font-weight:300;}
+.step-row b{
+  width:22px;height:22px;border-radius:6px;background:rgba(123,108,246,.14);
+  color:var(--accent-2);font-family:var(--mono);font-size:11px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+}
+/* ========== 活动页 ========== */
+.event-hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:66px 0 44px;}
+.event-title{font-size:clamp(38px,4.4vw,60px);font-weight:500;letter-spacing:-.03em;line-height:1.14;display:flex;flex-direction:column;}
+.event-sub{margin-top:20px;font-size:15px;color:var(--muted);font-weight:300;max-width:400px;line-height:1.9;}
+.meta{
+  display:inline-flex;align-items:center;gap:10px;margin-top:22px;
+  font-family:var(--mono);font-size:12px;color:var(--accent-2);
+  border:1px solid rgba(123,108,246,.26);background:rgba(123,108,246,.08);
+  border-radius:999px;padding:6px 15px;
+}
+.event-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+.kv{display:flex;gap:36px;margin-top:38px;padding-top:22px;border-top:1px solid var(--line-soft);flex-wrap:wrap;}
+.kv div{display:flex;flex-direction:column;gap:3px;}
+.kv dt{font-size:11px;letter-spacing:.14em;color:var(--muted-2);}
+.kv dd{font-size:15px;font-weight:500;}
+.countdown{display:flex;gap:10px;margin-top:26px;}
+.cd-cell{
+  min-width:64px;border:1px solid var(--line-soft);border-radius:10px;
+  background:rgba(255,255,255,.03);padding:10px 12px;text-align:center;
+}
+.cd-num{font-family:"Inter",var(--sans);font-size:22px;font-weight:600;display:block;letter-spacing:-.01em;}
+.cd-label{font-size:10.5px;color:var(--muted-2);letter-spacing:.1em;display:block;margin-top:2px;}
+.visual{
+  position:relative;border-radius:18px;border:1px solid var(--line);overflow:hidden;
+  background:
+    radial-gradient(420px 320px at 66% 40%,rgba(123,108,246,.24),transparent 70%),
+    linear-gradient(160deg,#17161f,#0d0d12);
+  aspect-ratio:1/.86;
+  box-shadow:0 40px 100px -46px rgba(0,0,0,.95),inset 0 0 0 1px rgba(169,155,248,.06);
+}
+.visual-tag{
+  position:absolute;top:16px;right:16px;z-index:2;font-family:var(--mono);font-size:10.5px;
+  color:var(--accent-2);border:1px solid rgba(123,108,246,.34);background:rgba(12,12,16,.6);
+  border-radius:6px;padding:3px 9px;
+}
+.visual svg{position:absolute;inset:0;width:100%;height:100%;}
+.spin{transform-origin:50% 50%;animation:spin 68s linear infinite;}
+.spin-r{transform-origin:50% 50%;animation:spin 96s linear infinite reverse;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.info-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line-soft);border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  margin:32px 0 20px;overflow:hidden;
+}
+.info-col{padding:24px 24px 26px;border-right:1px solid var(--line-soft);}
+.info-col:last-child{border-right:none;}
+.info-col h4{font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.info-col h4 svg{width:14px;height:14px;stroke:var(--accent-2);fill:none;stroke-width:1.5;}
+.info-col p{font-size:12.5px;color:var(--muted-2);line-height:1.75;font-weight:300;}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 26px;}
+.rule{border:1px solid var(--line-soft);border-radius:12px;padding:22px;background:rgba(255,255,255,.022);}
+.rule .step{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.1em;}
+.rule h4{font-size:15px;font-weight:500;margin:10px 0 8px;}
+.rule p{font-size:13px;color:var(--muted);font-weight:300;line-height:1.8;}
+.signup{
+  border:1px solid var(--line);border-radius:16px;padding:30px 32px 32px;margin:0 0 84px;
+  background:radial-gradient(600px 220px at 88% 0%,rgba(123,108,246,.16),transparent 70%),linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+}
+.signup h3{font-size:20px;font-weight:500;margin-bottom:6px;}
+.signup>p{font-size:13px;color:var(--muted-2);margin-bottom:20px;font-weight:300;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:12px;color:var(--muted-2);letter-spacing:.06em;}
+.field input,.field select{
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;
+  padding:10px 12px;color:var(--txt);font-family:var(--sans);font-size:13.5px;outline:none;
+  transition:.2s;width:100%;
+}
+.field input::placeholder{color:#4d4b59;}
+.field input:focus,.field select:focus{border-color:rgba(123,108,246,.55);background:rgba(123,108,246,.08);}
+.form-bottom{display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap;}
+.form-msg{font-size:12.5px;color:var(--muted-2);}
+.form-msg.err{color:#e09a9a;}
+.form-msg.ok{color:var(--ok);}
+/* 报名凭证 */
+.ticket{border:1px dashed rgba(123,108,246,.42);border-radius:12px;padding:22px 24px 20px;background:rgba(123,108,246,.055);}
+.ticket-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.ticket-id{font-family:var(--mono);font-size:15px;color:var(--accent-2);letter-spacing:.04em;}
+.ticket-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;}
+.ticket-row{display:flex;flex-direction:column;gap:2px;}
+.ticket-row span:first-child{font-size:11px;color:var(--muted-2);letter-spacing:.06em;}
+.ticket-row span:last-child{font-size:13.5px;color:var(--txt);word-break:break-all;}
+.ticket-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.ticket-note{margin-top:14px;font-size:12px;color:var(--muted-2);font-weight:300;line-height:1.75;}
+/* ========== 页脚 ========== */
+.foot{border-top:1px solid var(--line-soft);position:relative;z-index:1;margin-top:14px;}
+.foot-inner{max-width:1240px;margin:0 auto;padding:42px 40px 38px;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;}
+.foot-brand{display:flex;flex-direction:column;gap:10px;}
+.foot-brand span{font-size:12.5px;color:var(--muted-2);font-weight:300;}
+.foot-cols{display:flex;gap:56px;flex-wrap:wrap;}
+.foot-col{display:flex;flex-direction:column;gap:9px;}
+.foot-col b{font-size:11px;letter-spacing:.14em;color:var(--muted-2);font-weight:500;}
+.foot-col a{font-size:13px;color:var(--muted);text-decoration:none;transition:.2s;}
+.foot-col a:hover{color:var(--txt);}
+/* ========== 搜索弹层 ========== */
+.search-modal{position:fixed;inset:0;z-index:100;background:rgba(6,6,9,.72);backdrop-filter:blur(8px);display:none;}
+.search-modal.open{display:block;}
+.search-panel{
+  max-width:620px;margin:13vh auto 0;background:#131319;
+  border:1px solid rgba(123,108,246,.24);border-radius:14px;overflow:hidden;
+  box-shadow:0 40px 120px -30px #000;
+}
+.search-input{
+  width:100%;background:transparent;border:none;outline:none;color:var(--txt);
+  font-size:16px;padding:17px 20px;font-family:var(--sans);
+}
+.search-input::placeholder{color:#4d4b59;}
+.search-results{max-height:44vh;overflow:auto;border-top:1px solid var(--line-soft);}
+.sr-item{
+  padding:10px 20px;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;cursor:pointer;font-size:13.5px;color:var(--muted);
+}
+.sr-item:hover,.sr-item.sel{background:rgba(123,108,246,.13);color:#fff;}
+.sr-type{font-size:11px;color:var(--accent-2);font-family:var(--mono);}
+.sr-none{padding:24px 20px;font-size:13px;color:var(--muted-2);}
+.search-hint{padding:9px 20px;font-size:11px;color:var(--muted-2);border-top:1px solid var(--line-soft);font-family:var(--mono);}
+/* ========== 提示与回到顶部 ========== */
+.toast{
+  position:fixed;left:50%;bottom:38px;transform:translate(-50%,20px);
+  background:rgba(24,23,33,.95);border:1px solid rgba(123,108,246,.34);
+  color:var(--txt);font-size:13px;padding:11px 20px;border-radius:10px;
+  opacity:0;pointer-events:none;transition:.3s ease;z-index:120;
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.9);backdrop-filter:blur(10px);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.totop{
+  position:fixed;right:26px;bottom:26px;z-index:60;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(20,19,28,.92);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  opacity:0;pointer-events:none;transition:.3s;
+}
+.totop.show{opacity:1;pointer-events:auto;}
+.totop:hover{color:var(--accent-2);border-color:rgba(123,108,246,.45);}
+.totop svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.7;}
+/* ========== 响应式 ========== */
+@media (max-width:1080px){
+  .hero{gap:40px;padding:58px 0 48px;}
+  .duo,.trio,.rules,.pkg-grid{grid-template-columns:1fr 1fr;}
+  .ide-body{grid-template-columns:150px 1fr;}
+  .terminal{display:none;}
+  .event-hero{grid-template-columns:1fr;gap:36px;}
+  .visual{aspect-ratio:16/11;}
+  .dl-panel{grid-template-columns:1fr;}
+  .plat-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:860px){
+  .nav-inner,.wrap,.foot-inner{padding:0 22px;}
+  .foot-inner{padding:34px 22px 30px;}
+  .nav-inner{gap:12px;}
+  .menu-btn{display:flex;}
+  .nav-links{
+    display:none;position:absolute;top:64px;left:0;right:0;
+    flex-direction:column;align-items:flex-start;gap:4px;
+    background:#0f0f14;border-bottom:1px solid var(--line);padding:12px 22px 18px;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:7px 0;font-size:15px;}
+  .nav-links a.on::after{display:none;}
+  .nav-right .pill{display:none;}
+  .search-btn kbd{display:none;}
+  .hero{grid-template-columns:1fr;padding:40px 0 36px;}
+  .feat-grid,.trio,.rules,.duo,.pkg-grid,.form-grid{grid-template-columns:1fr;}
+  .feat-layout{grid-template-columns:1fr;gap:26px;padding:30px 0 50px;}
+  .sidebar{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:8px;}
+  .side-label,.side-foot{display:none;}
+  .side-link{border-left:none;border-bottom:2px solid transparent;white-space:nowrap;padding:8px 12px;}
+  .side-link.on{border-left-color:transparent;border-bottom-color:var(--accent-2);}
+  .doc-layout{grid-template-columns:1fr;gap:24px;padding:30px 0 50px;}
+  .doc-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .doc-toc a{border-left:none;border-bottom:2px solid transparent;}
+  .doc-toc a.on{border-left-color:transparent;border-bottom-color:var(--accent-2);}
+  .cta{flex-direction:column;align-items:flex-start;padding:28px 24px;}
+  .info-bar{grid-template-columns:1fr 1fr;}
+  .info-col:nth-child(2){border-right:none;}
+  .info-col:nth-child(1),.info-col:nth-child(2){border-bottom:1px solid var(--line-soft);}
+  .ide-body{grid-template-columns:1fr;}
+  .tree{display:none;}
+  .stats{gap:24px;flex-wrap:wrap;}
+  .kv{gap:20px;}
+  .signup{padding:24px 20px;}
+  .plat-grid{grid-template-columns:1fr 1fr;}
+  .eco-search{min-width:100%;}
+  .code{min-height:0;}
+}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark"><span></span></span>
+      <span class="brand-name">Impor</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#/" data-nav="home"><span>首页</span></a>
+      <a href="#/docs" data-nav="docs"><span>文档</span></a>
+      <a href="#/eco" data-nav="eco"><span>生态</span></a>
+      <a href="#/event" data-nav="event"><span>活动</span></a>
+      <a href="#/download" data-nav="download"><span>下载</span></a>
+    </nav>
+    <div class="nav-right">
+      <button class="search-btn" id="searchOpen">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span>搜索</span><kbd>Ctrl K</kbd>
+      </button>
+      <span class="pill"><span>v5.17</span></span>
+      <a class="btn btn-primary btn-sm" href="#/download"><span>下载</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="菜单">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== 视图：首页 ===== -->
+<section class="view" data-view="home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-copy anim" style="--d:60ms">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span>自研编程语言</span></p>
+        <h1 class="hero-title"><span>从零写起的</span><span class="grad">语言</span></h1>
+        <p class="hero-sub">Impor 是一门完全自研的编程语言，从词法分析到机器码全部自己实现，编译只需毫秒。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#/download"><span>下载编译</span></a>
+          <a class="btn btn-ghost" href="#/features"><span>在线试用</span></a>
+        </div>
+        <ul class="stats">
+          <li><span class="stat-num">3 分钟</span><span class="stat-label">上手</span></li>
+          <li><span class="stat-num">0 依赖</span><span class="stat-label">运行时</span></li>
+          <li><span class="stat-num">4 平台</span><span class="stat-label">跨端</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual anim" style="--d:180ms">
+        <div class="editor">
+          <div class="editor-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <div class="tabs" id="codeTabs">
+              <button class="tab on" data-sample="0"><span>main.imp</span></button>
+              <button class="tab" data-sample="1"><span>build.imp</span></button>
+              <button class="tab" data-sample="2"><span>game.imp</span></button>
+            </div>
+            <span class="badge"><span id="codeBadge">编译 0.001s</span></span>
+          </div>
+          <div class="code" id="heroCode"></div>
+          <div class="editor-foot">
+            <div class="code-actions">
+              <button class="mini" id="copyBtn"><span>复制代码</span></button>
+              <span class="mini" style="cursor:default"><span id="codeStatus">build ok</span></span>
+            </div>
+            <span class="progress"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head anim" style="--d:120ms">
+        <p class="section-kicker"><span>Design principle</span></p>
+        <h2 class="section-title">少一层抽象，快一个数量级</h2>
+        <p class="section-desc">没有虚拟机、没有运行时依赖，源码直接落到机器码。语法尽量少，工具链尽量全。</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat anim" style="--d:200ms">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+          <h3>即时编译</h3>
+          <p>一次解析直出机器码，改一行就重编一次，反馈周期压到毫秒级。</p>
+        </article>
+        <article class="feat anim" style="--d:280ms">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 4.5 3.4 7.4 8 8 4.6-.6 8-3.5 8-8V7l-8-4z"/></svg></div>
+          <h3>内存安全</h3>
+          <p>默认边界检查与所有权约束，越界与悬垂引用在编译期就被拦下。</p>
+        </article>
+        <article class="feat anim" style="--d:360ms">
+          <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+          <h3>生态自带</h3>
+          <p>引擎、系统层、AI 框架都写在同一门语言里，模块之间不隔一层胶水。</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="cta anim" style="--d:200ms">
+      <div>
+        <h3>写第一行 Impor</h3>
+        <p>不用装环境，浏览器里就能编译、运行、看输出。</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#/features"><span>进入在线编辑器</span></a>
+        <a class="btn btn-ghost" href="#/docs"><span>看文档</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：文档 ===== -->
+<section class="view" data-view="docs" hidden>
+  <div class="wrap">
+    <div class="doc-layout">
+      <aside class="doc-toc" id="docToc">
+        <p class="side-label"><span>文档</span></p>
+        <a href="#docInstall" class="on"><span>安装</span></a>
+        <a href="#docHello"><span>第一个程序</span></a>
+        <a href="#docTypes"><span>变量与类型</span></a>
+        <a href="#docFunc"><span>函数</span></a>
+        <a href="#docTool"><span>工具链</span></a>
+        <a href="#docNext"><span>下一步</span></a>
+      </aside>
+
+      <article class="doc-body anim" style="--d:80ms">
+        <h2 id="docInstall">安装</h2>
+        <p class="doc-p">下载对应平台的压缩包，解压后把 <code>impor</code> 放进 PATH 即可。整个过程不依赖任何运行时，也不需要额外安装编译器。</p>
+        <div class="codeblock">
+          <div class="codeblock-bar"><span>终端</span><button class="mini" data-copy-text="impor --version&#10;impor run main.imp"><span>复制</span></button></div>
+          <pre>impor --version
+impor run main.imp</pre>
+        </div>
+        <div class="note"><span>还没下载？先去下载页选择你的平台，Windows、macOS 与 Linux 都提供预编译二进制。</span></div>
+
+        <h2 id="docHello">第一个程序</h2>
+        <p class="doc-p">新建一个 <code>main.imp</code>，入口函数是 <code>main</code>，运行后会把字符串打印到终端。</p>
+        <div class="codeblock">
+          <div class="codeblock-bar"><span>main.imp</span><button class="mini" data-copy-text="func main() {&#10;    print(&quot;hello, world&quot;)&#10;}"><span>复制</span></button></div>
+          <pre>func main() {
+    print("hello, world")
+}</pre>
+        </div>
+        <p class="doc-p">执行 <code>impor run main.imp</code>，输出 <code>hello, world</code>。整个编译加运行通常在毫秒级完成。</p>
+
+        <h2 id="docTypes">变量与类型</h2>
+        <p class="doc-p">变量用 <code>let</code> 声明，类型可以由字面量推断，也可以显式标注。字符串是不可变的，集合类型默认带边界检查。</p>
+        <div class="codeblock">
+          <div class="codeblock-bar"><span>types.imp</span><button class="mini" data-copy-text="let n = 42&#10;let name = &quot;Impor&quot;&#10;let ok = true&#10;let list = [1, 2, 3]"><span>复制</span></button></div>
+          <pre>let n = 42
+let name = "Impor"
+let ok = true
+let list = [1, 2, 3]</pre>
+        </div>
+        <table class="doctable">
+          <thead><tr><th><span>类型</span></th><th><span>示例</span></th><th><span>说明</span></th></tr></thead>
+          <tbody>
+            <tr><td class="mono"><span>int</span></td><td class="mono"><span>42</span></td><td><span>64 位有符号整数</span></td></tr>
+            <tr><td class="mono"><span>str</span></td><td class="mono"><span>"Impor"</span></td><td><span>不可变字符串</span></td></tr>
+            <tr><td class="mono"><span>bool</span></td><td class="mono"><span>true</span></td><td><span>布尔值</span></td></tr>
+            <tr><td class="mono"><span>list</span></td><td class="mono"><span>[1, 2, 3]</span></td><td><span>动态数组，越界抛错</span></td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="docFunc">函数</h2>
+        <p class="doc-p">参数与返回值都可以标注类型。函数是一等公民，可以作为参数传递，也可以直接返回。</p>
+        <div class="codeblock">
+          <div class="codeblock-bar"><span>func.imp</span><button class="mini" data-copy-text="func add(a: int, b: int) -&gt; int {&#10;    return a + b&#10;}"><span>复制</span></button></div>
+          <pre>func add(a: int, b: int) -> int {
+    return a + b
+}</pre>
+        </div>
+
+        <h2 id="docTool">工具链</h2>
+        <p class="doc-p">官方工具链只有四个子命令，覆盖从编译到依赖管理的全部日常操作。</p>
+        <ul class="doc-ul">
+          <li><code>impor run</code> —— 编译并立即运行，适合本地开发</li>
+          <li><code>impor build</code> —— 生成可执行文件，可指定目标平台</li>
+          <li><code>impor get</code> —— 拉取生态里的包到本地</li>
+          <li><code>impor test</code> —— 跑项目内的测试文件</li>
+        </ul>
+
+        <h2 id="docNext">下一步</h2>
+        <p class="doc-p">看完基础语法，可以直接去功能页看编译流水线怎么写，或者去生态页挑一个包读源码。</p>
+        <div class="doc-pager">
+          <a class="pager-link" href="#/features"><span>← 功能</span></a>
+          <a class="pager-link" href="#/eco"><span>生态 →</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：功能 ===== -->
+<section class="view" data-view="features" hidden>
+  <div class="wrap">
+    <div class="feat-layout">
+      <aside class="sidebar">
+        <p class="side-label"><span>Products</span></p>
+        <a class="side-link" href="#/features" data-tab="overview"><span>概览</span></a>
+        <a class="side-link" href="#/features" data-tab="syntax"><span>语法</span></a>
+        <a class="side-link on" href="#/features" data-tab="compile"><span>编译</span></a>
+        <a class="side-link" href="#/features" data-tab="eco"><span>生态</span></a>
+        <a class="side-link" href="#/features" data-tab="perf"><span>性能</span></a>
+        <p class="side-foot"><span>v5.17</span></p>
+      </aside>
+
+      <div class="feat-main">
+        <div class="page-head anim" style="--d:60ms">
+          <h1 class="page-title">即时编译</h1>
+          <p class="page-sub">一次解析，直出机器码，无需虚拟机。</p>
+        </div>
+
+        <div class="duo">
+          <div class="card anim" style="--d:140ms">
+            <p class="card-title"><span>性能</span></p>
+            <div class="bar-row">
+              <span class="bar-name"><span>启动</span></span>
+              <span class="bar-track"><span class="bar-fill" style="--w:26%;--d:.25s"></span></span>
+              <span class="bar-val"><span>4ms</span></span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name"><span>解析</span></span>
+              <span class="bar-track"><span class="bar-fill" style="--w:62%;--d:.38s"></span></span>
+              <span class="bar-val"><span>12ms</span></span>
+            </div>
+            <div class="bar-row" style="margin-bottom:4px">
+              <span class="bar-name"><span>生成</span></span>
+              <span class="bar-track"><span class="bar-fill" style="--w:46%;--d:.5s"></span></span>
+              <span class="bar-val"><span>9ms</span></span>
+            </div>
+          </div>
+
+          <div class="card anim" style="--d:200ms">
+            <p class="card-title"><span>编译流水线</span></p>
+            <div class="pipe">
+              <span class="node"><span>词法</span></span>
+              <span class="pipe-line"></span>
+              <span class="node"><span>语法</span></span>
+              <span class="pipe-line"></span>
+              <span class="node"><span>优化</span></span>
+              <span class="pipe-line"></span>
+              <span class="node end"><span>机器码</span></span>
+            </div>
+            <p style="font-size:12.5px;color:var(--muted-2);margin-top:16px;line-height:1.85;font-weight:300">
+              <span>四个阶段全部在同一次进程内完成，中间不落盘、不生成临时文件。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="card anim" style="--d:260ms">
+          <p class="card-title"><span>编辑器</span></p>
+          <div class="ide">
+            <div class="ide-bar">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="ide-tab"><span>main.imp</span></span>
+            </div>
+            <div class="ide-body">
+              <div class="tree">
+                <div class="tree-item on"><span>main.imp</span></div>
+                <div class="tree-item sub"><span>lib/core</span></div>
+                <div class="tree-item sub"><span>test</span></div>
+              </div>
+              <div class="code" style="padding:14px 0;font-size:12.5px;line-height:1.95;min-height:0">
+                <div class="ln"><i>1</i><span><b class="k">func</b> compile(src) {</span></div>
+                <div class="ln"><i>2</i><span>    <b class="k">let</b> ast = parse(src)</span></div>
+                <div class="ln"><i>3</i><span>    <b class="k">let</b> opt = optimize(ast)</span></div>
+                <div class="ln"><i>4</i><span>    <b class="k">let</b> code = generate(opt)</span></div>
+                <div class="ln"><i>5</i><span>    <b class="k">return</b> code</span></div>
+                <div class="ln"><i>6</i><span>}</span></div>
+              </div>
+              <div class="terminal">
+                <div><span class="t-dim"><span>build main.imp</span></span></div>
+                <div><span class="t-ok"><span>ok</span></span><span class="t-dim"><span>  0.001s</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trio">
+          <div class="mini-card anim" style="--d:320ms">
+            <p class="num"><span>0.001s</span></p>
+            <p class="cap"><span>空项目全量编译</span></p>
+          </div>
+          <div class="mini-card anim" style="--d:360ms">
+            <p class="num"><span>0</span></p>
+            <p class="cap"><span>运行时依赖</span></p>
+          </div>
+          <div class="mini-card anim" style="--d:400ms">
+            <p class="num"><span>4</span></p>
+            <p class="cap"><span>目标平台</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：生态 ===== -->
+<section class="view" data-view="eco" hidden>
+  <div class="wrap">
+    <div class="eco-head anim" style="--d:60ms">
+      <div>
+        <p class="section-kicker"><span>Ecosystem</span></p>
+        <h1 class="page-title">生态</h1>
+        <p class="page-sub">全部用 Impor 自己写的包，装一个就够用。</p>
+      </div>
+      <label class="eco-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="text" id="pkgSearch" placeholder="搜索包名或用途">
+      </label>
+    </div>
+
+    <div class="chips" id="pkgChips">
+      <button class="chip on" data-tag="全部"><span>全部</span></button>
+      <button class="chip" data-tag="基础"><span>基础</span></button>
+      <button class="chip" data-tag="编译器"><span>编译器</span></button>
+      <button class="chip" data-tag="游戏"><span>游戏</span></button>
+      <button class="chip" data-tag="系统"><span>系统</span></button>
+      <button class="chip" data-tag="工具"><span>工具</span></button>
+      <button class="chip" data-tag="AI"><span>AI</span></button>
+    </div>
+
+    <div class="pkg-grid" id="pkgGrid">
+      <article class="pkg" data-tag="基础" data-key="core 标准库 字符串 集合 格式化">
+        <div class="pkg-top"><span class="pkg-name"><span>core</span></span><span class="pkg-ver"><span>0.9.2</span></span></div>
+        <p class="pkg-desc"><span>标准库核心：字符串、集合与格式化输出。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>基础</span></span><button class="mini" data-cmd="impor get core"><span>安装</span></button></div>
+      </article>
+      <article class="pkg" data-tag="编译器" data-key="native64 后端 机器码 编译">
+        <div class="pkg-top"><span class="pkg-name"><span>native64</span></span><span class="pkg-ver"><span>0.2.5</span></span></div>
+        <p class="pkg-desc"><span>直接生成机器码的后端，无中间表示开销。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>编译器</span></span><button class="mini" data-cmd="impor get native64"><span>安装</span></button></div>
+      </article>
+      <article class="pkg" data-tag="游戏" data-key="igame 游戏引擎 帧循环 精灵">
+        <div class="pkg-top"><span class="pkg-name"><span>igame</span></span><span class="pkg-ver"><span>0.3.0</span></span></div>
+        <p class="pkg-desc"><span>2D 游戏引擎，帧循环、精灵渲染与输入处理。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>游戏</span></span><button class="mini" data-cmd="impor get igame"><span>安装</span></button></div>
+      </article>
+      <article class="pkg" data-tag="AI" data-key="huigu 训练框架 模型 张量">
+        <div class="pkg-top"><span class="pkg-name"><span>huigu</span></span><span class="pkg-ver"><span>0.1.4</span></span></div>
+        <p class="pkg-desc"><span>训练框架，纯 Impor 实现张量与反向传播。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>AI</span></span><button class="mini" data-cmd="impor get huigu"><span>安装</span></button></div>
+      </article>
+      <article class="pkg" data-tag="系统" data-key="fsx 文件 路径 跨平台">
+        <div class="pkg-top"><span class="pkg-name"><span>fsx</span></span><span class="pkg-ver"><span>0.6.0</span></span></div>
+        <p class="pkg-desc"><span>跨平台文件与路径操作，含原子写入。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>系统</span></span><button class="mini" data-cmd="impor get fsx"><span>安装</span></button></div>
+      </article>
+      <article class="pkg" data-tag="工具" data-key="pkg 包管理 依赖 解析">
+        <div class="pkg-top"><span class="pkg-name"><span>pkg</span></span><span class="pkg-ver"><span>0.5.3</span></span></div>
+        <p class="pkg-desc"><span>包管理器与依赖解析，支持锁定版本。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>工具</span></span><button class="mini" data-cmd="impor get pkg"><span>安装</span></button></div>
+      </article>
+      <article class="pkg" data-tag="工具" data-key="http 服务 路由 请求">
+        <div class="pkg-top"><span class="pkg-name"><span>http</span></span><span class="pkg-ver"><span>0.4.1</span></span></div>
+        <p class="pkg-desc"><span>极简 HTTP 服务，三行起一个端口。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>工具</span></span><button class="mini" data-cmd="impor get http"><span>安装</span></button></div>
+      </article>
+      <article class="pkg" data-tag="工具" data-key="bench 基准 性能 测试">
+        <div class="pkg-top"><span class="pkg-name"><span>bench</span></span><span class="pkg-ver"><span>0.1.0</span></span></div>
+        <p class="pkg-desc"><span>微基准测试工具，直接输出耗时与内存。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>工具</span></span><button class="mini" data-cmd="impor get bench"><span>安装</span></button></div>
+      </article>
+      <article class="pkg" data-tag="系统" data-key="os 进程 线程 时间">
+        <div class="pkg-top"><span class="pkg-name"><span>os</span></span><span class="pkg-ver"><span>0.4.4</span></span></div>
+        <p class="pkg-desc"><span>进程、线程与时间，直连系统调用。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>系统</span></span><button class="mini" data-cmd="impor get os"><span>安装</span></button></div>
+      </article>
+    </div>
+    <p class="empty" id="pkgEmpty" hidden><span>没有匹配的包</span></p>
+    <p style="font-size:12px;color:var(--muted-2);padding:16px 0 76px;font-weight:300">
+      <span>以上为生态示例条目，版本与描述可在正式发布前替换。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== 视图：活动 ===== -->
+<section class="view" data-view="event" hidden>
+  <div class="wrap">
+    <div class="event-hero">
+      <div class="anim" style="--d:60ms">
+        <h1 class="event-title"><span>首届</span><span class="grad">Impor 挑战赛</span></h1>
+        <p class="event-sub">用自研语言，写你自己的工具。不设语言限制，只看它跑起来的那一刻。</p>
+        <div class="meta"><span>12.20 开启 · 线上 · 免费</span></div>
+        <div class="countdown">
+          <span class="cd-cell"><b class="cd-num" id="cdD">00</b><span class="cd-label">天</span></span>
+          <span class="cd-cell"><b class="cd-num" id="cdH">00</b><span class="cd-label">时</span></span>
+          <span class="cd-cell"><b class="cd-num" id="cdM">00</b><span class="cd-label">分</span></span>
+          <span class="cd-cell"><b class="cd-num" id="cdS">00</b><span class="cd-label">秒</span></span>
+        </div>
+        <div class="event-actions">
+          <a class="btn btn-primary" href="#signup"><span>立即报名</span></a>
+          <a class="btn btn-ghost" href="#eventRules"><span>查看规则</span></a>
+        </div>
+        <dl class="kv">
+          <div><dt>报名截止</dt><dd><span>12.18</span></dd></div>
+          <div><dt>作品提交</dt><dd><span>12.28</span></dd></div>
+          <div><dt>结果公布</dt><dd><span>01.06</span></dd></div>
+        </dl>
+      </div>
+
+      <div class="visual anim" style="--d:180ms">
+        <span class="visual-tag"><span>线上</span></span>
+        <svg viewBox="0 0 520 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a99bf8" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#5b58cf" stop-opacity=".15"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7b6cf6" stop-opacity=".05"/>
+              <stop offset="60%" stop-color="#a99bf8" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#c9bffb" stop-opacity=".12"/>
+            </linearGradient>
+            <radialGradient id="g3" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#a99bf8" stop-opacity=".38"/>
+              <stop offset="100%" stop-color="#7b6cf6" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="300" cy="225" r="150" fill="url(#g3)"/>
+          <g class="spin" stroke="url(#g1)" fill="none">
+            <circle cx="300" cy="225" r="196" stroke-width=".7" stroke-dasharray="2 7" opacity=".55"/>
+            <circle cx="300" cy="225" r="162" stroke-width=".8" opacity=".4"/>
+            <circle cx="300" cy="225" r="124" stroke-width=".7" opacity=".3"/>
+            <circle cx="300" cy="225" r="86" stroke-width=".9" opacity=".5" stroke-dasharray="18 6"/>
+          </g>
+          <g class="spin-r" stroke="url(#g2)" fill="none">
+            <circle cx="300" cy="225" r="140" stroke-width="1.1"/>
+            <circle cx="300" cy="225" r="104" stroke-width=".6"/>
+          </g>
+          <g stroke="url(#g2)" fill="none" stroke-width="1">
+            <path d="M96 372 L300 225 L470 118"/>
+            <path d="M96 118 L262 205 L470 372"/>
+            <path d="M164 60 L300 225 L164 396"/>
+          </g>
+          <g fill="#0d0d12" stroke="#a99bf8" stroke-width="1">
+            <circle cx="300" cy="225" r="6"/>
+            <circle cx="96" cy="372" r="4"/>
+            <circle cx="470" cy="118" r="4"/>
+            <circle cx="96" cy="118" r="4"/>
+            <circle cx="470" cy="372" r="4"/>
+          </g>
+          <circle cx="300" cy="225" r="2.4" fill="#ded7ff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="info-bar anim" style="--d:240ms">
+      <div class="info-col">
+        <h4><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-6 3 3 4-6"/></svg><span>赛道</span></h4>
+        <p><span>多主题赛道，任选其一或全部参加。</span></p>
+      </div>
+      <div class="info-col">
+        <h4><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4l8-8z"/></svg><span>工具链</span></h4>
+        <p><span>用语言本身写编译器、包管理与插件。</span></p>
+      </div>
+      <div class="info-col">
+        <h4><svg viewBox="0 0 24 24"><path d="M8 7l-4 5 4 5"/><path d="M16 7l4 5-4 5"/></svg><span>编译器</span></h4>
+        <p><span>从词法到机器码，自己做一条完整流水线。</span></p>
+      </div>
+      <div class="info-col">
+        <h4><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 12h3M9.5 10.5v3"/><circle cx="16" cy="13" r="1.2"/></svg><span>游戏</span></h4>
+        <p><span>创造世界，也创造框架。</span></p>
+      </div>
+    </div>
+
+    <div id="eventRules">
+      <div class="section-head anim" style="--d:120ms;margin-top:46px">
+        <p class="section-kicker"><span>How it works</span></p>
+        <h2 class="section-title">三步参加</h2>
+      </div>
+      <div class="rules">
+        <div class="rule anim" style="--d:200ms">
+          <p class="step"><span>01</span></p>
+          <h4>报名</h4>
+          <p>线上填写基本信息，12.18 前完成即可，无需任何前置资格。</p>
+        </div>
+        <div class="rule anim" style="--d:260ms">
+          <p class="step"><span>02</span></p>
+          <h4>开发</h4>
+          <p>用 Impor 完成作品，仓库公开，提交时可附一段运行演示。</p>
+        </div>
+        <div class="rule anim" style="--d:320ms">
+          <p class="step"><span>03</span></p>
+          <h4>评审</h4>
+          <p>按完成度、代码质量与创意三个维度打分，01.06 公布结果。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="signup anim" id="signup" style="--d:160ms">
+      <h3>报名</h3>
+      <p>填写后生成报名凭证，再一键提交到项目仓库的 Issues，即完成报名。</p>
+      <form id="signupForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName"><span>称呼</span></label>
+            <input id="fName" type="text" placeholder="怎么称呼你" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fGh"><span>GitHub 用户名</span></label>
+            <input id="fGh" type="text" placeholder="用于联系与收录作品" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fMail"><span>邮箱（选填）</span></label>
+            <input id="fMail" type="email" placeholder="方便接收赛程通知" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fTrack"><span>赛道</span></label>
+            <select id="fTrack">
+              <option value="工具链">工具链</option>
+              <option value="编译器">编译器</option>
+              <option value="游戏">游戏</option>
+              <option value="不限">还没想好</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fTeam"><span>队伍人数</span></label>
+            <input id="fTeam" type="number" min="1" max="4" value="1">
+          </div>
+        </div>
+        <div class="form-bottom">
+          <button class="btn btn-primary" type="submit"><span>生成报名凭证</span></button>
+          <span class="form-msg" id="formMsg"><span>最多 4 人组队</span></span>
+        </div>
+      </form>
+
+      <div class="signup-done" id="signupDone" hidden>
+        <div class="ticket">
+          <div class="ticket-top">
+            <span class="ticket-id"><span id="tkId">IMP-000000-0000</span></span>
+            <span class="tag"><span>待提交</span></span>
+          </div>
+          <div class="ticket-grid">
+            <div class="ticket-row"><span class="tk-k"><span>称呼</span></span><span id="tkName"><span>—</span></span></div>
+            <div class="ticket-row"><span class="tk-k"><span>GitHub</span></span><span id="tkGh"><span>—</span></span></div>
+            <div class="ticket-row"><span class="tk-k"><span>赛道</span></span><span id="tkTrack"><span>—</span></span></div>
+            <div class="ticket-row"><span class="tk-k"><span>队伍人数</span></span><span id="tkTeam"><span>—</span></span></div>
+            <div class="ticket-row"><span class="tk-k"><span>邮箱</span></span><span id="tkMail"><span>—</span></span></div>
+            <div class="ticket-row"><span class="tk-k"><span>生成时间</span></span><span id="tkTime"><span>—</span></span></div>
+          </div>
+          <div class="ticket-actions">
+            <a class="btn btn-primary" id="tkSubmit" href="#" target="_blank" rel="noopener"><span>在 GitHub 提交报名</span></a>
+            <button class="btn btn-ghost" id="tkCopy" type="button"><span>复制信息</span></button>
+            <button class="btn btn-ghost" id="tkReset" type="button"><span>重新填写</span></button>
+          </div>
+          <p class="ticket-note">
+            <span>点击「在 GitHub 提交报名」会打开一个已填好内容的 Issue 页面，确认提交即完成报名；凭证同时保存在本机，可随时回来查看。</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：下载 ===== -->
+<section class="view" data-view="download" hidden>
+  <div class="wrap">
+    <div class="dl-head anim" style="--d:60ms">
+      <p class="section-kicker"><span>Download</span></p>
+      <h1 class="page-title">下载 Impor</h1>
+      <p class="page-sub">单个二进制，解压即用。当前版本 v5.17。</p>
+    </div>
+
+    <div class="plat-grid anim" style="--d:120ms" id="platGrid">
+      <button class="plat on" data-plat="win">
+        <span class="plat-os"><span>Windows</span></span>
+        <span class="plat-arch"><span>x64 · zip</span></span>
+      </button>
+      <button class="plat" data-plat="mac">
+        <span class="plat-os"><span>macOS</span></span>
+        <span class="plat-arch"><span>arm64 · tar.gz</span></span>
+      </button>
+      <button class="plat" data-plat="linux">
+        <span class="plat-os"><span>Linux</span></span>
+        <span class="plat-arch"><span>x64 · tar.gz</span></span>
+      </button>
+      <button class="plat" data-plat="web">
+        <span class="plat-os"><span>Web</span></span>
+        <span class="plat-arch"><span>浏览器内运行</span></span>
+      </button>
+    </div>
+
+    <div class="dl-panel">
+      <div class="card anim" style="--d:180ms">
+        <p class="card-title"><span>当前选择</span></p>
+        <dl>
+          <div class="spec"><dt><span>平台</span></dt><dd><span id="dlOs">Windows</span></dd></div>
+          <div class="spec"><dt><span>文件名</span></dt><dd><span id="dlFile">impor-5.17-win-x64.zip</span></dd></div>
+          <div class="spec"><dt><span>架构</span></dt><dd><span id="dlArch">x86_64</span></dd></div>
+          <div class="spec"><dt><span>体积</span></dt><dd><span id="dlSize">12.4 MB</span></dd></div>
+          <div class="spec"><dt><span>运行时依赖</span></dt><dd><span>无</span></dd></div>
+          <div class="spec"><dt><span>仓库</span></dt><dd><span>github.com/Everett131113/Impor-Lang</span></dd></div>
+        </dl>
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <a class="btn btn-primary" id="dlBtn" href="https://github.com/Everett131113/Impor-Lang" target="_blank" rel="noopener"><span>前往下载</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Everett131113/Impor-Lang" target="_blank" rel="noopener"><span>查看源码</span></a>
+        </div>
+        <p style="font-size:12px;color:var(--muted-2);margin-top:14px;font-weight:300">
+          <span>源码与发布包托管在 GitHub，点击后在新标签打开仓库页面。</span>
+        </p>
+      </div>
+
+      <div class="card anim" style="--d:240ms">
+        <p class="card-title"><span>安装步骤</span></p>
+        <div style="margin-bottom:18px">
+          <div class="step-row"><b>1</b><span>下载并解压到任意目录</span></div>
+          <div class="step-row"><b>2</b><span>把该目录加入 PATH 环境变量</span></div>
+          <div class="step-row" style="margin-bottom:0"><b>3</b><span>执行 impor --version 确认安装</span></div>
+        </div>
+        <div class="codeblock" style="margin-bottom:0">
+          <div class="codeblock-bar"><span>终端</span><button class="mini" data-copy-text="impor --version&#10;impor run main.imp"><span>复制</span></button></div>
+          <pre>impor --version
+impor run main.imp</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="#/">
+        <span class="brand-mark"><span></span></span>
+        <span class="brand-name">Impor</span>
+      </a>
+      <span>从零写起的语言 · v5.17</span>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <b>产品</b>
+        <a href="#/"><span>首页</span></a>
+        <a href="#/features"><span>功能</span></a>
+        <a href="#/download"><span>下载</span></a>
+      </div>
+      <div class="foot-col">
+        <b>资源</b>
+        <a href="#/docs"><span>文档</span></a>
+        <a href="#/docs"><span>语法参考</span></a>
+        <a href="https://github.com/Everett131113/Impor-Lang" target="_blank" rel="noopener"><span>GitHub 仓库 ↗</span></a>
+      </div>
+      <div class="foot-col">
+        <b>社区</b>
+        <a href="#/event"><span>挑战赛</span></a>
+        <a href="#/eco"><span>生态</span></a>
+        <a href="#/event"><span>反馈</span></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 搜索弹层 ===== -->
+<div class="search-modal" id="searchModal">
+  <div class="search-panel">
+    <input class="search-input" id="searchInput" type="text" placeholder="搜索文档、页面、生态…">
+    <div class="search-results" id="searchResults"></div>
+    <div class="search-hint"><span>↑↓ 选择 · Enter 打开 · Esc 关闭</span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span></span></div>
+<button class="totop" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ========== 通用工具 ========== */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.querySelector('span').textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+  function copyText(text, btn){
+    var done = function(){
+      if(btn){
+        var s = btn.querySelector('span') || btn;
+        var old = s.textContent;
+        s.textContent = '已复制';
+        setTimeout(function(){ s.textContent = old; }, 1500);
+      } else { showToast('已复制'); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ showToast('复制失败，请手动选择'); });
+    } else { showToast('当前浏览器不支持自动复制'); }
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-copy-text]');
+    if(el){ copyText(el.getAttribute('data-copy-text'), el); }
+  });
+
+  /* ========== 首页代码示例切换 ========== */
+  var samples = [
+    { badge:'编译 0.001s', status:'build ok', lines:[
+      '<b class="k">func</b> main() {',
+      '    <b class="k">let</b> name = <em class="s">"Impor"</em>',
+      '    <b class="k">let</b> version = <em class="n">5.17</em>',
+      '    print(<em class="s">"hello, "</em> + name)',
+      '    <b class="k">return</b> <em class="n">0</em>',
+      '}'
+    ]},
+    { badge:'2 个文件', status:'linked', lines:[
+      '<b class="k">import</b> native64',
+      '<b class="k">func</b> build(src) {',
+      '    <b class="k">let</b> ast = parse(src)',
+      '    <b class="k">return</b> native64.gen(ast)',
+      '}'
+    ]},
+    { badge:'60 fps', status:'running', lines:[
+      '<b class="k">import</b> igame',
+      '<b class="k">func</b> main() {',
+      '    <b class="k">let</b> w = igame.world(<em class="n">320</em>, <em class="n">240</em>)',
+      '    w.spawn(<em class="s">"player"</em>)',
+      '    w.loop()   <em class="c">// 帧循环</em>',
+      '}'
+    ]}
+  ];
+  var heroCode = document.getElementById('heroCode');
+  var codeBadge = document.getElementById('codeBadge');
+  var codeStatus = document.getElementById('codeStatus');
+  var codeTabs = document.querySelectorAll('#codeTabs .tab');
+
+  function renderSample(i){
+    var s = samples[i];
+    heroCode.innerHTML = s.lines.map(function(line, idx){
+      return '<div class="ln"><i>' + (idx + 1) + '</i><span>' + line + '</span></div>';
+    }).join('');
+    codeBadge.textContent = s.badge;
+    codeStatus.textContent = s.status;
+    for(var t=0;t<codeTabs.length;t++){
+      codeTabs[t].classList.toggle('on', Number(codeTabs[t].getAttribute('data-sample')) === i);
+    }
+  }
+  renderSample(0);
+  for(var ti=0;ti<codeTabs.length;ti++){
+    (function(tab){
+      tab.addEventListener('click', function(){ renderSample(Number(tab.getAttribute('data-sample'))); });
+    })(codeTabs[ti]);
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var lines = heroCode.querySelectorAll('.ln span');
+    var text = Array.prototype.map.call(lines, function(l){ return l.textContent; }).join('\n');
+    copyText(text, this);
+  });
+
+  /* ========== 视图路由 ========== */
+  var VIEWS = ['home','docs','features','eco','event','download'];
+  var views = {};
+  VIEWS.forEach(function(k){ views[k] = document.querySelector('[data-view="' + k + '"]'); });
+  var navLinks = document.querySelectorAll('[data-nav]');
+  var lastKey = null;
+
+  function parseHash(){
+    var h = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
+    return VIEWS.indexOf(h) > -1 ? h : 'home';
+  }
+
+  function render(){
+    var key = parseHash();
+    VIEWS.forEach(function(k){
+      var el = views[k];
+      if(!el) return;
+      if(k === key){
+        el.hidden = false;
+        el.classList.remove('active');
+        void el.offsetWidth;
+        el.classList.add('active');
+      } else {
+        el.hidden = true;
+        el.classList.remove('active');
+      }
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('on', a.getAttribute('data-nav') === key);
+    });
+    document.getElementById('navLinks').classList.remove('open');
+    if(lastKey !== key){ window.scrollTo({top:0, behavior:'auto'}); }
+    lastKey = key;
+  }
+
+  function handleHash(){
+    var raw = decodeURIComponent((location.hash || '').replace(/^#\/?/, ''));
+    if(raw === '' || VIEWS.indexOf(raw) > -1){ render(); return; }
+    var target = document.getElementById(raw);
+    if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    else { render(); }
+  }
+  window.addEventListener('hashchange', handleHash);
+  render();
+
+  /* ========== 移动端菜单 ========== */
+  document.getElementById('menuBtn').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  /* ========== 功能页侧栏 ========== */
+  var sideTabs = document.querySelectorAll('.side-link');
+  Array.prototype.forEach.call(sideTabs, function(t){
+    t.addEventListener('click', function(){
+      Array.prototype.forEach.call(sideTabs, function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      if(t.getAttribute('data-tab') !== 'compile'){ showToast('该分栏内容待补充'); }
+    });
+  });
+
+  /* ========== 文档目录高亮 ========== */
+  var docToc = document.getElementById('docToc');
+  var docLinks = docToc.querySelectorAll('a');
+  function syncDocToc(){
+    if(parseHash() !== 'docs') return;
+    var current = docLinks[0];
+    Array.prototype.forEach.call(docLinks, function(a){
+      var id = a.getAttribute('href').replace('#','');
+      var sec = document.getElementById(id);
+      if(sec && sec.getBoundingClientRect().top < 150){ current = a; }
+    });
+    Array.prototype.forEach.call(docLinks, function(a){ a.classList.toggle('on', a === current); });
+  }
+  window.addEventListener('scroll', syncDocToc, {passive:true});
+
+  /* ========== 生态筛选 ========== */
+  var pkgGrid = document.getElementById('pkgGrid');
+  var pkgs = Array.prototype.slice.call(pkgGrid.querySelectorAll('.pkg'));
+  var pkgSearch = document.getElementById('pkgSearch');
+  var pkgEmpty = document.getElementById('pkgEmpty');
+  var activeTag = '全部';
+
+  function filterPkgs(){
+    var q = (pkgSearch.value || '').trim().toLowerCase();
+    var shown = 0;
+    pkgs.forEach(function(p){
+      var okTag = (activeTag === '全部') || (p.getAttribute('data-tag') === activeTag);
+      var key = (p.getAttribute('data-key') || '').toLowerCase();
+      var okKey = !q || key.indexOf(q) > -1;
+      var show = okTag && okKey;
+      p.hidden = !show;
+      if(show) shown++;
+    });
+    pkgEmpty.hidden = shown > 0;
+  }
+  document.getElementById('pkgChips').addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if(!chip) return;
+    activeTag = chip.getAttribute('data-tag');
+    Array.prototype.forEach.call(this.querySelectorAll('.chip'), function(c){
+      c.classList.toggle('on', c === chip);
+    });
+    filterPkgs();
+  });
+  pkgSearch.addEventListener('input', filterPkgs);
+
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-cmd]');
+    if(btn){ copyText(btn.getAttribute('data-cmd'), btn); }
+  });
+
+  /* ========== 下载页 ========== */
+  var REPO = 'https://github.com/Everett131113/Impor-Lang';
+  var PLATFORMS = {
+    win:   { os:'Windows', file:'impor-5.17-win-x64.zip',       arch:'x86_64', size:'12.4 MB', label:'前往下载', href:REPO },
+    mac:   { os:'macOS',   file:'impor-5.17-macos-arm64.tar.gz', arch:'arm64',  size:'11.8 MB', label:'前往下载', href:REPO },
+    linux: { os:'Linux',   file:'impor-5.17-linux-x64.tar.gz',   arch:'x86_64', size:'12.1 MB', label:'前往下载', href:REPO },
+    web:   { os:'Web',     file:'在线运行，无需下载',             arch:'—',      size:'—',      label:'在线试用', href:'#/features' }
+  };
+  var dlBtn = document.getElementById('dlBtn');
+  document.getElementById('platGrid').addEventListener('click', function(e){
+    var btn = e.target.closest('.plat');
+    if(!btn) return;
+    var d = PLATFORMS[btn.getAttribute('data-plat')];
+    var all = this.querySelectorAll('.plat');
+    Array.prototype.forEach.call(all, function(p){ p.classList.toggle('on', p === btn); });
+    document.getElementById('dlOs').textContent = d.os;
+    document.getElementById('dlFile').textContent = d.file;
+    document.getElementById('dlArch').textContent = d.arch;
+    document.getElementById('dlSize').textContent = d.size;
+    dlBtn.setAttribute('href', d.href);
+    dlBtn.setAttribute('target', d.href === REPO ? '_blank' : '_self');
+    dlBtn.querySelector('span').textContent = d.label;
+  });
+
+  /* ========== 活动倒计时 ========== */
+  var target = new Date('2026-12-20T10:00:00+08:00').getTime();
+  var cdD = document.getElementById('cdD'), cdH = document.getElementById('cdH');
+  var cdM = document.getElementById('cdM'), cdS = document.getElementById('cdS');
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var s = Math.floor(Math.max(0, target - Date.now()) / 1000);
+    cdD.textContent = pad(Math.floor(s / 86400));
+    cdH.textContent = pad(Math.floor(s % 86400 / 3600));
+    cdM.textContent = pad(Math.floor(s % 3600 / 60));
+    cdS.textContent = pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ========== 报名 ========== */
+  var form = document.getElementById('signupForm');
+  var formMsg = document.getElementById('formMsg');
+  var formMsgText = formMsg.querySelector('span');
+  var donePanel = document.getElementById('signupDone');
+  var STORE_KEY = 'impor_signup_v1';
+  var ticket = null;
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function makeId(){
+    var d = new Date();
+    var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'IMP-' + String(d.getFullYear()).slice(2) + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + rand;
+  }
+  function nowStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+           ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function issueUrl(t){
+    var title = '报名 · 首届 Impor 挑战赛 · ' + t.name;
+    var body = [
+      '报名号：' + t.id,
+      '称呼：' + t.name,
+      'GitHub：' + t.gh,
+      '邮箱：' + (t.mail || '—'),
+      '赛道：' + t.track,
+      '队伍人数：' + t.team,
+      '生成时间：' + t.time
+    ].join('\n');
+    return REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+  }
+  function ticketText(t){
+    return ['【首届 Impor 挑战赛 · 报名凭证】',
+      '报名号：' + t.id,
+      '称呼：' + t.name,
+      'GitHub：' + t.gh,
+      '邮箱：' + (t.mail || '—'),
+      '赛道：' + t.track,
+      '队伍人数：' + t.team,
+      '生成时间：' + t.time].join('\n');
+  }
+  function showTicket(t){
+    ticket = t;
+    document.getElementById('tkId').textContent = t.id;
+    document.getElementById('tkName').textContent = t.name;
+    document.getElementById('tkGh').textContent = '@' + t.gh;
+    document.getElementById('tkMail').textContent = t.mail || '—';
+    document.getElementById('tkTrack').textContent = t.track;
+    document.getElementById('tkTeam').textContent = t.team + ' 人';
+    document.getElementById('tkTime').textContent = t.time;
+    document.getElementById('tkSubmit').setAttribute('href', issueUrl(t));
+    form.hidden = true;
+    donePanel.hidden = false;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var gh = document.getElementById('fGh').value.trim().replace(/^@/, '');
+    var mail = document.getElementById('fMail').value.trim();
+    var track = document.getElementById('fTrack').value;
+    var team = Number(document.getElementById('fTeam').value);
+    formMsg.className = 'form-msg';
+    if(!name){ formMsgText.textContent = '请填写称呼'; formMsg.classList.add('err'); return; }
+    if(!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(gh)){
+      formMsgText.textContent = '请填写有效的 GitHub 用户名'; formMsg.classList.add('err'); return;
+    }
+    if(mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){
+      formMsgText.textContent = '邮箱格式不对'; formMsg.classList.add('err'); return;
+    }
+    if(!(team >= 1 && team <= 4)){
+      formMsgText.textContent = '队伍人数为 1–4 人'; formMsg.classList.add('err'); return;
+    }
+    formMsgText.textContent = '最多 4 人组队';
+    var t = { id: makeId(), name: name, gh: gh, mail: mail, track: track, team: team, time: nowStr() };
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(t)); } catch(err){}
+    showTicket(t);
+    showToast('报名凭证已生成');
+    donePanel.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  document.getElementById('tkCopy').addEventListener('click', function(){
+    if(ticket){ copyText(ticketText(ticket), this); }
+  });
+  document.getElementById('tkReset').addEventListener('click', function(){
+    donePanel.hidden = true;
+    form.hidden = false;
+    formMsg.className = 'form-msg';
+    formMsgText.textContent = '最多 4 人组队';
+    try { localStorage.removeItem(STORE_KEY); } catch(err){}
+    form.querySelector('#fName').focus();
+  });
+
+  try {
+    var saved = localStorage.getItem(STORE_KEY);
+    if(saved){
+      var parsed = JSON.parse(saved);
+      if(parsed && parsed.id){ showTicket(parsed); }
+    }
+  } catch(err){}
+
+  /* ========== 全局搜索 ========== */
+  var INDEX = [
+    { t:'首页', d:'产品总览', h:'#/', type:'页面' },
+    { t:'即时编译', d:'功能页 · 编译', h:'#/features', type:'功能' },
+    { t:'语法与流水线', d:'功能页', h:'#/features', type:'功能' },
+    { t:'安装 Impor', d:'文档 · 安装', h:'#/docs', type:'文档' },
+    { t:'第一个程序', d:'文档 · 入门', h:'#/docs', type:'文档' },
+    { t:'变量与类型', d:'文档 · 语法', h:'#/docs', type:'文档' },
+    { t:'函数', d:'文档 · 语法', h:'#/docs', type:'文档' },
+    { t:'工具链命令', d:'impor run / build / get / test', h:'#/docs', type:'文档' },
+    { t:'生态与包', d:'core / igame / native64', h:'#/eco', type:'生态' },
+    { t:'下载 v5.17', d:'Windows / macOS / Linux / Web', h:'#/download', type:'页面' },
+    { t:'首届 Impor 挑战赛', d:'12.20 开启 · 线上', h:'#/event', type:'活动' },
+    { t:'报名', d:'挑战赛报名表', h:'#/event', type:'活动' }
+  ];
+  var modal = document.getElementById('searchModal');
+  var input = document.getElementById('searchInput');
+  var results = document.getElementById('searchResults');
+  var selIdx = 0, shown = [];
+
+  function renderResults(q){
+    var kw = (q || '').trim().toLowerCase();
+    shown = INDEX.filter(function(it){
+      return !kw || (it.t + it.d + it.type).toLowerCase().indexOf(kw) > -1;
+    });
+    if(!shown.length){
+      results.innerHTML = '<div class="sr-none"><span>没有找到相关内容</span></div>';
+      return;
+    }
+    if(selIdx >= shown.length) selIdx = 0;
+    results.innerHTML = shown.map(function(it, i){
+      return '<div class="sr-item' + (i === selIdx ? ' sel' : '') + '" data-h="' + it.h + '">' +
+             '<span><span>' + it.t + '</span> <span style="color:var(--muted-2);font-size:12px">' + it.d + '</span></span>' +
+             '<span class="sr-type"><span>' + it.type + '</span></span></div>';
+    }).join('');
+  }
+  function openSearch(){
+    modal.classList.add('open');
+    input.value = '';
+    selIdx = 0;
+    renderResults('');
+    setTimeout(function(){ input.focus(); }, 40);
+  }
+  function closeSearch(){ modal.classList.remove('open'); }
+  function go(hash){
+    closeSearch();
+    if(location.hash === hash){ render(); } else { location.hash = hash; }
+  }
+  document.getElementById('searchOpen').addEventListener('click', openSearch);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeSearch(); });
+  input.addEventListener('input', function(){ selIdx = 0; renderResults(this.value); });
+  results.addEventListener('click', function(e){
+    var item = e.target.closest('.sr-item');
+    if(item){ go(item.getAttribute('data-h')); }
+  });
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')){
+      e.preventDefault(); openSearch(); return;
+    }
+    if(!modal.classList.contains('open')) return;
+    if(e.key === 'Escape'){ closeSearch(); }
+    else if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      if(!shown.length) return;
+      selIdx = (selIdx + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length;
+      renderResults(input.value);
+    } else if(e.key === 'Enter'){
+      if(shown[selIdx]) go(shown[selIdx].h);
+    }
+  });
+
+  /* ========== 回到顶部 ========== */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 600);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
