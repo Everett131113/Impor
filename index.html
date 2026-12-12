@@ -7,13 +7,21 @@
 <meta name="description" content="Impor（I++）是一门从词法分析到后端全部自研的编程语言，中文关键字可用，编译只需毫秒，产出自包含的 exe 与 C ABI 动态库。">
 <meta property="og:title" content="Impor（I++） · 从零写起的语言">
 <meta property="og:description" content="Impor（I++）官方站点：语言文档、生态、下载与首届挑战赛。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://impor.js.org/">
+<meta property="og:image" content="https://impor-lang.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Impor（I++）从零写起的语言">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://impor-lang.netlify.app/og.jpg">
 <meta name="theme-color" content="#0c0c10">
 <meta name="author" content="Everett131113">
 <link rel="canonical" href="https://impor.js.org/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b6cf6'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='27' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EI%2B%2B%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Impor","alternateName":"Impor（I++）","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Impor（I++）是一门从词法分析到后端全部自研的编程语言，中文关键字可用，编译只需毫秒，产出自包含的 exe 与 C ABI 动态库。","url":"https://impor.js.org/","downloadUrl":"https://github.com/Everett131113/Impor-Lang","codeRepository":"https://github.com/Everett131113/Impor-Lang","softwareVersion":"5.17","license":"https://github.com/Everett131113/Impor-Lang/blob/main/LICENSE"}</script>
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Impor","alternateName":"Impor（I++）","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Impor（I++）是一门从词法分析到后端全部自研的编程语言，中文关键字可用，编译只需毫秒，产出自包含的 exe 与 C ABI 动态库。","url":"https://impor.js.org/","downloadUrl":"https://github.com/Everett131113/impor-lang/releases/latest","codeRepository":"https://github.com/Everett131113/impor-lang","softwareVersion":"5.17.0","license":"https://github.com/Everett131113/impor-lang/blob/main/LICENSE"}</script>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* ========== 基础变量 ========== */
@@ -605,6 +613,22 @@ kbd{
   .section{padding:44px 0;}
   .cta{padding:24px 18px;}
 }
+/* 在线试用 */
+.run-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.run-grid{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;}
+.run-pane{background:#0d0d12;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;}
+.run-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line-soft);font-size:12px;color:var(--muted);font-family:var(--mono);}
+.run-code{margin:0;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.8;color:#c9c7d6;white-space:pre;overflow:auto;max-height:360px;}
+.run-code .k{color:#a99bf8;}
+.run-code .s{color:#7fd1b9;}
+.run-code .n{color:#e0b877;}
+.run-code .c{color:#6f6d7d;}
+.run-out{margin:0;padding:16px 18px;font-family:var(--mono);font-size:13px;line-height:1.8;color:#d8d6e4;white-space:pre-wrap;overflow:auto;min-height:150px;max-height:360px;flex:1;}
+.run-out .dim{color:var(--muted-2);}
+@media (max-width:860px){
+  .run-grid{grid-template-columns:1fr;}
+  .run-bar #runBtn{margin-left:0;width:100%;justify-content:center;}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important;}
   html{scroll-behavior:auto;}
@@ -627,6 +651,7 @@ kbd{
     <nav class="nav-links" id="navLinks">
       <a href="#/" data-nav="home"><span>首页</span></a>
       <a href="#/docs" data-nav="docs"><span>文档</span></a>
+      <a href="#/run" data-nav="run"><span>试用</span></a>
       <a href="#/eco" data-nav="eco"><span>生态</span></a>
       <a href="#/event" data-nav="event"><span>活动</span></a>
       <a href="#/download" data-nav="download"><span>下载</span></a>
@@ -657,12 +682,12 @@ kbd{
         <p class="hero-sub">Impor（I++）是一门完全自研的编程语言，从词法分析到机器码全部自己实现，编译只需毫秒。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/download"><span>下载编译</span></a>
-          <a class="btn btn-ghost" href="#/features"><span>在线试用</span></a>
+          <a class="btn btn-ghost" href="#/run"><span>在线试用</span></a>
         </div>
         <ul class="stats">
           <li><span class="stat-num">3 分钟</span><span class="stat-label">上手</span></li>
           <li><span class="stat-num">0 依赖</span><span class="stat-label">运行时</span></li>
-          <li><span class="stat-num">4 平台</span><span class="stat-label">跨端</span></li>
+          <li><span class="stat-num">单文件</span><span class="stat-label">直接产物</span></li>
         </ul>
       </div>
 
@@ -727,7 +752,7 @@ kbd{
         <p>不用装环境，浏览器里就能编译、运行、看输出。</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="#/features"><span>进入在线编辑器</span></a>
+        <a class="btn btn-primary" href="#/run"><span>在浏览器里跑一段</span></a>
         <a class="btn btn-ghost" href="#/docs"><span>看文档</span></a>
       </div>
     </div>
@@ -756,7 +781,7 @@ kbd{
           <pre>impor --version
 impor run main.imp</pre>
         </div>
-        <div class="note"><span>还没下载？先去下载页选择你的平台，Windows、macOS 与 Linux 都提供预编译二进制。</span></div>
+        <div class="note"><span>还没下载？Windows x64 有预编译包，macOS 与 Linux 用仓库里的 tools/build_posix.sh 从源码构建。也可以直接从 Releases 页面拿全部资产。</span></div>
 
         <h2 id="docHello">第一个程序</h2>
         <p class="doc-p">新建一个 <code>main.imp</code>，入口函数是 <code>main</code>，运行后会把字符串打印到终端。</p>
@@ -921,6 +946,39 @@ let list = [1, 2, 3]</pre>
   </div>
 </section>
 
+<!-- ===== 视图：在线试用 ===== -->
+<section class="view" data-view="run" hidden>
+  <div class="wrap">
+    <div class="section-head anim" style="--d:60ms">
+      <p class="section-kicker"><span>Playground</span></p>
+      <h1 class="page-title">在这里直接跑</h1>
+      <p class="page-sub">下面三段程序都是真实的编译产物：编译器把它们从 .impor 编译成 WebAssembly，点「运行」由浏览器自己的 WebAssembly 引擎执行，输出是它真的打印出来的。</p>
+    </div>
+
+    <div class="run-bar anim" style="--d:120ms" id="runTabs">
+      <button class="chip on" data-run="0"><span>hello.impor</span></button>
+      <button class="chip" data-run="1"><span>fib.impor</span></button>
+      <button class="chip" data-run="2"><span>float.impor</span></button>
+      <button class="btn btn-primary" id="runBtn" style="margin-left:auto"><span>运行</span></button>
+    </div>
+
+    <div class="run-grid anim" style="--d:180ms">
+      <div class="run-pane">
+        <div class="run-head"><span id="runFile">hello.impor</span><span id="runMeta">wasm · 1086 B</span></div>
+        <pre class="run-code" id="runCode"></pre>
+      </div>
+      <div class="run-pane">
+        <div class="run-head"><span>输出</span><span id="runTime">未运行</span></div>
+        <pre class="run-out" id="runOut"><span class="dim">点「运行」，由浏览器的 WebAssembly 引擎执行这段程序。</span></pre>
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:var(--muted-2);padding:16px 0 70px;font-weight:300">
+      <span>WASM 后端当前覆盖整数与浮点、字符串、while、if 和函数调用，超出子集会在编译期抛 WasmUnsupported。想跑自己的代码：下载 v5.17.0 后执行 impor run your.impor。</span>
+    </p>
+  </div>
+</section>
+
 <!-- ===== 视图：生态 ===== -->
 <section class="view" data-view="eco" hidden>
   <div class="wrap">
@@ -928,7 +986,7 @@ let list = [1, 2, 3]</pre>
       <div>
         <p class="section-kicker"><span>Ecosystem</span></p>
         <h1 class="page-title">生态</h1>
-        <p class="page-sub">全部用 Impor 自己写的包，装一个就够用。</p>
+        <p class="page-sub">全部用 Impor 自己写，全部开源，点「源码」就能看到实现。</p>
       </div>
       <label class="eco-search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -938,64 +996,94 @@ let list = [1, 2, 3]</pre>
 
     <div class="chips" id="pkgChips">
       <button class="chip on" data-tag="全部"><span>全部</span></button>
-      <button class="chip" data-tag="基础"><span>基础</span></button>
-      <button class="chip" data-tag="编译器"><span>编译器</span></button>
-      <button class="chip" data-tag="游戏"><span>游戏</span></button>
+      <button class="chip" data-tag="服务端"><span>服务端</span></button>
+      <button class="chip" data-tag="前端"><span>前端</span></button>
+      <button class="chip" data-tag="工具链"><span>工具链</span></button>
       <button class="chip" data-tag="系统"><span>系统</span></button>
-      <button class="chip" data-tag="工具"><span>工具</span></button>
-      <button class="chip" data-tag="AI"><span>AI</span></button>
+      <button class="chip" data-tag="示例"><span>示例</span></button>
     </div>
 
     <div class="pkg-grid" id="pkgGrid">
-      <article class="pkg" data-tag="基础" data-key="core 标准库 字符串 集合 格式化">
-        <div class="pkg-top"><span class="pkg-name"><span>core</span></span><span class="pkg-ver"><span>0.9.2</span></span></div>
-        <p class="pkg-desc"><span>标准库核心：字符串、集合与格式化输出。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>基础</span></span><button class="mini" data-cmd="impor get core"><span>安装</span></button></div>
+      <article class="pkg" data-tag="服务端" data-key="impor_httpd http 服务 路由 中间件">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_httpd</span></span></div>
+        <p class="pkg-desc"><span>用纯 .impor 写一个能跑的 HTTP 服务，含路由与中间件。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>服务端</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_httpd" target="_blank" rel="noopener"><span>源码</span></a></div>
       </article>
-      <article class="pkg" data-tag="编译器" data-key="native64 后端 机器码 编译">
-        <div class="pkg-top"><span class="pkg-name"><span>native64</span></span><span class="pkg-ver"><span>0.2.5</span></span></div>
-        <p class="pkg-desc"><span>直接生成机器码的后端，无中间表示开销。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>编译器</span></span><button class="mini" data-cmd="impor get native64"><span>安装</span></button></div>
+      <article class="pkg" data-tag="服务端" data-key="impor_httpbin 二进制 keep-alive 并发 中间件">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_httpbin</span></span></div>
+        <p class="pkg-desc"><span>一套栈跑通二进制响应、keep-alive、并发与中间件。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>服务端</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_httpbin" target="_blank" rel="noopener"><span>源码</span></a></div>
       </article>
-      <article class="pkg" data-tag="游戏" data-key="igame 游戏引擎 帧循环 精灵">
-        <div class="pkg-top"><span class="pkg-name"><span>igame</span></span><span class="pkg-ver"><span>0.3.0</span></span></div>
-        <p class="pkg-desc"><span>2D 游戏引擎，帧循环、精灵渲染与输入处理。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>游戏</span></span><button class="mini" data-cmd="impor get igame"><span>安装</span></button></div>
+      <article class="pkg" data-tag="服务端" data-key="impor_binhttp 二进制 请求 客户端 网络">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_binhttp</span></span></div>
+        <p class="pkg-desc"><span>纯 .impor 发出真实的二进制 HTTP 请求。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>服务端</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_binhttp" target="_blank" rel="noopener"><span>源码</span></a></div>
       </article>
-      <article class="pkg" data-tag="AI" data-key="huigu 训练框架 模型 张量">
-        <div class="pkg-top"><span class="pkg-name"><span>huigu</span></span><span class="pkg-ver"><span>0.1.4</span></span></div>
-        <p class="pkg-desc"><span>训练框架，纯 Impor 实现张量与反向传播。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>AI</span></span><button class="mini" data-cmd="impor get huigu"><span>安装</span></button></div>
+      <article class="pkg" data-tag="前端" data-key="impor_ui dom 渲染 页面">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_ui</span></span></div>
+        <p class="pkg-desc"><span>用纯 .impor 直接操作页面 DOM，不经过任何框架。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>前端</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_ui" target="_blank" rel="noopener"><span>源码</span></a></div>
       </article>
-      <article class="pkg" data-tag="系统" data-key="fsx 文件 路径 跨平台">
-        <div class="pkg-top"><span class="pkg-name"><span>fsx</span></span><span class="pkg-ver"><span>0.6.0</span></span></div>
-        <p class="pkg-desc"><span>跨平台文件与路径操作，含原子写入。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>系统</span></span><button class="mini" data-cmd="impor get fsx"><span>安装</span></button></div>
+      <article class="pkg" data-tag="前端" data-key="impor_frontend 表单 虚拟列表 状态 持久化">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_frontend</span></span></div>
+        <p class="pkg-desc"><span>持久化、批量表单、虚拟列表、属性与事件覆盖。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>前端</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_frontend" target="_blank" rel="noopener"><span>源码</span></a></div>
       </article>
-      <article class="pkg" data-tag="工具" data-key="pkg 包管理 依赖 解析">
-        <div class="pkg-top"><span class="pkg-name"><span>pkg</span></span><span class="pkg-ver"><span>0.5.3</span></span></div>
-        <p class="pkg-desc"><span>包管理器与依赖解析，支持锁定版本。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>工具</span></span><button class="mini" data-cmd="impor get pkg"><span>安装</span></button></div>
+      <article class="pkg" data-tag="前端" data-key="impor_browser_dom 事件循环 dom 浏览器">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_browser_dom</span></span></div>
+        <p class="pkg-desc"><span>浏览器里「能读 DOM + 能跑事件循环」的最小样例。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>前端</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_browser_dom" target="_blank" rel="noopener"><span>源码</span></a></div>
       </article>
-      <article class="pkg" data-tag="工具" data-key="http 服务 路由 请求">
-        <div class="pkg-top"><span class="pkg-name"><span>http</span></span><span class="pkg-ver"><span>0.4.1</span></span></div>
-        <p class="pkg-desc"><span>极简 HTTP 服务，三行起一个端口。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>工具</span></span><button class="mini" data-cmd="impor get http"><span>安装</span></button></div>
+      <article class="pkg" data-tag="前端" data-key="impor_wasm_dom wasm 导出 dom 绑定">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_wasm_dom</span></span></div>
+        <p class="pkg-desc"><span>编译到 WebAssembly，导出函数并接最小 DOM 绑定。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>前端</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_wasm_dom" target="_blank" rel="noopener"><span>源码</span></a></div>
       </article>
-      <article class="pkg" data-tag="工具" data-key="bench 基准 性能 测试">
-        <div class="pkg-top"><span class="pkg-name"><span>bench</span></span><span class="pkg-ver"><span>0.1.0</span></span></div>
-        <p class="pkg-desc"><span>微基准测试工具，直接输出耗时与内存。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>工具</span></span><button class="mini" data-cmd="impor get bench"><span>安装</span></button></div>
+      <article class="pkg" data-tag="工具链" data-key="impor_ssg 静态站点 生成器 html">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_ssg</span></span></div>
+        <p class="pkg-desc"><span>静态站点生成器，把模板渲染成一堆 HTML。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>工具链</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_ssg" target="_blank" rel="noopener"><span>源码</span></a></div>
       </article>
-      <article class="pkg" data-tag="系统" data-key="os 进程 线程 时间">
-        <div class="pkg-top"><span class="pkg-name"><span>os</span></span><span class="pkg-ver"><span>0.4.4</span></span></div>
-        <p class="pkg-desc"><span>进程、线程与时间，直连系统调用。</span></p>
-        <div class="pkg-foot"><span class="tag"><span>系统</span></span><button class="mini" data-cmd="impor get os"><span>安装</span></button></div>
+      <article class="pkg" data-tag="工具链" data-key="impor_sqlite_report sqlite 报表 统计">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_sqlite_report</span></span></div>
+        <p class="pkg-desc"><span>SQLite 报表工具，把查询结果直接排成可读报表。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>工具链</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_sqlite_report" target="_blank" rel="noopener"><span>源码</span></a></div>
+      </article>
+      <article class="pkg" data-tag="工具链" data-key="impor_action github action ci 零依赖">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_action</span></span></div>
+        <p class="pkg-desc"><span>零依赖的 GitHub Action，用来在 CI 里跑 Impor。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>工具链</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_action" target="_blank" rel="noopener"><span>源码</span></a></div>
+      </article>
+      <article class="pkg" data-tag="工具链" data-key="vscode-impor 编辑器 语法高亮 扩展 vsix">
+        <div class="pkg-top"><span class="pkg-name"><span>vscode-impor</span></span></div>
+        <p class="pkg-desc"><span>VS Code 扩展：语法高亮、语言配置与命令，随版本发布 vsix。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>工具链</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/vscode-impor" target="_blank" rel="noopener"><span>源码</span></a></div>
+      </article>
+      <article class="pkg" data-tag="系统" data-key="impor_supervise 进程 守护 重启">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_supervise</span></span></div>
+        <p class="pkg-desc"><span>纯 .impor 的进程守护，挂了会自己拉起来。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>系统</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_supervise" target="_blank" rel="noopener"><span>源码</span></a></div>
+      </article>
+      <article class="pkg" data-tag="示例" data-key="impor_todo 表单 列表 局部刷新 页面">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_todo</span></span></div>
+        <p class="pkg-desc"><span>真实页面：表单 + 列表 + 局部刷新，一个文件跑完。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>示例</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_todo" target="_blank" rel="noopener"><span>源码</span></a></div>
+      </article>
+      <article class="pkg" data-tag="示例" data-key="impor_focus 计时器 专注 小工具">
+        <div class="pkg-top"><span class="pkg-name"><span>impor_focus</span></span></div>
+        <p class="pkg-desc"><span>专注计时器，拿来演示状态与定时器怎么写。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>示例</span></span><a class="mini" href="https://github.com/Everett131113/impor-lang/tree/main/apps/impor_focus" target="_blank" rel="noopener"><span>源码</span></a></div>
+      </article>
+      <article class="pkg" data-tag="示例" data-key="impor-site 社区 示例 教程 50">
+        <div class="pkg-top"><span class="pkg-name"><span>impor-site</span></span></div>
+        <p class="pkg-desc"><span>社区站：50 个可直接复制运行的示例程序。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>示例</span></span><a class="mini" href="https://everett131113.github.io/impor-site/" target="_blank" rel="noopener"><span>打开</span></a></div>
       </article>
     </div>
+    
     <p class="empty" id="pkgEmpty" hidden><span>没有匹配的包</span></p>
     <p style="font-size:12px;color:var(--muted-2);padding:16px 0 76px;font-weight:300">
-      <span>以上为生态示例条目，版本与描述可在正式发布前替换。</span>
+      <span>以上都来自 impor-lang 仓库的 apps/ 目录与 vscode-impor 扩展，点「源码」可直接看实现。</span>
     </p>
   </div>
 </section>
@@ -1185,25 +1273,25 @@ let list = [1, 2, 3]</pre>
     <div class="dl-head anim" style="--d:60ms">
       <p class="section-kicker"><span>Download</span></p>
       <h1 class="page-title">下载 Impor（I++）</h1>
-      <p class="page-sub">单个二进制，解压即用。当前版本 v5.17。</p>
+      <p class="page-sub">Windows x64 预编译包，解压即用。当前版本 v5.17.0，2026-12-05 发布。</p>
     </div>
 
     <div class="plat-grid anim" style="--d:120ms" id="platGrid">
       <button class="plat on" data-plat="win">
-        <span class="plat-os"><span>Windows</span></span>
-        <span class="plat-arch"><span>x64 · zip</span></span>
+        <span class="plat-os"><span>Windows x64</span></span>
+        <span class="plat-arch"><span>zip · 79.4 MB</span></span>
       </button>
-      <button class="plat" data-plat="mac">
-        <span class="plat-os"><span>macOS</span></span>
-        <span class="plat-arch"><span>arm64 · tar.gz</span></span>
+      <button class="plat" data-plat="vsix">
+        <span class="plat-os"><span>VS Code 扩展</span></span>
+        <span class="plat-arch"><span>vsix · 20.7 KB</span></span>
       </button>
-      <button class="plat" data-plat="linux">
-        <span class="plat-os"><span>Linux</span></span>
-        <span class="plat-arch"><span>x64 · tar.gz</span></span>
+      <button class="plat" data-plat="downloader">
+        <span class="plat-os"><span>下载器</span></span>
+        <span class="plat-arch"><span>exe · 14.5 KB</span></span>
       </button>
-      <button class="plat" data-plat="web">
-        <span class="plat-os"><span>Web</span></span>
-        <span class="plat-arch"><span>浏览器内运行</span></span>
+      <button class="plat" data-plat="src">
+        <span class="plat-os"><span>macOS / Linux</span></span>
+        <span class="plat-arch"><span>从源码构建</span></span>
       </button>
     </div>
 
@@ -1211,19 +1299,20 @@ let list = [1, 2, 3]</pre>
       <div class="card anim" style="--d:180ms">
         <p class="card-title"><span>当前选择</span></p>
         <dl>
-          <div class="spec"><dt><span>平台</span></dt><dd><span id="dlOs">Windows</span></dd></div>
-          <div class="spec"><dt><span>文件名</span></dt><dd><span id="dlFile">impor-5.17-win-x64.zip</span></dd></div>
-          <div class="spec"><dt><span>架构</span></dt><dd><span id="dlArch">x86_64</span></dd></div>
-          <div class="spec"><dt><span>体积</span></dt><dd><span id="dlSize">12.4 MB</span></dd></div>
+          <div class="spec"><dt><span>平台</span></dt><dd><span id="dlOs">Windows x64</span></dd></div>
+          <div class="spec"><dt><span>文件名</span></dt><dd><span id="dlFile">Impor-5.17.0-Windows-x64.zip</span></dd></div>
+          <div class="spec"><dt><span>体积</span></dt><dd><span id="dlSize">79.4 MB</span></dd></div>
+          <div class="spec"><dt><span>发布时间</span></dt><dd><span id="dlArch">2026-12-05</span></dd></div>
+          <div class="spec"><dt><span>校验</span></dt><dd><span id="dlSha">SHA256 随包提供</span></dd></div>
           <div class="spec"><dt><span>运行时依赖</span></dt><dd><span>无</span></dd></div>
-          <div class="spec"><dt><span>仓库</span></dt><dd><span>github.com/Everett131113/Impor-Lang</span></dd></div>
+          <div class="spec"><dt><span>仓库</span></dt><dd><span>github.com/Everett131113/impor-lang</span></dd></div>
         </dl>
         <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
-          <a class="btn btn-primary" id="dlBtn" href="https://github.com/Everett131113/Impor-Lang" target="_blank" rel="noopener"><span>前往下载</span></a>
-          <a class="btn btn-ghost" href="https://github.com/Everett131113/Impor-Lang" target="_blank" rel="noopener"><span>查看源码</span></a>
+          <a class="btn btn-primary" id="dlBtn" href="https://github.com/Everett131113/impor-lang/releases/download/v5.17.0/Impor-5.17.0-Windows-x64.zip" target="_blank" rel="noopener"><span>下载 zip</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Everett131113/impor-lang" target="_blank" rel="noopener"><span>查看源码</span></a>
         </div>
         <p style="font-size:12px;color:var(--muted-2);margin-top:14px;font-weight:300">
-          <span>源码与发布包托管在 GitHub，点击后在新标签打开仓库页面。</span>
+          <span>数据取自 GitHub Releases 的 v5.17.0（2026-12-05 发布），下载直连发布资产，不经过任何中转。</span>
         </p>
       </div>
 
@@ -1267,7 +1356,7 @@ impor run main.imp</pre>
         <b>资源</b>
         <a href="#/docs"><span>文档</span></a>
         <a href="#/docs"><span>语法参考</span></a>
-        <a href="https://github.com/Everett131113/Impor-Lang" target="_blank" rel="noopener"><span>GitHub 仓库 ↗</span></a>
+        <a href="https://github.com/Everett131113/impor-lang" target="_blank" rel="noopener"><span>GitHub 仓库 ↗</span></a>
       </div>
       <div class="foot-col">
         <b>社区</b>
@@ -1379,7 +1468,7 @@ impor run main.imp</pre>
   });
 
   /* ========== 视图路由 ========== */
-  var VIEWS = ['home','docs','features','eco','event','download'];
+  var VIEWS = ['home','docs','features','run','eco','event','download'];
   var views = {};
   VIEWS.forEach(function(k){ views[k] = document.querySelector('[data-view="' + k + '"]'); });
   var navLinks = document.querySelectorAll('[data-nav]');
@@ -1489,13 +1578,87 @@ impor run main.imp</pre>
     if(btn){ copyText(btn.getAttribute('data-cmd'), btn); }
   });
 
+  /* ========== 在线试用（真 WebAssembly） ========== */
+  var RUN_SAMPLES = [{"file":"hello.impor","size":"1086 B","code":"print(\"hello, impor\")\nvar i = 0\nwhile i < 3\n    print(\"line\", i)\n    i = i + 1\nprint(\"done\")","wasm":"AGFzbQEAAAABIQdgAn5+AX5gAX4BfmABfwF/YAAAYAF+AGACf38AYAF8AAJhBgNlbnYLcHJpbnRfYmVnaW4AAwNlbnYJcHJpbnRfaTY0AAQDZW52CXByaW50X3N0cgAFA2VudghwcmludF9ubAADA2VudghvdmVyZmxvdwADA2VudglwcmludF9mNjQABgMNDAAAAAEAAAAAAgAAAwUDAQAQBg0CfwFBgIAIC34BQgALBxMCBl9zdGFydAARBm1lbW9yeQIACs8GDDsBAX4gACABfCECIAJCAFMgAEIAVXEgAUIAVXEEQBAEAAsgAkIAVSAAQgBTcSABQgBTcQRAEAQACyACCzsBAX4gACABfSECIAJCAFMgAEIAU3EgAUIAVXEEQBAEAAsgAkIAVSAAQgBVcSABQgBTcQRAEAQACyACCzwBAX4gACABfiECIAFQBEAFIABCf1EgAUKAgICAgICAgIB/UXEEQBAEAAsgAiABfyAAUgRAEAQACwsgAgshAQF+IABCAH0hASAAQoCAgICAgICAgH9RBEAQBAALIAELLwEBfiABUARAAAsgACABgSECIAJCAFIgAkIAUyABQgBTc3EEQCACIAF8IQILIAILUQEGfyAAQiCIpyECIACnIQMgAUIgiKchBCABpyEFIAMgBWohBiMAIQcgByACIAP8CgAAIAcgA2ogBCAF/AoAACAHIAZqJAAgB6xCIIYgBqyEC2cBBn8gAEIgiKchAiAApyEDIAGnIQYgBkEATARAQgAPCyADIAZsIQQjACEFIAUgBGokAEEAIQcCQANAIAcgBk4NASAFIAcgA2xqIAIgA/wKAAAgB0EBaiEHDAALCyAFrEIghiAErIQLXAEFfyAAQiCIpyECIACnIQMgAUIgiKchBCABpyEFIAMgBUcEQEIADwtBACEGAkADQCAGIANODQEgAiAGai0AACAEIAZqLQAARwRAQgAPCyAGQQFqIQYMAAsLQgELEQEBfyMAIQEjACAAaiQAIAELNwIBfwF+IABCIIinIQIgAEL/////D4MhAyABQgBTBEAACyABIANZBEAACyACIAFCA4anaikDAAtfBQF/AX4BfgF/AX4gAEIgiKchAiAAQv////8PgyEDQgAhBAJAA0AgBCADWQ0BIAIgBEIEhqdqIQUgBSkDACEGIAYgARANpwRAIAVBCGopAwAPCyAEQgF8IQQMAAsLAAuEAQEDfhAAQoyAgICAgAEhACAAQiCIpyAAQv////8Pg6cQAhADQgAkAQJAA0AjAUIDU0UNARAAQoSAgIDAgQEhASABQiCIpyABQv////8Pg6cQAiMBEAEQAyMBQgEQBiQBDAALCxAAQoSAgICAggEhAiACQiCIpyACQv////8Pg6cQAhADCwskAQBBgAgLHWhlbGxvLCBpbXBvcmxpbmVkb25lVHJ1ZUZhbHNl"},{"file":"fib.impor","size":"1077 B","code":"def fib(n)\n    if n < 2\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nvar i = 0\nwhile i < 10\n    print(\"fib\", i, \"=\", fib(i))\n    i = i + 1","wasm":"AGFzbQEAAAABIQdgAn5+AX5gAX4BfmABfwF/YAAAYAF+AGACf38AYAF8AAJhBgNlbnYLcHJpbnRfYmVnaW4AAwNlbnYJcHJpbnRfaTY0AAQDZW52CXByaW50X3N0cgAFA2VudghwcmludF9ubAADA2VudghvdmVyZmxvdwADA2VudglwcmludF9mNjQABgMODQAAAAEAAAAAAgAAAQMFAwEAEAYNAn8BQYCACAt+AUIACwcTAgZfc3RhcnQAEgZtZW1vcnkCAArVBg07AQF+IAAgAXwhAiACQgBTIABCAFVxIAFCAFVxBEAQBAALIAJCAFUgAEIAU3EgAUIAU3EEQBAEAAsgAgs7AQF+IAAgAX0hAiACQgBTIABCAFNxIAFCAFVxBEAQBAALIAJCAFUgAEIAVXEgAUIAU3EEQBAEAAsgAgs8AQF+IAAgAX4hAiABUARABSAAQn9RIAFCgICAgICAgICAf1FxBEAQBAALIAIgAX8gAFIEQBAEAAsLIAILIQEBfiAAQgB9IQEgAEKAgICAgICAgIB/UQRAEAQACyABCy8BAX4gAVAEQAALIAAgAYEhAiACQgBSIAJCAFMgAUIAU3NxBEAgAiABfCECCyACC1EBBn8gAEIgiKchAiAApyEDIAFCIIinIQQgAachBSADIAVqIQYjACEHIAcgAiAD/AoAACAHIANqIAQgBfwKAAAgByAGaiQAIAesQiCGIAashAtnAQZ/IABCIIinIQIgAKchAyABpyEGIAZBAEwEQEIADwsgAyAGbCEEIwAhBSAFIARqJABBACEHAkADQCAHIAZODQEgBSAHIANsaiACIAP8CgAAIAdBAWohBwwACwsgBaxCIIYgBKyEC1wBBX8gAEIgiKchAiAApyEDIAFCIIinIQQgAachBSADIAVHBEBCAA8LQQAhBgJAA0AgBiADTg0BIAIgBmotAAAgBCAGai0AAEcEQEIADwsgBkEBaiEGDAALC0IBCxEBAX8jACEBIwAgAGokACABCzcCAX8BfiAAQiCIpyECIABC/////w+DIQMgAUIAUwRAAAsgASADWQRAAAsgAiABQgOGp2opAwALXwUBfwF+AX4BfwF+IABCIIinIQIgAEL/////D4MhA0IAIQQCQANAIAQgA1kNASACIARCBIanaiEFIAUpAwAhBiAGIAEQDacEQCAFQQhqKQMADwsgBEIBfCEEDAALCwALJAAgAEICUwRAIAAPBQsgAEIBEAcQESAAQgIQBxAREAYPQgAPC2YBAn5CACQBAkADQCMBQgpTRQ0BEABCg4CAgICAASEAIABCIIinIABC/////w+DpxACIwEQAUKBgICAsIABIQEgAUIgiKcgAUL/////D4OnEAIjARAREAEQAyMBQgEQBiQBDAALCwsLFAEAQYAICw1maWI9VHJ1ZUZhbHNl"},{"file":"float.impor","size":"1063 B","code":"var r = 2.5\nvar area = 3.14159 * r * r\nprint(\"r =\", r)\nprint(\"area =\", area)","wasm":"AGFzbQEAAAABIQdgAn5+AX5gAX4BfmABfwF/YAAAYAF+AGACf38AYAF8AAJhBgNlbnYLcHJpbnRfYmVnaW4AAwNlbnYJcHJpbnRfaTY0AAQDZW52CXByaW50X3N0cgAFA2VudghwcmludF9ubAADA2VudghvdmVyZmxvdwADA2VudglwcmludF9mNjQABgMNDAAAAAEAAAAAAgAAAwUDAQAQBhIDfwFBgIAIC34BQgALfgFCAAsHEwIGX3N0YXJ0ABEGbWVtb3J5AgAKvgYMOwEBfiAAIAF8IQIgAkIAUyAAQgBVcSABQgBVcQRAEAQACyACQgBVIABCAFNxIAFCAFNxBEAQBAALIAILOwEBfiAAIAF9IQIgAkIAUyAAQgBTcSABQgBVcQRAEAQACyACQgBVIABCAFVxIAFCAFNxBEAQBAALIAILPAEBfiAAIAF+IQIgAVAEQAUgAEJ/USABQoCAgICAgICAgH9RcQRAEAQACyACIAF/IABSBEAQBAALCyACCyEBAX4gAEIAfSEBIABCgICAgICAgICAf1EEQBAEAAsgAQsvAQF+IAFQBEAACyAAIAGBIQIgAkIAUiACQgBTIAFCAFNzcQRAIAIgAXwhAgsgAgtRAQZ/IABCIIinIQIgAKchAyABQiCIpyEEIAGnIQUgAyAFaiEGIwAhByAHIAIgA/wKAAAgByADaiAEIAX8CgAAIAcgBmokACAHrEIghiAGrIQLZwEGfyAAQiCIpyECIACnIQMgAachBiAGQQBMBEBCAA8LIAMgBmwhBCMAIQUgBSAEaiQAQQAhBwJAA0AgByAGTg0BIAUgByADbGogAiAD/AoAACAHQQFqIQcMAAsLIAWsQiCGIASshAtcAQV/IABCIIinIQIgAKchAyABQiCIpyEEIAGnIQUgAyAFRwRAQgAPC0EAIQYCQANAIAYgA04NASACIAZqLQAAIAQgBmotAABHBEBCAA8LIAZBAWohBgwACwtCAQsRAQF/IwAhASMAIABqJAAgAQs3AgF/AX4gAEIgiKchAiAAQv////8PgyEDIAFCAFMEQAALIAEgA1kEQAALIAIgAUIDhqdqKQMAC18FAX8BfgF+AX8BfiAAQiCIpyECIABC/////w+DIQNCACEEAkADQCAEIANZDQEgAiAEQgSGp2ohBSAFKQMAIQYgBiABEA2nBEAgBUEIaikDAA8LIARCAXwhBAwACwsAC3QBAn5CgICAgICAgILAACQCQu6M7oCfv8iEwAC/IwK/or2/IwK/or0kARAAQoOAgICAgAEhACAAQiCIpyAAQv////8Pg6cQAiMCvxAFEAMQAEKGgICAsIABIQEgAUIgiKcgAUL/////D4OnEAIjAb8QBRADCwsZAQBBgAgLEnIgPWFyZWEgPVRydWVGYWxzZQ=="}];
+
+  var runIdx = 0;
+  var runTabsBox = document.getElementById('runTabs');
+  var runCodeEl = document.getElementById('runCode');
+  var runOutEl = document.getElementById('runOut');
+  var runFileEl = document.getElementById('runFile');
+  var runMetaEl = document.getElementById('runMeta');
+  var runTimeEl = document.getElementById('runTime');
+  var runBtns = runTabsBox.querySelectorAll('[data-run]');
+
+  function escHtml(s){ return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function hlCode(s){
+    var t = escHtml(s);
+    return t.replace(/(\/\/[^\n]*)|\b(def|var|while|if|else|return|print|true|false)\b|("(?:[^"\\]|\\.)*")|\b(\d+(?:\.\d+)?)\b/g, function(m, cm, kw, str, num){
+      if(cm) return '<span class="c">' + cm + '</span>';
+      if(kw) return '<span class="k">' + kw + '</span>';
+      if(str) return '<span class="s">' + str + '</span>';
+      if(num) return '<span class="n">' + num + '</span>';
+      return m;
+    });
+  }
+  function showRun(i){
+    runIdx = i;
+    var s = RUN_SAMPLES[i];
+    runFileEl.textContent = s.file;
+    runMetaEl.textContent = 'wasm · ' + s.size;
+    runCodeEl.innerHTML = hlCode(s.code);
+    runOutEl.innerHTML = '<span class="dim">点「运行」执行这段程序。</span>';
+    runTimeEl.textContent = '未运行';
+    Array.prototype.forEach.call(runBtns, function(b){
+      b.classList.toggle('on', Number(b.getAttribute('data-run')) === i);
+    });
+  }
+  runTabsBox.addEventListener('click', function(e){
+    var b = e.target.closest('[data-run]');
+    if(b) showRun(Number(b.getAttribute('data-run')));
+  });
+  function b64ToBytes(b64){
+    var bin = atob(b64), len = bin.length, out = new Uint8Array(len);
+    for(var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function doRun(){
+    var s = RUN_SAMPLES[runIdx];
+    runOutEl.textContent = '';
+    runTimeEl.textContent = '运行中…';
+    var out = '', mem = null, argFirst = true;
+    var dec = new TextDecoder('utf-8');
+    var imports = { env: {
+      print_begin: function(){ argFirst = true; },
+      print_i64: function(v){ if(!argFirst) out += ' '; out += String(v); argFirst = false; },
+      print_f64: function(v){ if(!argFirst) out += ' '; out += String(v); argFirst = false; },
+      print_str: function(p, l){ if(!argFirst) out += ' '; out += dec.decode(new Uint8Array(mem.buffer, p, l)); argFirst = false; },
+      print_nl: function(){ out += '\n'; },
+      overflow: function(){ throw new Error('整数溢出'); }
+    }};
+    var t0 = (window.performance && performance.now) ? performance.now() : 0;
+    WebAssembly.instantiate(b64ToBytes(s.wasm), imports).then(function(res){
+      mem = res.instance.exports.memory;
+      res.instance.exports._start();
+      var ms = ((window.performance && performance.now) ? performance.now() - t0 : 0).toFixed(1);
+      runOutEl.textContent = out;
+      runTimeEl.textContent = '用时 ' + ms + ' ms';
+    }).catch(function(err){
+      runOutEl.textContent = '运行失败：' + err.message;
+      runTimeEl.textContent = '失败';
+    });
+  }
+  document.getElementById('runBtn').addEventListener('click', doRun);
+  showRun(0);
+
   /* ========== 下载页 ========== */
-  var REPO = 'https://github.com/Everett131113/Impor-Lang';
+  var REPO = 'https://github.com/Everett131113/impor-lang';
+  var REL = 'https://github.com/Everett131113/impor-lang/releases/download/v5.17.0/';
   var PLATFORMS = {
-    win:   { os:'Windows', file:'impor-5.17-win-x64.zip',       arch:'x86_64', size:'12.4 MB', label:'前往下载', href:REPO },
-    mac:   { os:'macOS',   file:'impor-5.17-macos-arm64.tar.gz', arch:'arm64',  size:'11.8 MB', label:'前往下载', href:REPO },
-    linux: { os:'Linux',   file:'impor-5.17-linux-x64.tar.gz',   arch:'x86_64', size:'12.1 MB', label:'前往下载', href:REPO },
-    web:   { os:'Web',     file:'在线运行，无需下载',             arch:'—',      size:'—',      label:'在线试用', href:'#/features' }
+    win:        { os:'Windows x64',    file:'Impor-5.17.0-Windows-x64.zip', size:'79.4 MB', date:'2026-12-05', sha:'SHA256 随包提供', label:'下载 zip',  href:REL + 'Impor-5.17.0-Windows-x64.zip' },
+    vsix:       { os:'VS Code 扩展',   file:'vscode-impor-5.17.0.vsix',      size:'20.7 KB', date:'2026-12-05', sha:'SHA256 随包提供', label:'下载 vsix', href:REL + 'vscode-impor-5.17.0.vsix' },
+    downloader: { os:'下载器',         file:'Impor-Downloader.exe',         size:'14.5 KB', date:'2026-12-05', sha:'—',              label:'下载 exe',  href:REL + 'Impor-Downloader.exe' },
+    src:        { os:'macOS / Linux',  file:'从源码构建：tools/build_posix.sh', size:'—',      date:'2026-12-05', sha:'—',              label:'打开仓库',  href:REPO }
   };
   var dlBtn = document.getElementById('dlBtn');
   document.getElementById('platGrid').addEventListener('click', function(e){
@@ -1506,10 +1669,11 @@ impor run main.imp</pre>
     Array.prototype.forEach.call(all, function(p){ p.classList.toggle('on', p === btn); });
     document.getElementById('dlOs').textContent = d.os;
     document.getElementById('dlFile').textContent = d.file;
-    document.getElementById('dlArch').textContent = d.arch;
+    document.getElementById('dlArch').textContent = d.date;
     document.getElementById('dlSize').textContent = d.size;
+    document.getElementById('dlSha').textContent = d.sha;
     dlBtn.setAttribute('href', d.href);
-    dlBtn.setAttribute('target', d.href === REPO ? '_blank' : '_self');
+    dlBtn.setAttribute('target', '_blank');
     dlBtn.querySelector('span').textContent = d.label;
   });
 
@@ -1641,7 +1805,7 @@ impor run main.imp</pre>
     { t:'函数', d:'文档 · 语法', h:'#/docs', type:'文档' },
     { t:'工具链命令', d:'impor run / build / get / test', h:'#/docs', type:'文档' },
     { t:'生态与包', d:'core / igame / native64', h:'#/eco', type:'生态' },
-    { t:'下载 v5.17', d:'Windows / macOS / Linux / Web', h:'#/download', type:'页面' },
+    { t:'下载 v5.17.0', d:'Windows x64 预编译 · VS Code 扩展 · 源码构建', h:'#/download', type:'页面' },
     { t:'首届 Impor 挑战赛', d:'12.20 开启 · 线上', h:'#/event', type:'活动' },
     { t:'报名', d:'挑战赛报名表', h:'#/event', type:'活动' }
   ];
