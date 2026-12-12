@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impor · 从零写起的语言</title>
+<title>Impor（I++） · 从零写起的语言</title>
+<meta name="description" content="Impor（I++）是一门从词法分析到后端全部自研的编程语言，中文关键字可用，编译只需毫秒，产出自包含的 exe 与 C ABI 动态库。">
+<meta property="og:title" content="Impor（I++） · 从零写起的语言">
+<meta property="og:description" content="Impor（I++）官方站点：语言文档、生态、下载与首届挑战赛。">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* ========== 基础变量 ========== */
@@ -67,7 +70,9 @@ body{
   box-shadow:0 0 16px rgba(123,108,246,.45);
 }
 .brand-mark span{width:6px;height:6px;border-radius:2px;background:#0c0c10;display:block;}
-.brand-name{font-family:"Inter",var(--sans);font-weight:600;font-size:17px;}
+.brand-name{font-family:"Inter",var(--sans);font-weight:600;font-size:17px;display:inline-flex;align-items:baseline;gap:6px;}
+.brand-alias{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;color:var(--accent);opacity:.9;padding:1px 5px;border:1px solid rgba(123,108,246,.32);border-radius:5px;}
+.hero-alias{font-family:var(--mono);font-size:.42em;font-weight:500;color:var(--accent);letter-spacing:.04em;margin-left:10px;vertical-align:middle;}
 .nav-links{display:flex;align-items:center;gap:26px;}
 .nav-links a{
   text-decoration:none;color:var(--muted);font-size:14px;
@@ -560,7 +565,7 @@ kbd{
   <div class="nav-inner">
     <a class="brand" href="#/">
       <span class="brand-mark"><span></span></span>
-      <span class="brand-name">Impor</span>
+      <span class="brand-name"><span>Impor</span><span class="brand-alias">I++</span></span>
     </a>
     <nav class="nav-links" id="navLinks">
       <a href="#/" data-nav="home"><span>首页</span></a>
@@ -590,9 +595,9 @@ kbd{
   <div class="wrap">
     <div class="hero">
       <div class="hero-copy anim" style="--d:60ms">
-        <p class="eyebrow"><span class="eyebrow-dot"></span><span>自研编程语言</span></p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span>Impor（I++）· 自研编程语言</span></p>
         <h1 class="hero-title"><span>从零写起的</span><span class="grad">语言</span></h1>
-        <p class="hero-sub">Impor 是一门完全自研的编程语言，从词法分析到机器码全部自己实现，编译只需毫秒。</p>
+        <p class="hero-sub">Impor（I++）是一门完全自研的编程语言，从词法分析到机器码全部自己实现，编译只需毫秒。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/download"><span>下载编译</span></a>
           <a class="btn btn-ghost" href="#/features"><span>在线试用</span></a>
@@ -1115,7 +1120,7 @@ let list = [1, 2, 3]</pre>
   <div class="wrap">
     <div class="dl-head anim" style="--d:60ms">
       <p class="section-kicker"><span>Download</span></p>
-      <h1 class="page-title">下载 Impor</h1>
+      <h1 class="page-title">下载 Impor（I++）</h1>
       <p class="page-sub">单个二进制，解压即用。当前版本 v5.17。</p>
     </div>
 
@@ -1183,7 +1188,7 @@ impor run main.imp</pre>
     <div class="foot-brand">
       <a class="brand" href="#/">
         <span class="brand-mark"><span></span></span>
-        <span class="brand-name">Impor</span>
+        <span class="brand-name"><span>Impor</span><span class="brand-alias">I++</span></span>
       </a>
       <span>从零写起的语言 · v5.17</span>
     </div>
