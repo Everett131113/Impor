@@ -1413,12 +1413,16 @@ print("sum =", add(42, 8))</pre>
     <div class="dl-head anim" style="--d:60ms">
       <p class="section-kicker"><span>Download</span></p>
       <h1 class="page-title">下载 Impor（I++）</h1>
-      <p class="page-sub">Windows x64 预编译包，解压即用。当前版本 v5.17.0，2026-12-05 发布。</p>
+      <p class="page-sub">Windows x64：安装程序一键装好，或下载压缩包解压即用。当前版本 v5.17.0。</p>
     </div>
 
     <div class="plat-grid anim" style="--d:120ms" id="platGrid">
-      <button class="plat on" data-plat="win">
-        <span class="plat-os"><span>Windows x64</span></span>
+      <button class="plat on" data-plat="setup">
+        <span class="plat-os"><span>Windows 安装程序</span></span>
+        <span class="plat-arch"><span>exe · 74.8 MB · 推荐</span></span>
+      </button>
+      <button class="plat" data-plat="win">
+        <span class="plat-os"><span>Windows 压缩包</span></span>
         <span class="plat-arch"><span>zip · 79.4 MB</span></span>
       </button>
       <button class="plat" data-plat="vsix">
@@ -1439,29 +1443,29 @@ print("sum =", add(42, 8))</pre>
       <div class="card anim" style="--d:180ms">
         <p class="card-title"><span>当前选择</span></p>
         <dl>
-          <div class="spec"><dt><span>平台</span></dt><dd><span id="dlOs">Windows x64</span></dd></div>
-          <div class="spec"><dt><span>文件名</span></dt><dd><span id="dlFile">Impor-5.17.0-Windows-x64.zip</span></dd></div>
-          <div class="spec"><dt><span>体积</span></dt><dd><span id="dlSize">79.4 MB</span></dd></div>
-          <div class="spec"><dt><span>发布时间</span></dt><dd><span id="dlArch">2026-12-05</span></dd></div>
-          <div class="spec"><dt><span>校验</span></dt><dd><span id="dlSha">SHA256 随包提供</span></dd></div>
+          <div class="spec"><dt><span>平台</span></dt><dd><span id="dlOs">Windows x64 · 安装程序</span></dd></div>
+          <div class="spec"><dt><span>文件名</span></dt><dd><span id="dlFile">Impor-5.17.0-Setup-x64.exe</span></dd></div>
+          <div class="spec"><dt><span>体积</span></dt><dd><span id="dlSize">74.8 MB</span></dd></div>
+          <div class="spec"><dt><span>发布时间</span></dt><dd><span id="dlArch">2026-12-15</span></dd></div>
+          <div class="spec"><dt><span>校验</span></dt><dd><span id="dlSha">安装向导 · 推荐</span></dd></div>
           <div class="spec"><dt><span>运行时依赖</span></dt><dd><span>无</span></dd></div>
           <div class="spec"><dt><span>下载源</span></dt><dd><span>本站镜像（与 Releases 一致）</span></dd></div>
         </dl>
         <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
-          <a class="btn btn-primary" id="dlBtn" href="https://impor-lang.netlify.app/downloads/Impor-5.17.0-Windows-x64.zip" download><span>下载 zip</span></a>
+          <a class="btn btn-primary" id="dlBtn" href="https://impor-lang.netlify.app/downloads/Impor-5.17.0-Setup-x64.exe" download><span>下载安装程序</span></a>
           <a class="btn btn-ghost" href="https://github.com/Everett131113/impor-lang" target="_blank" rel="noopener"><span>查看源码</span></a>
         </div>
         <p style="font-size:12px;color:var(--muted-2);margin-top:14px;font-weight:300">
-          <span>站内直连下载，不跳转 GitHub：文件由本站镜像托管，与 GitHub Releases v5.17.0（2026-12-05）逐字节一致，SHA256 校验值见随包 .sha256 文件。</span>
+          <span>安装程序：双击运行 → 同意许可与免责声明 → 勾选附加任务（桌面快捷方式 / PATH / .impor 关联）→ 选择安装目录（默认 D:\Impor），装完即可用。压缩包：解压即用、无需安装，两者内容完全一致。</span>
         </p>
       </div>
 
       <div class="card anim" style="--d:240ms">
         <p class="card-title"><span>安装步骤</span></p>
         <div style="margin-bottom:18px">
-          <div class="step-row"><b>1</b><span>下载并解压到任意目录</span></div>
-          <div class="step-row"><b>2</b><span>把该目录加入 PATH 环境变量</span></div>
-          <div class="step-row" style="margin-bottom:0"><b>3</b><span>执行 impor --version 确认安装</span></div>
+          <div class="step-row"><b>1</b><span>下载安装程序并双击运行</span></div>
+          <div class="step-row"><b>2</b><span>同意许可 → 勾选附加任务 → 选择安装目录</span></div>
+          <div class="step-row" style="margin-bottom:0"><b>3</b><span>装完自动建桌面快捷方式，命令行可直接敲 impor</span></div>
         </div>
         <div class="codeblock" style="margin-bottom:0">
           <div class="codeblock-bar"><span>终端</span><button class="mini" data-copy-text="impor --version&#10;impor run main.imp"><span>复制</span></button></div>
@@ -1989,7 +1993,8 @@ impor run main.imp</pre>
   var REPO = 'https://github.com/Everett131113/impor-lang';
   var DL_BASE = 'https://impor-lang.netlify.app/downloads/';
   var PLATFORMS = {
-    win:        { os:'Windows x64',    file:'Impor-5.17.0-Windows-x64.zip', size:'79.4 MB', date:'2026-12-05', sha:'SHA256 随包提供', label:'下载 zip',  href:DL_BASE + 'Impor-5.17.0-Windows-x64.zip' },
+    setup:      { os:'Windows x64 · 安装程序', file:'Impor-5.17.0-Setup-x64.exe', size:'74.8 MB', date:'2026-12-15', sha:'安装向导 · 推荐', label:'下载安装程序', href:DL_BASE + 'Impor-5.17.0-Setup-x64.exe' },
+    win:        { os:'Windows x64 · 压缩包',   file:'Impor-5.17.0-Windows-x64.zip', size:'79.4 MB', date:'2026-12-05', sha:'SHA256 随包提供', label:'下载 zip',  href:DL_BASE + 'Impor-5.17.0-Windows-x64.zip' },
     vsix:       { os:'VS Code 扩展',   file:'vscode-impor-5.17.0.vsix',      size:'20.7 KB', date:'2026-12-05', sha:'SHA256 随包提供', label:'下载 vsix', href:DL_BASE + 'vscode-impor-5.17.0.vsix' },
     downloader: { os:'下载器',         file:'Impor-Downloader.exe',         size:'14.5 KB', date:'2026-12-05', sha:'—',              label:'下载 exe',  href:DL_BASE + 'Impor-Downloader.exe' },
     src:        { os:'macOS / Linux',  file:'从源码构建：tools/build_posix.sh', size:'—',      date:'2026-12-05', sha:'—',              label:'查看源码',  href:REPO, ext:true }
