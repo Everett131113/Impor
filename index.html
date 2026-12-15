@@ -746,6 +746,7 @@ body.menu-open{overflow:hidden;}
       <a href="#/eco" data-nav="eco"><span>生态</span></a>
       <a href="#/event" data-nav="event"><span>活动</span></a>
       <a href="#/download" data-nav="download"><span>下载</span></a>
+      <a href="#/faq" data-nav="faq"><span>答疑</span></a>
     </nav>
     <div class="nav-right">
       <a class="lang-toggle" href="/en/" hreflang="en" title="English">EN</a>
@@ -753,7 +754,7 @@ body.menu-open{overflow:hidden;}
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
         <span>搜索</span><kbd>Ctrl K</kbd>
       </button>
-      <span class="pill"><span>v5.17</span></span>
+      <span class="pill"><span id="verBadge">v5.17</span></span>
       <a class="btn btn-primary btn-sm" href="#/download"><span>下载</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="菜单" aria-expanded="false">
         <svg class="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1128,6 +1129,7 @@ print("sum =", add(42, 8))</pre>
       <button class="chip" data-tag="工具链"><span>工具链</span></button>
       <button class="chip" data-tag="系统"><span>系统</span></button>
       <button class="chip" data-tag="示例"><span>示例</span></button>
+      <button class="chip" data-tag="组件"><span>组件</span></button>
     </div>
 
     <div class="pkg-grid" id="pkgGrid">
@@ -1208,6 +1210,21 @@ print("sum =", add(42, 8))</pre>
       </article>
     </div>
     
+      <article class="pkg" data-tag="组件" data-key="ImporWorkAI AI 编程助手 组件">
+        <div class="pkg-top"><span class="pkg-name"><span>ImporWorkAI</span></span></div>
+        <p class="pkg-desc"><span>给 Impor 配的 AI 编程助手：IAI 内核加图形界面，独立程序，暂未随安装器分发。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>组件</span></span><span class="mini" style="opacity:.55;cursor:default"><span>即将提供</span></span></div>
+      </article>
+      <article class="pkg" data-tag="组件" data-key="Igame 游戏引擎 示例 组件">
+        <div class="pkg-top"><span class="pkg-name"><span>Igame</span></span></div>
+        <p class="pkg-desc"><span>纯 .impor 的游戏引擎，附带 60 多个能直接跑的示例工程。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>组件</span></span><span class="mini" style="opacity:.55;cursor:default"><span>即将提供</span></span></div>
+      </article>
+      <article class="pkg" data-tag="组件" data-key="ImporFS 文件系统 WinImpor NT 组件">
+        <div class="pkg-top"><span class="pkg-name"><span>ImporFS / WinImpor NT</span></span></div>
+        <p class="pkg-desc"><span>用 Impor 自建的文件系统与 NT 兼容层，还在设计阶段。</span></p>
+        <div class="pkg-foot"><span class="tag"><span>组件</span></span><span class="mini" style="opacity:.55;cursor:default"><span>规划中</span></span></div>
+      </article>
     <p class="empty" id="pkgEmpty" hidden><span>没有匹配的包</span></p>
     <p style="font-size:12px;color:var(--muted-2);padding:16px 0 76px;font-weight:300">
       <span>以上都来自 impor-lang 仓库的 apps/ 目录与 vscode-impor 扩展，点「源码」可直接看实现。</span>
@@ -1413,7 +1430,7 @@ print("sum =", add(42, 8))</pre>
     <div class="dl-head anim" style="--d:60ms">
       <p class="section-kicker"><span>Download</span></p>
       <h1 class="page-title">下载 Impor（I++）</h1>
-      <p class="page-sub">Windows x64：安装程序一键装好，或下载压缩包解压即用。当前版本 v5.17.0。</p>
+      <p class="page-sub">Windows x64：安装程序一键装好，或下载压缩包解压即用。当前版本 <span id="subVer">v5.17.0</span>。</p>
     </div>
 
     <div class="plat-grid anim" style="--d:120ms" id="platGrid">
@@ -1447,7 +1464,7 @@ print("sum =", add(42, 8))</pre>
           <div class="spec"><dt><span>文件名</span></dt><dd><span id="dlFile">Impor-5.17.0-Setup-x64.exe</span></dd></div>
           <div class="spec"><dt><span>体积</span></dt><dd><span id="dlSize">74.8 MB</span></dd></div>
           <div class="spec"><dt><span>发布时间</span></dt><dd><span id="dlArch">2026-12-15</span></dd></div>
-          <div class="spec"><dt><span>校验</span></dt><dd><span id="dlSha">SHA256 随包提供</span></dd></div>
+          <div class="spec"><dt><span>校验</span></dt><dd><span id="dlSha" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px">1A1A…FDBDFC</span> <button class="mini" id="dlShaCopy" data-copy-text="1A1A87BC05AF0F87475388CA5CDCA1194BC67BA3789CF04A4543DDEF47FDBDFC"><span>复制</span></button></dd></div>
           <div class="spec"><dt><span>运行时依赖</span></dt><dd><span>无</span></dd></div>
           <div class="spec"><dt><span>下载源</span></dt><dd><span>本站镜像（与 Releases 一致）</span></dd></div>
         </dl>
@@ -1473,12 +1490,98 @@ print("sum =", add(42, 8))</pre>
 impor run main.imp</pre>
         </div>
       </div>
+
+      <div class="card anim" style="--d:300ms">
+        <p class="card-title"><span>校验下载</span></p>
+        <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0 0 12px"><span>每个文件都随包附一个同名 <code>.sha256</code>。想知道自己下完的东西有没有被改过，一行命令就能核对。</span></p>
+        <div class="codeblock" style="margin-bottom:12px">
+          <div class="codeblock-bar"><span>PowerShell</span><button class="mini" data-copy-text="certutil -hashfile Impor-5.17.0-Setup-x64.exe SHA256"><span>复制</span></button></div>
+          <pre>certutil -hashfile Impor-5.17.0-Setup-x64.exe SHA256</pre>
+        </div>
+        <p style="font-size:11px;color:var(--muted-2);font-weight:300;margin:0;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace"><span>安装包 SHA256<br>1A1A87BC05AF0F87475388CA5CDCA1194BC67BA3789CF04A4543DDEF47FDBDFC</span></p>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
 
+<!-- ===== 视图：安装答疑 ===== -->
+<section class="view" data-view="faq" hidden>
+  <div class="wrap">
+    <div class="dl-head anim" style="--d:60ms">
+      <p class="section-kicker"><span>Install FAQ</span></p>
+      <h1 class="page-title">安装答疑</h1>
+      <p class="page-sub">Windows 版安装最常卡住的几件事，全在这一页。</p>
+    </div>
+    <div class="dl-panel">
+      <div class="card anim" style="--d:120ms">
+        <p class="card-title"><span>下载与安装</span></p>
+        <div style="display:grid;gap:18px">
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">双击时弹「未知发布者」，还能装吗？</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">可以。安装包没有买代码签名证书，Windows 的 SmartScreen 对所有未签名程序都会这么提示。点「更多信息」→「仍要运行」即可，程序内容不受影响。</p>
+          </div>
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">默认装到哪个盘？我想装 C 盘 / U 盘</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">默认是 <code>D:\Impor</code>；机器上没有 D 盘时会退回到当前用户目录。在「选择安装目录」那一步点「浏览」，可以改成任意盘符和路径。</p>
+          </div>
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">安装程序和压缩包有什么区别？</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">内容完全一样。安装程序会建桌面与开始菜单快捷方式、把 <code>impor</code> 写进 PATH、关联 <code>.impor</code> 文件，并在「设置 → 应用」里生成卸载项；压缩包解压即用，不碰系统，但命令行要自己配 PATH。</p>
+          </div>
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">装之前需要先装 Python 吗？</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">不需要。Windows 包自带 3.13 运行时，装完就是完整的，机器上有没有 Python 都不影响。</p>
+          </div>
+        </div>
+      </div>
+      <div class="card anim" style="--d:180ms">
+        <p class="card-title"><span>装完之后</span></p>
+        <div style="display:grid;gap:18px">
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">敲 impor 提示「不是内部或外部命令」</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">PATH 是装完才写的，已经开着的终端读不到新值。关掉终端重新开一个，或者直接跑 <code>D:\Impor\impor.bat</code>。</p>
+          </div>
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">怎么确认版本对不对</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">在终端里跑 <code>impor --version</code>，输出应该是 <code>Impor (I++) 5.17.0</code>，并附带平台与 Python 版本两行。</p>
+          </div>
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">双击 .impor 文件会发生什么</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">会用安装的编辑器打开该文件；想直接运行源文件，仍然用 <code>impor run 文件名.imp</code>，或者在编辑器里点运行。</p>
+          </div>
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">怎么卸载？PATH 会留着吗</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">「设置 → 应用」里搜 Impor 卸载即可，卸载脚本会把自己写进 PATH 的那条删掉，桌面与开始菜单快捷方式一并清理。</p>
+          </div>
+          <div>
+            <b style="font-size:13px;display:block;margin-bottom:6px">装到一半失败了，去哪看原因</b>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">安装器会写日志到 <code>%TEMP%\Setup Log *.txt</code>，按时间找最新那个，搜 <code>Error</code> 或 <code>Failed</code> 就能定位。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted-2);font-weight:300;padding:18px 0 76px"><span>没解决？把日志里的报错行发到 <a href="#/event" style="color:var(--accent-2)">反馈页</a>，或者直接开 <a href="https://github.com/Everett131113/impor-lang/issues" target="_blank" rel="noopener" style="color:var(--accent-2)">GitHub Issue ↗</a>。</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：更新日志 ===== -->
+<section class="view" data-view="log" hidden>
+  <div class="wrap">
+    <div class="dl-head anim" style="--d:60ms">
+      <p class="section-kicker"><span>Changelog</span></p>
+      <h1 class="page-title">更新日志</h1>
+      <p class="page-sub">只记已经上线的改动，站点和发行版一起看。</p>
+    </div>
+    <div class="card anim" style="--d:120ms">
+      <div class="step-row"><b>v5.17</b><span>Windows 安装程序上线：74.8 MB，默认装到 D:\Impor，建桌面快捷方式、写 PATH、关联 .impor；下载页改为安装程序优先</span></div>
+      <div class="step-row"><b>站点</b><span>文档「安装」章节改写为安装器步骤；新增安装答疑、校验说明与更新日志</span></div>
+      <div class="step-row" style="margin-bottom:0"><b>更早</b><span>v5.17.0 发布：Windows 压缩包 79.4 MB、VS Code 扩展 20.7 KB，两者均为零依赖</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted-2);font-weight:300;padding:18px 0 76px"><span>完整提交历史在 <a href="https://github.com/Everett131113/impor-lang/commits" target="_blank" rel="noopener" style="color:var(--accent-2)">impor-lang commits ↗</a>；站点的每次发布也同步到 GitHub Pages 镜像。</span></p>
+  </div>
+</section>
 <!-- ===== 页脚 ===== -->
 <footer class="foot">
   <div class="foot-inner">
@@ -1487,7 +1590,7 @@ impor run main.imp</pre>
         <span class="brand-mark"><span></span></span>
         <span class="brand-name"><span>Impor</span><span class="brand-alias">I++</span></span>
       </a>
-      <span>从零写起的语言 · v5.17</span>
+      <span>从零写起的语言 · <span id="footVer">v5.17</span></span>
     </div>
     <div class="foot-cols">
       <div class="foot-col">
@@ -1500,6 +1603,8 @@ impor run main.imp</pre>
         <b>资源</b>
         <a href="#/docs"><span>文档</span></a>
         <a href="#/docs"><span>语法参考</span></a>
+        <a href="#/faq"><span>安装答疑</span></a>
+        <a href="#/log"><span>更新日志</span></a>
         <a href="https://github.com/Everett131113/impor-lang" target="_blank" rel="noopener"><span>GitHub 仓库 ↗</span></a>
         <a href="/en/" hreflang="en"><span>English</span></a>
       </div>
@@ -1784,7 +1889,7 @@ impor run main.imp</pre>
   renderQuiz();
 
   /* ========== 视图路由 ========== */
-  var VIEWS = ['home','docs','features','run','eco','event','download'];
+  var VIEWS = ['home','docs','features','run','eco','event','download','faq','log'];
   var views = {};
   VIEWS.forEach(function(k){ views[k] = document.querySelector('[data-view="' + k + '"]'); });
   var navLinks = document.querySelectorAll('[data-nav]');
@@ -1993,12 +2098,30 @@ impor run main.imp</pre>
   var REPO = 'https://github.com/Everett131113/impor-lang';
   var DL_BASE = 'https://impor-lang.netlify.app/downloads/';
   var PLATFORMS = {
-    setup:      { os:'Windows x64 · 安装程序', file:'Impor-5.17.0-Setup-x64.exe', size:'74.8 MB', date:'2026-12-15', sha:'SHA256 随包提供', label:'下载安装程序', href:DL_BASE + 'Impor-5.17.0-Setup-x64.exe' },
-    win:        { os:'Windows x64 · 压缩包',   file:'Impor-5.17.0-Windows-x64.zip', size:'79.4 MB', date:'2026-12-05', sha:'SHA256 随包提供', label:'下载 zip',  href:DL_BASE + 'Impor-5.17.0-Windows-x64.zip' },
+    setup:      { os:'Windows x64 · 安装程序', file:'Impor-5.17.0-Setup-x64.exe', size:'74.8 MB', date:'2026-12-15', sha:'1A1A…FDBDFC', full:'1A1A87BC05AF0F87475388CA5CDCA1194BC67BA3789CF04A4543DDEF47FDBDFC', label:'下载安装程序', href:DL_BASE + 'Impor-5.17.0-Setup-x64.exe' },
+    win:        { os:'Windows x64 · 压缩包',   file:'Impor-5.17.0-Windows-x64.zip', size:'79.4 MB', date:'2026-12-05', sha:'9842…A07E4B', full:'984216875448B459468C60F8567E8DBD3DEA01152BF1D1B13004667479A07E4B', label:'下载 zip',  href:DL_BASE + 'Impor-5.17.0-Windows-x64.zip' },
     vsix:       { os:'VS Code 扩展',   file:'vscode-impor-5.17.0.vsix',      size:'20.7 KB', date:'2026-12-05', sha:'SHA256 随包提供', label:'下载 vsix', href:DL_BASE + 'vscode-impor-5.17.0.vsix' },
     downloader: { os:'下载器',         file:'Impor-Downloader.exe',         size:'14.5 KB', date:'2026-12-05', sha:'—',              label:'下载 exe',  href:DL_BASE + 'Impor-Downloader.exe' },
     src:        { os:'macOS / Linux',  file:'从源码构建：tools/build_posix.sh', size:'—',      date:'2026-12-05', sha:'—',              label:'查看源码',  href:REPO, ext:true }
   };
+  /* 版本号跟随 GitHub 最新 Release，无需每次手改三处 */
+  function syncReleaseVersion(){
+    if(!window.fetch || !document.getElementById('verBadge')) return;
+    fetch('https://api.github.com/repos/Everett131113/impor-lang/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !d.tag_name) return;
+        var v = String(d.tag_name).replace(/^v/i, '');
+        var shortV = 'v' + v.replace(/(\.\d+)\..*$/, '$1');
+        var badge = document.getElementById('verBadge'); if(badge) badge.textContent = shortV;
+        var foot = document.getElementById('footVer'); if(foot) foot.textContent = shortV;
+        var sub = document.getElementById('subVer'); if(sub) sub.textContent = 'v' + v;
+        var meta = document.querySelector('meta[property="og:description"]');
+        if(meta && d.name) meta.setAttribute('content', d.name + ' · Impor（I++）');
+      })
+      .catch(function(){});
+  }
+  syncReleaseVersion();
   var dlBtn = document.getElementById('dlBtn');
   document.getElementById('platGrid').addEventListener('click', function(e){
     var btn = e.target.closest('.plat');
@@ -2011,6 +2134,11 @@ impor run main.imp</pre>
     document.getElementById('dlArch').textContent = d.date;
     document.getElementById('dlSize').textContent = d.size;
     document.getElementById('dlSha').textContent = d.sha;
+    var cpBtn = document.getElementById('dlShaCopy');
+    if(cpBtn){
+      if(d.full){ cpBtn.style.display = ''; cpBtn.setAttribute('data-copy-text', d.full); }
+      else { cpBtn.style.display = 'none'; }
+    }
     dlBtn.setAttribute('href', d.href);
     if(d.ext){ dlBtn.setAttribute('target', '_blank'); dlBtn.removeAttribute('download'); }
     else { dlBtn.removeAttribute('target'); dlBtn.setAttribute('download', ''); }
