@@ -1,8 +1,9 @@
 <#
 Impor (I++) 一行安装脚本  ——  Windows x64，不需要 Python
 
-用法（在 PowerShell 里执行）：
-  irm https://raw.githubusercontent.com/Everett131113/Impor/main/install.ps1 | iex
+用法（在 PowerShell 里执行，任选一条）：
+  $f="$env:TEMP\impor-install.ps1"; irm https://everett131113.github.io/Impor/install.ps1 -OutFile $f; & $f
+  $f="$env:TEMP\impor-install.ps1"; irm https://cdn.jsdelivr.net/gh/Everett131113/Impor@main/install.ps1 -OutFile $f; & $f
 
 可选参数：
   -Dir D:\Impor     安装目录（默认 D:\Impor；只允许装到 D 盘）
@@ -78,6 +79,7 @@ if ($LocalZip) {
   Copy-Item -LiteralPath $LocalZip -Destination $zip -Force
 } else {
   $mirrors = @(
+    "https://everett131113.github.io/Impor/downloads/$($asset.name)",
     $asset.browser_download_url,
     "https://ghfast.top/$($asset.browser_download_url)",
     "https://gh-proxy.com/$($asset.browser_download_url)"
@@ -161,17 +163,25 @@ if (-not $NoShortcut) {
 
 Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
 
-# 7. 冒烟测试
-Step '冒烟测试'
+# 7. 冒烟测试：真的跑一段打包进来的程序
+Step '冒烟测试（跑 examples\quickstart\hello.impor）'
+$hello = Join-Path $Dir 'examples\quickstart\hello.impor'
+$sw = [Diagnostics.Stopwatch]::StartNew()
 Push-Location $Dir
 try {
-  $out = & $exe.FullName --version 2>&1 | Out-String
-} catch { $out = "(--version 不支持：$($_.Exception.Message))" }
+  $out = & $exe.FullName run 'examples\quickstart\hello.impor' 2>&1 | Out-String
+} catch { $out = "冒烟测试失败：$($_.Exception.Message)" }
 Pop-Location
+$sw.Stop()
+$ok = $out -match 'Impor'
+Step ("冒烟结果：" + (($out -split "`r?`n" | Where-Object { $_ -and $_ -notmatch '已生成' }) | Select-Object -First 3) -join ' / ')
+Step ("耗时 {0:N2} s" -f $sw.Elapsed.TotalSeconds)
 
 Write-Host ''
 Write-Host "装好了：Impor $ver → $Dir" -ForegroundColor Green
-Write-Host '试一句：'
-Write-Host '  impor new hello.impor'
-Write-Host '  impor run hello.impor'
-Write-Host "版本输出：$($out.Trim())"
+Write-Host '下一步（新开一个终端）：'
+Write-Host '  impor repl                 交互式敲代码'
+Write-Host '  impor new hello.impor      新建脚本'
+Write-Host '  impor run hello.impor      运行'
+Write-Host '  impor help                 全部子命令'
+if (-not $ok) { Write-Host '注意：冒烟测试没看到预期输出，请把上面几行发给开发者' -ForegroundColor Yellow }
