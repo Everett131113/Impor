@@ -55,9 +55,13 @@ $zip = Join-Path $tmp $asset.name
 
 $want = $null
 $shaAsset = $rel.assets | Where-Object { $_.name -eq "$($asset.name).sha256" } | Select-Object -First 1
-if ($shaAsset) {
+$shaUrls = @()
+if ($shaAsset) { $shaUrls += $shaAsset.browser_download_url }
+$shaUrls += "https://everett131113.github.io/Impor/downloads/$($asset.name).sha256"
+foreach ($su in $shaUrls) {
+  if ($want) { break }
   try {
-    $shaTxt = (Invoke-WebRequest -Uri $shaAsset.browser_download_url -UseBasicParsing -TimeoutSec 60).Content
+    $shaTxt = (Invoke-WebRequest -Uri $su -UseBasicParsing -TimeoutSec 30).Content
     if ($shaTxt -is [byte[]]) { $shaTxt = [Text.Encoding]::ASCII.GetString($shaTxt) }
     $want = (($shaTxt -split '\s+') | Where-Object { $_ -match '^[0-9a-fA-F]{64}$' } | Select-Object -First 1)
     if ($want) { $want = $want.ToUpper() }
@@ -67,7 +71,7 @@ if ($shaAsset) {
 function Get-File($url, $out) {
   $curl = (Get-Command curl.exe -ErrorAction SilentlyContinue).Source
   if ($curl) {
-    & $curl -L --fail --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 1800 -o $out $url
+    & $curl -L --fail --progress-bar --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 1800 -o $out $url
     return ($LASTEXITCODE -eq 0)
   }
   try { Invoke-WebRequest -Uri $url -OutFile $out -UseBasicParsing -TimeoutSec 1800; return $true } catch { return $false }
@@ -185,3 +189,4 @@ Write-Host '  impor new hello.impor      新建脚本'
 Write-Host '  impor run hello.impor      运行'
 Write-Host '  impor help                 全部子命令'
 if (-not $ok) { Write-Host '注意：冒烟测试没看到预期输出，请把上面几行发给开发者' -ForegroundColor Yellow }
+
