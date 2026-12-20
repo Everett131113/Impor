@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impor 内建全量清单 · 243 个内建名 + 9 个别名</title>
+<title>Impor 内建全量清单 · 243 个内建名 + 56 个方法</title>
 <style>
   :root{--bg:#080b11;--panel:#0d121b;--panel-2:#111826;--line:#1c2532;--fg:#e7edf6;--muted:#8b9ab1;--accent:#59d2c0;--accent-2:#f0b46a;--err:#ff6b6b}
   *{box-sizing:border-box}
@@ -44,7 +44,7 @@
 <body>
 <header>
   <div class="brand"><span class="dot"></span>Impor</div>
-  <span class="tag">内建清单 · 243 + 9</span>
+  <span class="tag">内建 243 · 方法 56</span>
   <div class="sp"></div>
   <a href="./bench.html">基准</a>
   <a href="./playground/audit.html">AI 审计</a>
@@ -52,8 +52,8 @@
   <a href="./">官网</a>
 </header>
 <main>
-  <h1>内建全量清单：243 个内建名，一个搜索框</h1>
-  <p class="sub">这一页存在的唯一原因：Impor 的能力大多在，但没人知道它们叫什么。主表 128 个、扩展包 115 个、别名 9 个——下面全部列出，按"我要做什么"分组。表里带 <span class="b core">主</span> 的是主表，带 <span class="b pack">包</span> 的在扩展包里（同样是内建，直接调用，不用 import）。</p>
+  <h1>内建全量清单：243 个内建名 + 56 个方法</h1>
+  <p class="sub">这一页存在的唯一原因：Impor 的能力大多在，但没人知道它们叫什么。主表 128 个、扩展包 115 个、别名 9 个、方法 56 个——下面全部列出，按"我要做什么"分组。表里带 <span class="b core">主</span> 的是主表，带 <span class="b pack">包</span> 的在扩展包里（同样是内建，直接调用，不用 import）。</p>
 
   <div class="search">
     <input id="q" placeholder="搜名字或用途，例如 sort / 时间 / 哈希">
@@ -61,7 +61,7 @@
   </div>
 
   <div class="callout">
-    <b>先看这三条，能省半小时。</b>① 字典<b>没有</b> <code>keys()</code>/<code>has()</code>，用 <code>for k in d</code> 遍历；② 拼接大量字符串别用 <code>+</code>（O(n²)），用 <code>sbadd</code>；③ 字符串里的 <code>\n</code> 是转义，Windows 路径写成 <code>C:/a/b</code> 或 <code>C:\\a\\b</code>，否则 <code>\new-chat</code> 会被吃成换行。
+    <b>先看这三条，能省半小时。</b>① 字典的键值操作是<b>方法</b>：<code>d.keys()</code>、<code>d.has("a")</code>；写成 <code>keys(d)</code> 会报名字未定义——数组和字符串同理，<code>a.append(1)</code>、<code>s.upper()</code>，都挂在值上；② 拼接大量字符串别用 <code>+</code>（O(n²)），用 <code>sbadd</code>；③ 字符串里的 <code>\n</code> 是转义，Windows 路径写成 <code>C:/a/b</code> 或 <code>C:\\a\\b</code>，否则 <code>\new-chat</code> 会被吃成换行。
   </div>
 
   <h2>1 · 输出、输入、程序控制</h2>
@@ -139,12 +139,17 @@
     <tr data-n="hash 摘要"><td class="n">hash<span class="b pack">包</span></td><td class="a">hash(s)</td><td class="d"><b>是 MD5</b>，不是稳定整数哈希：<code>hash("abc")</code> → <code>90015098…f72</code></td></tr>
   </tbody></table>
 
-  <h2>5 · 字典</h2>
-  <div class="box">
-    <p style="margin:0 0 8px">建：<code>var d = {"a": 1}</code>；读：<code>d["a"]</code>；写：<code>set d[k] = v</code>；判断键在不在：<code>k in d</code>；遍历：<code>for k in d</code>（键<b>保序</b>）。</p>
-    <p style="margin:0"><b style="color:#e7edf6">没有</b> <code>keys()</code> / <code>values()</code> / <code>items()</code> / <code>has()</code>。这是已知缺口，issue 已开（impor-core #3）。目前要拿键列表只能 <code>var ks = []; for k in d; ks = ks + [k]</code>。</p>
+  <h2>5 · 字典、数组、字符串：方法（最常用）</h2>
+  <p class="sub" style="margin-bottom:10px">这一节是上一轮实测里最容易踩空的地方：键值操作、数组增删、字符串处理<b>不是函数，是方法</b>，挂在值后面点出来。写成 <code>keys(d)</code> 会得到「名字未定义：keys」。</p>
+  <table><thead><tr><th>对象</th><th>方法</th><th>实测</th></tr></thead><tbody>
+    <tr data-n="字典 keys values items has"><td class="n">字典</td><td class="a">d.keys() / d.values() / d.items() / d.has(k) / d.len() / d.get(k) / d.set(k,v) / d.remove(k) / d.clear()</td><td class="d"><code>{"b":2,"a":1,"c":3}.keys()</code> → <code>['b','a','c']</code>（<b>插入序</b>）；<code>items()</code> → <code>[['b',2],['a',1],['c',3]]</code>；<code>has("a")</code> → True</td></tr>
+    <tr data-n="数组 append sort pop index contains"><td class="n">数组</td><td class="a">a.append(v) / a.sort() / a.pop() / a.index(v) / a.contains(v) / a.first() / a.last() / a.len() / a.sum() / a.reverse() / a.insert(i,v) / a.remove(v) / a.get(i) / a.set(i,v) / a.slice(a,b) / a.extend(l) / a.copy() / a.clear() / a.count(v)</td><td class="d"><code>a.append(9)</code> 原地改；<code>a.sort()</code> 原地排并**返回**排好的数组；<code>contains(3)</code> → True；<code>index(2)</code> → 下标；<code>sum()</code> 求和</td></tr>
+    <tr data-n="字符串 upper lower strip split join replace find"><td class="n">字符串</td><td class="a">s.upper() / s.lower() / s.strip() / s.lstrip() / s.rstrip() / s.split(sep) / s.join(list) / s.replace(a,b) / s.find(t) / s.rfind(t) / s.count(t) / s.startswith(t) / s.endswith(t) / s.contains(t) / s.repeat(n) / s.zfill(n) / s.center(n) / s.ljust(n) / s.rjust(n) / s.slice(a,b) / s.capitalize() / s.isalpha() / s.isdigit() / s.isalnum() / s.isspace() / s.get(i) / s.cp_at(i)</td><td class="d"><code>"7".zfill(3)</code> → <code>007</code>；<code>"-".join(["x","y"])</code> → <code>x-y</code>；<code>"a,b,c".split(",")</code> → <code>['a','b','c']</code>；<code>s.slice(1,3)</code> 左闭右开；<code>cp_at(i)</code> 取码位</td></tr>
+  </tbody></table>
+  <div class="box" style="margin-top:12px">
+    <p style="margin:0 0 6px"><b style="color:#e7edf6">勘误，写在这里当教训：</b>上一版这一页写着「字典没有 keys()」。错了——方法一直都在（<code>imp_vm.c</code> 的 <code>M_D_KEYS</code> 分支）。我当时按函数形态 <code>keys(d)</code> 试了一次，报名字未定义，就下了结论。这也正是这一页存在的理由：<b>能力在，但入口找不到，就等于没有。</b></p>
+    <p style="margin:0">遍历仍然用 <code>for k in d</code>；判断键在不在，<code>k in d</code> 和方法 <code>d.has(k)</code> 都行。</p>
   </div>
-
   <h2>6 · 数字与数学</h2>
   <table><thead><tr><th>名字</th><th>参数</th><th>做什么</th></tr></thead><tbody>
     <tr data-n="int float 转换"><td class="n">int / float / to_num / num / to_float<span class="b core">主</span></td><td class="a">f(v)</td><td class="d">转整数 / 浮点；<code>num("42")</code> → 42，<code>to_float("1.5")</code> → 1.5</td></tr>
@@ -272,7 +277,7 @@ print(str(now_ms() - t0) + " ms")
 
   <div class="box">
     <p style="margin:0 0 6px"><b style="color:#e7edf6">这一页怎么来的：</b>主表名字从 <code>imp_vm.c</code> 的 <code>g_bi_names</code> 直接导出，扩展包从 <code>imp_bi_pack.c</code> 的 <code>g_pk_names</code> 导出，别名表同源。表里标了实测输出的条目，都是本轮真跑过的；没标实跑的名字只写了源码里的形态，等你跑出不一样的结果，那就是文档错了，按 issue 提。</p>
-    <p style="margin:0"><b style="color:#e7edf6">缺失的两个人人都会问的内建：</b><code>keys()</code> / <code>values()</code> / <code>items()</code>。issue #3。</p>
+    <p style="margin:0"><b style="color:#e7edf6">方法为什么不单列成"内建名"：</b>它们不是全局名字，<code>keys(d)</code> 永远找不到，只能 <code>d.keys()</code>。所以第 5 节单独成表——这也是最容易误判"语言缺东西"的地方。</p>
   </div>
 </main>
 <script>
