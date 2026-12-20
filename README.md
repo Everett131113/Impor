@@ -9,12 +9,12 @@ Impor（I++）是一门从零写起的编程语言：词法、语法、AST、字
 
 ## 下载
 
-Windows x64。语言版本 **5.17**，最新打包 **5.17.2**。
+Windows x64。语言版本 **5.17**，最新打包 **5.17.3**。
 
 | 形式 | 文件 | 体积 | 说明 |
 |---|---|---|---|
 | 安装程序 | `Impor-5.17.1-Setup-x64.exe` | 5.9 MB | 只装原生 CLI、自举编译器、tcc 与标准库，不需要 CPython |
-| 压缩包 | `Impor-5.17.2-Windows-x64.zip` | 2.2 MB | 解压即用、无需安装 |
+| 压缩包 | `Impor-5.17.3-Windows-x64.zip` | 2.8 MB | 解压即用、无需安装；编译器带作者署名 |
 | macOS / Linux | 从源码构建 | — | 见下方「源码在哪」 |
 
 两个文件都通过 [Releases](https://github.com/Everett131113/Impor/releases) 分发，同目录附 `.sha256`，下载后可自行校验。
