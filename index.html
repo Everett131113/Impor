@@ -6,7 +6,7 @@
 <title>Impor（I++） · 从零写起的语言</title>
 <meta name="description" content="Impor（I++）是一门从词法分析到后端全部自研的编程语言：55 个保留字，编译只需毫秒，产出自包含的 exe、C ABI 动态库与 WebAssembly。">
 <meta property="og:title" content="Impor（I++） · 从零写起的语言">
-<meta property="og:description" content="Impor（I++）官方站点：语言文档、生态、下载与 30 天上手计划。">
+<meta property="og:description" content="Impor（I++）官方站点：语言文档、生态、下载与找茬计划。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://everett131113.github.io/Impor/">
 <meta property="og:image" content="https://everett131113.github.io/Impor/og.jpg">
@@ -470,7 +470,7 @@ body.menu-open .menu-btn .i-close{display:block;}
 .form-msg{font-size:12.5px;color:var(--muted-2);}
 .form-msg.err{color:#e09a9a;}
 .form-msg.ok{color:var(--ok);}
-/* 登记凭证 */
+/* Issue 模板 */
 .ticket{border:1px dashed rgba(123,108,246,.42);border-radius:12px;padding:22px 24px 20px;background:rgba(123,108,246,.055);}
 .ticket-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
 .ticket-id{font-family:var(--mono);font-size:15px;color:var(--accent-2);letter-spacing:.04em;}
@@ -744,7 +744,7 @@ body.menu-open{overflow:hidden;}
       <a href="#/docs" data-nav="docs"><span>文档</span></a>
       <a href="#/run" data-nav="run"><span>试用</span></a>
       <a href="#/eco" data-nav="eco"><span>生态</span></a>
-      <a href="#/event" data-nav="event"><span>上手月</span></a>
+      <a href="#/event" data-nav="event"><span>找茬计划</span></a>
       <a href="#/download" data-nav="download"><span>下载</span></a>
       <a href="#/faq" data-nav="faq"><span>答疑</span></a>
       <a href="authorship/"><span>作者</span></a>
@@ -1239,9 +1239,9 @@ print("sum =", add(42, 8))</pre>
   <div class="wrap">
     <div class="event-hero">
       <div class="anim" style="--d:60ms">
-        <h1 class="event-title"><span>30 天</span><span class="grad">第一个工具</span></h1>
-        <p class="event-sub">用 Impor 写一个自己每天真的会用的小工具。不需要会编程，也不需要装 Python —— 浏览器里就能跑第一行。</p>
-        <div class="meta"><span>12.20 开启 · 30 天 · 线上 · 免费</span></div>
+        <h1 class="event-title"><span>Impor</span><span class="grad">找茬计划</span></h1>
+        <p class="event-sub">跑一段代码，撞到任何不对的地方就提个 Issue。报错看不懂、文档对不上、结果离谱，都算。</p>
+        <div class="meta"><span>12.20 开启 · 首期到 03.31 · 线上 · 免费</span></div>
         <div class="countdown">
           <span class="cd-cell"><b class="cd-num" id="cdD">00</b><span class="cd-label">天</span></span>
           <span class="cd-cell"><b class="cd-num" id="cdH">00</b><span class="cd-label">时</span></span>
@@ -1249,13 +1249,13 @@ print("sum =", add(42, 8))</pre>
           <span class="cd-cell"><b class="cd-num" id="cdS">00</b><span class="cd-label">秒</span></span>
         </div>
         <div class="event-actions">
-          <a class="btn btn-primary" href="#/run"><span>从 hello 开始</span></a>
-          <a class="btn btn-ghost" href="#eventRules"><span>看三步怎么做</span></a>
+          <a class="btn btn-primary" href="#/run"><span>去跑一段</span></a>
+          <a class="btn btn-ghost" href="#eventRules"><span>三步怎么写</span></a>
         </div>
         <dl class="kv">
-          <div><dt>今天</dt><dd><span>跑通 hello</span></dd></div>
-          <div><dt>第 1 周</dt><dd><span>改成自己的</span></dd></div>
-          <div><dt>01.19</dt><dd><span>收尾发布</span></dd></div>
+          <div><dt>5 分钟</dt><dd><span>跑一段示例</span></dd></div>
+          <div><dt>1 个 Issue</dt><dd><span>说清哪里不对</span></dd></div>
+          <div><dt>03.31</dt><dd><span>首期收尾</span></dd></div>
         </dl>
       </div>
 
@@ -1307,43 +1307,43 @@ print("sum =", add(42, 8))</pre>
 
     <div class="info-bar anim" style="--d:240ms">
       <div class="info-col">
-        <h4><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-6 3 3 4-6"/></svg><span>命令行工具</span></h4>
-        <p><span>批量改名、统计行数、格式转换 —— 每天要敲一遍的那些。</span></p>
+        <h4><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-6 3 3 4-6"/></svg><span>报错看不懂</span></h4>
+        <p><span>没指出哪一行，或者说的位置和实际错的地方对不上。</span></p>
       </div>
       <div class="info-col">
-        <h4><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4l8-8z"/></svg><span>文本与数据</span></h4>
-        <p><span>读一个文件、切分、算一算、出一张表。</span></p>
+        <h4><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4l8-8z"/></svg><span>文档对不上</span></h4>
+        <p><span>示例跑不通、参数跟文档写的不一样、缺一段说明。</span></p>
       </div>
       <div class="info-col">
-        <h4><svg viewBox="0 0 24 24"><path d="M8 7l-4 5 4 5"/><path d="M16 7l4 5-4 5"/></svg><span>小游戏</span></h4>
-        <p><span>猜数字、文字冒险、井字棋 —— 最小的那种。</span></p>
+        <h4><svg viewBox="0 0 24 24"><path d="M8 7l-4 5 4 5"/><path d="M16 7l4 5-4 5"/></svg><span>结果离谱</span></h4>
+        <p><span>算错了、崩了、卡住不动、输出多一行或少一行。</span></p>
       </div>
       <div class="info-col">
-        <h4><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 12h3M9.5 10.5v3"/><circle cx="16" cy="13" r="1.2"/></svg><span>还没想好</span></h4>
-        <p><span>那就先跑通 hello，想法一般会自己冒出来。</span></p>
+        <h4><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 12h3M9.5 10.5v3"/><circle cx="16" cy="13" r="1.2"/></svg><span>缺什么也算</span></h4>
+        <p><span>常见写法没有对应功能，或者有个坑没人提前告诉你。</span></p>
       </div>
     </div>
 
     <div id="eventRules">
       <div class="section-head anim" style="--d:120ms;margin-top:46px">
         <p class="section-kicker"><span>How it works</span></p>
-        <h2 class="section-title">三步走完</h2>
+        <h2 class="section-title">三步提一个</h2>
       </div>
       <div class="rules">
         <div class="rule anim" style="--d:200ms">
           <p class="step"><span>01</span></p>
-          <h4>跑通</h4>
-          <p>今天，五分钟。打开试用页跑一段，或下载 5.17.3 解压后编译第一个程序。</p>
+          <h4>跑</h4>
+          <p>五分钟。打开试用页跑一段，或下载 5.17.3 解压编译一个程序。</p>
         </div>
         <div class="rule anim" style="--d:260ms">
           <p class="step"><span>02</span></p>
-          <h4>改一行</h4>
-          <p>第 1 周。把示例里的数字和文字换成你自己的，跑出不一样的结果。</p>
+          <h4>提</h4>
+          <p>一个 Issue 说三件事：我做了什么、我期待什么、实际是什么。附版本和一行复现。</p>
         </div>
         <div class="rule anim" style="--d:320ms">
           <p class="step"><span>03</span></p>
-          <h4>发布</h4>
-          <p>第 2–4 周。推到 GitHub，在 Issues 里贴个链接，我会看并回复。</p>
+          <h4>挂名</h4>
+          <p>我修完，在 Issue 和这页上记你的 GitHub 名。修不动的也照样回。</p>
         </div>
       </div>
     </div>
@@ -1362,8 +1362,8 @@ print("sum =", add(42, 8))</pre>
     </div>
 
     <div class="signup anim" id="signup" style="--d:160ms">
-      <h3>登记</h3>
-      <p>填一下你打算做的小工具，会生成一张凭证；点按钮打开填好的 Issue，提交即完成登记。</p>
+      <h3>提 Issue</h3>
+      <p>填一下遇到的现象，会生成一段填好的模板；点按钮直接开到 GitHub 提交。</p>
       <form id="signupForm" novalidate>
         <div class="form-grid">
           <div class="field">
@@ -1372,29 +1372,29 @@ print("sum =", add(42, 8))</pre>
           </div>
           <div class="field">
             <label for="fGh"><span>GitHub 用户名</span></label>
-            <input id="fGh" type="text" placeholder="用于联系与收录作品" autocomplete="off">
+            <input id="fGh" type="text" placeholder="方便我在 Issue 里 @ 你" autocomplete="off">
           </div>
           <div class="field">
             <label for="fMail"><span>邮箱（选填）</span></label>
             <input id="fMail" type="email" placeholder="方便我联系你（选填）" autocomplete="off">
           </div>
           <div class="field">
-            <label for="fTrack"><span>方向</span></label>
+            <label for="fTrack"><span>哪一类</span></label>
             <select id="fTrack">
-              <option value="命令行工具">命令行工具</option>
-              <option value="文本与数据">文本与数据</option>
-              <option value="小游戏">小游戏</option>
-              <option value="还没想好">还没想好</option>
+              <option value="报错看不懂">报错看不懂</option>
+              <option value="文档对不上">文档对不上</option>
+              <option value="结果离谱">结果离谱</option>
+              <option value="缺什么也算">缺什么也算</option>
             </select>
           </div>
           <div class="field">
-            <label for="fTeam"><span>一起做的人</span></label>
+            <label for="fTeam"><span>复现次数</span></label>
             <input id="fTeam" type="number" min="1" max="4" value="1">
           </div>
         </div>
         <div class="form-bottom">
-          <button class="btn btn-primary" type="submit"><span>生成登记凭证</span></button>
-          <span class="form-msg" id="formMsg"><span>1–4 人，独自做就填 1</span></span>
+          <button class="btn btn-primary" type="submit"><span>生成 Issue 模板</span></button>
+          <span class="form-msg" id="formMsg"><span>复现 1–4 次，超过填 4</span></span>
         </div>
       </form>
 
@@ -1407,18 +1407,18 @@ print("sum =", add(42, 8))</pre>
           <div class="ticket-grid">
             <div class="ticket-row"><span class="tk-k"><span>称呼</span></span><span id="tkName"><span>—</span></span></div>
             <div class="ticket-row"><span class="tk-k"><span>GitHub</span></span><span id="tkGh"><span>—</span></span></div>
-            <div class="ticket-row"><span class="tk-k"><span>方向</span></span><span id="tkTrack"><span>—</span></span></div>
-            <div class="ticket-row"><span class="tk-k"><span>一起做的人</span></span><span id="tkTeam"><span>—</span></span></div>
+            <div class="ticket-row"><span class="tk-k"><span>哪一类</span></span><span id="tkTrack"><span>—</span></span></div>
+            <div class="ticket-row"><span class="tk-k"><span>复现次数</span></span><span id="tkTeam"><span>—</span></span></div>
             <div class="ticket-row"><span class="tk-k"><span>邮箱</span></span><span id="tkMail"><span>—</span></span></div>
             <div class="ticket-row"><span class="tk-k"><span>生成时间</span></span><span id="tkTime"><span>—</span></span></div>
           </div>
           <div class="ticket-actions">
-            <a class="btn btn-primary" id="tkSubmit" href="#" target="_blank" rel="noopener"><span>在 GitHub 提交登记</span></a>
+            <a class="btn btn-primary" id="tkSubmit" href="#" target="_blank" rel="noopener"><span>在 GitHub 开 Issue</span></a>
             <button class="btn btn-ghost" id="tkCopy" type="button"><span>复制信息</span></button>
             <button class="btn btn-ghost" id="tkReset" type="button"><span>重新填写</span></button>
           </div>
           <p class="ticket-note">
-            <span>点击「在 GitHub 提交登记」会打开一个已填好内容的 Issue 页面，确认提交即完成登记；凭证同时保存在本机，可随时回来查看。</span>
+            <span>点击「在 GitHub 开 Issue」会打开一个填好内容的 Issue 页面，确认提交即可；模板同时保存在本机，可随时回来查看。</span>
           </p>
         </div>
       </div>
@@ -1613,7 +1613,7 @@ impor run main.imp</pre>
       </div>
       <div class="foot-col">
         <b>社区</b>
-        <a href="#/event"><span>上手月</span></a>
+        <a href="#/event"><span>找茬计划</span></a>
         <a href="#/eco"><span>生态</span></a>
         <a href="https://github.com/Everett131113/impor-lang/issues" target="_blank" rel="noopener"><span>反馈</span></a>
       </div>
@@ -2150,7 +2150,7 @@ impor run main.imp</pre>
   });
 
   /* ========== 活动倒计时 ========== */
-  var target = new Date('2027-01-19T23:59:59+08:00').getTime();
+  var target = new Date('2027-03-31T23:59:59+08:00').getTime();
   var cdD = document.getElementById('cdD'), cdH = document.getElementById('cdH');
   var cdM = document.getElementById('cdM'), cdS = document.getElementById('cdS');
   function pad(n){ return (n < 10 ? '0' : '') + n; }
@@ -2164,12 +2164,12 @@ impor run main.imp</pre>
   tick();
   setInterval(tick, 1000);
 
-  /* ========== 登记 ========== */
+  /* ========== Issue 模板 ========== */
   var form = document.getElementById('signupForm');
   var formMsg = document.getElementById('formMsg');
   var formMsgText = formMsg.querySelector('span');
   var donePanel = document.getElementById('signupDone');
-  var STORE_KEY = 'impor_signup_v1';
+  var STORE_KEY = 'impor_issue_v2';
   var ticket = null;
 
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
@@ -2184,26 +2184,26 @@ impor run main.imp</pre>
            ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
   }
   function issueUrl(t){
-    var title = '登记 · 30 天 · 第一个工具 · ' + t.name;
+    var title = '找茬 · Impor · ' + t.name;
     var body = [
-      '登记号：' + t.id,
+      '编号：' + t.id,
       '称呼：' + t.name,
       'GitHub：' + t.gh,
       '邮箱：' + (t.mail || '—'),
-      '方向：' + t.track,
-      '一起做的人：' + t.team,
+      '哪一类：' + t.track,
+      '复现次数：' + t.team,
       '生成时间：' + t.time
     ].join('\n');
     return REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
   }
   function ticketText(t){
-    return ['【30 天 · 第一个工具 · 登记凭证】',
-      '登记号：' + t.id,
+    return ['【Impor 找茬计划 · 模板】',
+      '编号：' + t.id,
       '称呼：' + t.name,
       'GitHub：' + t.gh,
       '邮箱：' + (t.mail || '—'),
-      '方向：' + t.track,
-      '一起做的人：' + t.team,
+      '哪一类：' + t.track,
+      '复现次数：' + t.team,
       '生成时间：' + t.time].join('\n');
   }
   function showTicket(t){
@@ -2213,7 +2213,7 @@ impor run main.imp</pre>
     document.getElementById('tkGh').textContent = '@' + t.gh;
     document.getElementById('tkMail').textContent = t.mail || '—';
     document.getElementById('tkTrack').textContent = t.track;
-    document.getElementById('tkTeam').textContent = t.team + ' 人';
+    document.getElementById('tkTeam').textContent = t.team + ' 次';
     document.getElementById('tkTime').textContent = t.time;
     document.getElementById('tkSubmit').setAttribute('href', issueUrl(t));
     form.hidden = true;
@@ -2236,13 +2236,13 @@ impor run main.imp</pre>
       formMsgText.textContent = '邮箱格式不对'; formMsg.classList.add('err'); return;
     }
     if(!(team >= 1 && team <= 4)){
-      formMsgText.textContent = '人数填 1–4'; formMsg.classList.add('err'); return;
+      formMsgText.textContent = '复现次数填 1–4'; formMsg.classList.add('err'); return;
     }
-    formMsgText.textContent = '1–4 人，独自做就填 1';
+    formMsgText.textContent = '复现 1–4 次，超过填 4';
     var t = { id: makeId(), name: name, gh: gh, mail: mail, track: track, team: team, time: nowStr() };
     try { localStorage.setItem(STORE_KEY, JSON.stringify(t)); } catch(err){}
     showTicket(t);
-    showToast('登记凭证已生成');
+    showToast('Issue 模板已生成');
     donePanel.scrollIntoView({behavior:'smooth', block:'center'});
   });
 
@@ -2253,7 +2253,7 @@ impor run main.imp</pre>
     donePanel.hidden = true;
     form.hidden = false;
     formMsg.className = 'form-msg';
-    formMsgText.textContent = '1–4 人，独自做就填 1';
+    formMsgText.textContent = '复现 1–4 次，超过填 4';
     try { localStorage.removeItem(STORE_KEY); } catch(err){}
     form.querySelector('#fName').focus();
   });
@@ -2278,8 +2278,8 @@ impor run main.imp</pre>
     { t:'工具链命令', d:'impor run / build / wasm / fmt / test', h:'#/docs', type:'文档' },
     { t:'生态与包', d:'core / igame / native64', h:'#/eco', type:'生态' },
     { t:'下载 v5.17.3', d:'语言 5.17 · 安装程序 5.9 MB · 压缩包 2.8 MB（编译器带作者署名）· 源码构建', h:'#/download', type:'页面' },
-    { t:'30 天 · 第一个工具', d:'12.20 开启 · 30 天 · 线上', h:'#/event', type:'活动' },
-    { t:'登记', d:'上手月登记表', h:'#/event', type:'活动' }
+    { t:'Impor 找茬计划', d:'12.20 开启 · 首期到 03.31', h:'#/event', type:'活动' },
+    { t:'提 Issue', d:'找茬模板生成', h:'#/event', type:'活动' }
   ];
   var modal = document.getElementById('searchModal');
   var input = document.getElementById('searchInput');
