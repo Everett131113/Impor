@@ -77,6 +77,7 @@ certutil -hashfile mylib.zip SHA256
 
 - 把 zip 放到 `registry/mylib/mylib.zip`
 - 在 `registry/index.json` 的 `packages` 里加一项（照现有条目的样子写，`url` 写 `mylib/mylib.zip`，`sha256` 用上一步的值）
+- 在 `registry/names.txt` 里加一行：`包名 · 一句话说明`（`impor pkg search` 就是读这个文件）
 - 提一个 Pull Request，说明这个库干什么用
 
 合并之后，任何人 `impor pkg add mylib` 就装上了。合并前你自己也可以先测：`impor pkg registry <本地目录>` 指到你自己的源上试。
