@@ -747,6 +747,7 @@ body.menu-open{overflow:hidden;}
       <a href="#/event" data-nav="event"><span>活动</span></a>
       <a href="#/download" data-nav="download"><span>下载</span></a>
       <a href="#/faq" data-nav="faq"><span>答疑</span></a>
+      <a href="authorship/"><span>作者</span></a>
     </nav>
     <div class="nav-right">
       <a class="lang-toggle" href="/en/" hreflang="en" title="English">EN</a>
@@ -1080,7 +1081,6 @@ print("sum =", add(42, 8))</pre>
       <p class="section-kicker"><span>Playground</span></p>
       <h1 class="page-title">在这里直接跑</h1>
       <p class="page-sub">下面三段程序都是真实的编译产物：编译器把它们从 .impor 编译成 WebAssembly，点「运行」由浏览器自己的 WebAssembly 引擎执行，输出是它真的打印出来的。</p>
-      <p class="page-sub">想自己写？<a href="./playground/live.html" style="color:var(--accent,#7aa2f7)">打开在线编辑器</a>——左边写 Impor，右边直接出结果，不用装任何东西。</p>
     </div>
 
     <div class="run-bar anim" style="--d:120ms" id="runTabs">
@@ -1432,13 +1432,13 @@ print("sum =", add(42, 8))</pre>
     <div class="dl-head anim" style="--d:60ms">
       <p class="section-kicker"><span>Download</span></p>
       <h1 class="page-title">下载 Impor（I++）</h1>
-      <p class="page-sub">Windows x64：安装程序一键装好，或下载压缩包解压即用。当前版本 <span id="subVer">v5.17.0</span>。</p>
+      <p class="page-sub">Windows x64：安装程序一键装好，或下载压缩包解压即用。当前版本 <span id="subVer">v5.17.1</span>。</p>
     </div>
 
     <div class="plat-grid anim" style="--d:120ms" id="platGrid">
       <button class="plat on" data-plat="setup">
         <span class="plat-os"><span>Windows 安装程序</span></span>
-        <span class="plat-arch"><span>exe · 74.8 MB · 推荐</span></span>
+        <span class="plat-arch"><span>exe · 5.9 MB · 推荐</span></span>
       </button>
       <button class="plat" data-plat="win">
         <span class="plat-os"><span>Windows 压缩包</span></span>
@@ -1463,18 +1463,16 @@ print("sum =", add(42, 8))</pre>
         <p class="card-title"><span>当前选择</span></p>
         <dl>
           <div class="spec"><dt><span>平台</span></dt><dd><span id="dlOs">Windows x64 · 安装程序</span></dd></div>
-          <div class="spec"><dt><span>文件名</span></dt><dd><span id="dlFile">Impor-5.17.0-Setup-x64.exe</span></dd></div>
-          <div class="spec"><dt><span>体积</span></dt><dd><span id="dlSize">74.8 MB</span></dd></div>
+          <div class="spec"><dt><span>文件名</span></dt><dd><span id="dlFile">Impor-5.17.1-Setup-x64.exe</span></dd></div>
+          <div class="spec"><dt><span>体积</span></dt><dd><span id="dlSize">5.9 MB</span></dd></div>
           <div class="spec"><dt><span>发布时间</span></dt><dd><span id="dlArch">2026-12-15</span></dd></div>
           <div class="spec"><dt><span>校验</span></dt><dd><span id="dlSha" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px">1A1A…FDBDFC</span> <button class="mini" id="dlShaCopy" data-copy-text="1A1A87BC05AF0F87475388CA5CDCA1194BC67BA3789CF04A4543DDEF47FDBDFC"><span>复制</span></button></dd></div>
           <div class="spec"><dt><span>运行时依赖</span></dt><dd><span>无</span></dd></div>
           <div class="spec"><dt><span>下载源</span></dt><dd><span>本站镜像（与 Releases 一致）</span></dd></div>
-          <div class="spec"><dt><span>许可证</span></dt><dd><span>代码 Apache-2.0 · 名称与图标为保留商标（<a href="./TRADEMARK.md">细则</a>）</span></dd></div>
         </dl>
         <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
-          <a class="btn btn-primary" id="dlBtn" href="https://impor-lang.netlify.app/downloads/Impor-5.17.0-Setup-x64.exe" download><span>下载安装程序</span></a>
+          <a class="btn btn-primary" id="dlBtn" href="https://impor-lang.netlify.app/downloads/Impor-5.17.1-Setup-x64.exe" download><span>下载安装程序</span></a>
           <a class="btn btn-ghost" href="https://github.com/Everett131113/impor-lang" target="_blank" rel="noopener"><span>查看源码</span></a>
-          <a class="btn btn-ghost" href="https://github.com/Everett131113/impor-core" target="_blank" rel="noopener"><span>C 核心源码</span></a>
         </div>
         <p style="font-size:12px;color:var(--muted-2);margin-top:14px;font-weight:300">
           <span>安装程序：双击运行 → 同意许可与免责声明 → 勾选附加任务（桌面快捷方式 / PATH / .impor 关联）→ 选择安装目录（默认 D:\Impor），装完即可用。压缩包：解压即用、无需安装，两者内容完全一致。</span>
@@ -1499,8 +1497,8 @@ impor run main.imp</pre>
         <p class="card-title"><span>校验下载</span></p>
         <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0 0 12px"><span>每个文件都随包附一个同名 <code>.sha256</code>。想知道自己下完的东西有没有被改过，一行命令就能核对。</span></p>
         <div class="codeblock" style="margin-bottom:12px">
-          <div class="codeblock-bar"><span>PowerShell</span><button class="mini" data-copy-text="certutil -hashfile Impor-5.17.0-Setup-x64.exe SHA256"><span>复制</span></button></div>
-          <pre>certutil -hashfile Impor-5.17.0-Setup-x64.exe SHA256</pre>
+          <div class="codeblock-bar"><span>PowerShell</span><button class="mini" data-copy-text="certutil -hashfile Impor-5.17.1-Setup-x64.exe SHA256"><span>复制</span></button></div>
+          <pre>certutil -hashfile Impor-5.17.1-Setup-x64.exe SHA256</pre>
         </div>
         <p style="font-size:11px;color:var(--muted-2);font-weight:300;margin:0;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace"><span>安装包 SHA256<br>1A1A87BC05AF0F87475388CA5CDCA1194BC67BA3789CF04A4543DDEF47FDBDFC</span></p>
       </div>
@@ -1549,7 +1547,7 @@ impor run main.imp</pre>
           </div>
           <div>
             <b style="font-size:13px;display:block;margin-bottom:6px">怎么确认版本对不对</b>
-            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">在终端里跑 <code>impor --version</code>，输出应该是 <code>Impor (I++) 5.17.0</code>，并附带平台与 Python 版本两行。</p>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin:0">在终端里跑 <code>impor version</code>，输出应该是 <code>Impor 5.17.1 · 原生 CLI（Impor 自写，不需要 CPython）</code>，下面一行是自举编译器的版本。</p>
           </div>
           <div>
             <b style="font-size:13px;display:block;margin-bottom:6px">双击 .impor 文件会发生什么</b>
@@ -1579,7 +1577,7 @@ impor run main.imp</pre>
       <p class="page-sub">只记已经上线的改动，站点和发行版一起看。</p>
     </div>
     <div class="card anim" style="--d:120ms">
-      <div class="step-row"><b>v5.17</b><span>Windows 安装程序上线：74.8 MB，默认装到 D:\Impor，建桌面快捷方式、写 PATH、关联 .impor；下载页改为安装程序优先</span></div>
+      <div class="step-row"><b>v5.17.1</b><span>安装程序换 payload：只装原生 CLI（impor_native.exe + imporc 第 22 代 + tcc win64 + std 全套），5.9 MB，不再带 46 MB 的 Python 编辑器；<code>impor new x.imp</code> 不再变成 <code>x.imp.impor</code>，<code>impor run x</code> 可以不写后缀；安装/卸载各跑一遍验证</span></div><div class="step-row"><b>v5.17</b><span>Windows 安装程序上线：74.8 MB，默认装到 D:\Impor，建桌面快捷方式、写 PATH、关联 .impor；下载页改为安装程序优先</span></div>
       <div class="step-row"><b>站点</b><span>文档「安装」章节改写为安装器步骤；新增安装答疑、校验说明与更新日志</span></div>
       <div class="step-row" style="margin-bottom:0"><b>更早</b><span>v5.17.0 发布：Windows 压缩包 79.4 MB、VS Code 扩展 20.7 KB，两者均为零依赖</span></div>
     </div>
@@ -1609,6 +1607,7 @@ impor run main.imp</pre>
         <a href="#/docs"><span>语法参考</span></a>
         <a href="#/faq"><span>安装答疑</span></a>
         <a href="#/log"><span>更新日志</span></a>
+        <a href="authorship/"><span>作者与证据</span></a>
         <a href="https://github.com/Everett131113/impor-lang" target="_blank" rel="noopener"><span>GitHub 仓库 ↗</span></a>
         <a href="/en/" hreflang="en"><span>English</span></a>
       </div>
@@ -2102,8 +2101,8 @@ impor run main.imp</pre>
   var REPO = 'https://github.com/Everett131113/impor-lang';
   var DL_BASE = 'https://impor-lang.netlify.app/downloads/';
   var PLATFORMS = {
-    setup:      { os:'Windows x64 · 安装程序', file:'Impor-5.17.0-Setup-x64.exe', size:'74.8 MB', date:'2026-12-15', sha:'1A1A…FDBDFC', full:'1A1A87BC05AF0F87475388CA5CDCA1194BC67BA3789CF04A4543DDEF47FDBDFC', label:'下载安装程序', href:DL_BASE + 'Impor-5.17.0-Setup-x64.exe' },
-    win:        { os:'Windows x64 · 压缩包',   file:'Impor-5.17.0-Windows-x64.zip', size:'79.4 MB', date:'2026-12-05', sha:'9842…A07E4B', full:'984216875448B459468C60F8567E8DBD3DEA01152BF1D1B13004667479A07E4B', label:'下载 zip',  href:DL_BASE + 'Impor-5.17.0-Windows-x64.zip' },
+    setup:      { os:'Windows x64 · 安装程序', file:'Impor-5.17.1-Setup-x64.exe', size:'5.9 MB', date:'2026-12-19', sha:'F736…5417', full:'F736451CBE801FCB30B2521A12C076298D7D4CB16C16E087142CDA655325B417', label:'下载安装程序', href:DL_BASE + 'Impor-5.17.1-Setup-x64.exe' },
+    win:        { os:'Windows x64 · 压缩包',   file:'Impor-5.17.1-x64.zip', size:'6.6 MB', date:'2026-12-19', sha:'D574…66D7', full:'D57457A4702AD0EA0DA3EC6A8FE1C22476E7C5F4057F34514C0FB865446366D7', label:'下载 zip',  href:DL_BASE + 'Impor-5.17.1-x64.zip' },
     vsix:       { os:'VS Code 扩展',   file:'vscode-impor-5.17.0.vsix',      size:'20.7 KB', date:'2026-12-05', sha:'SHA256 随包提供', label:'下载 vsix', href:DL_BASE + 'vscode-impor-5.17.0.vsix' },
     downloader: { os:'下载器',         file:'Impor-Downloader.exe',         size:'14.5 KB', date:'2026-12-05', sha:'—',              label:'下载 exe',  href:DL_BASE + 'Impor-Downloader.exe' },
     src:        { os:'macOS / Linux',  file:'从源码构建：tools/build_posix.sh', size:'—',      date:'2026-12-05', sha:'—',              label:'查看源码',  href:REPO, ext:true }
@@ -2277,7 +2276,7 @@ impor run main.imp</pre>
     { t:'函数', d:'文档 · 语法', h:'#/docs', type:'文档' },
     { t:'工具链命令', d:'impor run / build / wasm / fmt / test', h:'#/docs', type:'文档' },
     { t:'生态与包', d:'core / igame / native64', h:'#/eco', type:'生态' },
-    { t:'下载 v5.17.0', d:'Windows x64 预编译 · VS Code 扩展 · 源码构建', h:'#/download', type:'页面' },
+    { t:'下载 v5.17.1', d:'Windows x64 安装程序 5.9 MB · 压缩包 6.6 MB · 源码构建', h:'#/download', type:'页面' },
     { t:'首届 Impor 挑战赛', d:'12.20 开启 · 线上', h:'#/event', type:'活动' },
     { t:'报名', d:'挑战赛报名表', h:'#/event', type:'活动' }
   ];
