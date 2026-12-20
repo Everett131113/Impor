@@ -1,17 +1,149 @@
 {
+  "schema": 1,
+  "updated": "2026-12-20T04:40:00Z",
   "packages": {
     "strbox": {
       "0.1.0": {
-        "description": "",
-        "published": "2026-12-20T04:14:59Z",
-        "requires": [],
+        "url": "strbox/strbox.zip",
         "sha256": "4d67b71707eef75c1be2be89636878d40594e6b9abf8cba0e2854e3073f148d8",
+        "description": "字符串小工具：反转/回文/前后缀/计字符/查下标",
+        "requires": [],
         "tags": [],
-        "url": "strbox-0.1.0.zip",
+        "published": "2026-12-20T04:14:59Z",
+        "yanked": false
+      }
+    },
+    "arrx": {
+      "0.1.0": {
+        "url": "arrx/arrx.zip",
+        "sha256": "e6f7d86cde9bdc50a1240f6ca6d9a41463e0a39f8cd8f1e4cd0cc435357de7f2",
+        "description": "数组小工具：分块/拍平/去重/去空/首尾取值",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "csvx": {
+      "0.1.0": {
+        "url": "csvx/csvx.zip",
+        "sha256": "7daf8e40244ef7fa6902ed74f8a521f1b8732585d7eaaa0d1cdd771506212464",
+        "description": "CSV 字面处理：解析行/生成行/取表头",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "datex": {
+      "0.1.0": {
+        "url": "datex/datex.zip",
+        "sha256": "c2d8dda7ed4358552db2950f742a04d545e1af9efb6b1337f1e9a47c382820ec",
+        "description": "日期计算：闰年/月天数/年内第几天/两日相隔/ISO 串",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "hashx": {
+      "0.1.0": {
+        "url": "hashx/hashx.zip",
+        "sha256": "3b8592ac5a810ba1ed1eb00dc6b34c8eaac50108e5c1ebcc5ff8ae0e6b8500fb",
+        "description": "哈希：FNV-1a 32/ DJB2 / 分桶 / 十六进制",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "ini": {
+      "0.1.0": {
+        "url": "ini/ini.zip",
+        "sha256": "0aa6aa58e7f653a6729065e2a6966413094f83aa6be7deeeb7f0708486ee74d3",
+        "description": "INI 解析：分段取值与段名列表",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "jsonx": {
+      "0.1.0": {
+        "url": "jsonx/jsonx.zip",
+        "sha256": "e22f9a00567315892ecf1c3a3fc98856d0ef37d24a16ae9ed14bd4b17a4f258b",
+        "description": "JSON 轻读：取字段/列键/判存在/转文本",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "logx": {
+      "0.1.0": {
+        "url": "logx/logx.zip",
+        "sha256": "c70378419bcadb2ce4ba631aaf3af20c890203128d1336d066393f092cc811a5",
+        "description": "日志：按级别成行、追加写入、读末尾 N 行",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "mathx": {
+      "0.1.0": {
+        "url": "mathx/mathx.zip",
+        "sha256": "f57eadb4b5cff88a00894d01330623166b939029f71ff1179eb199e1dd2ac272",
+        "description": "数学：整数幂/开方/定点四舍五入/均值/中位数/标准差/百分比",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "retryx": {
+      "0.1.0": {
+        "url": "retryx/retryx.zip",
+        "sha256": "7014a2437262847c4152b370ff5ad80626edcde2a29a1c0e49f409d025e2d01f",
+        "description": "重试与容错：试调用、有限次尝试、最后错误、成功判定",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "strkit": {
+      "0.1.0": {
+        "url": "strkit/strkit.zip",
+        "sha256": "4679d432d134b3c0041160a17f8a2a7116040bedadfb9ad5b74471dd6a5b329a",
+        "description": "字符串：重复/居中/截断/词数/slug/标题化",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "urlx": {
+      "0.1.0": {
+        "url": "urlx/urlx.zip",
+        "sha256": "77198a49478766b74c9ff3613249ce8248728699eec1bb43f654cf53223bfc1b",
+        "description": "URL：解析/取查询参数/拼接/取主机名",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
+        "yanked": false
+      }
+    },
+    "uuidx": {
+      "0.1.0": {
+        "url": "uuidx/uuidx.zip",
+        "sha256": "c03a65b1f91e6954a37d58512edfafb1c9e823a916b72bb38ba7f9daa1721186",
+        "description": "随机标识：36 位 id/短 id/带前缀 id",
+        "requires": [],
+        "tags": [],
+        "published": "2026-12-20T04:40:00Z",
         "yanked": false
       }
     }
-  },
-  "schema": 1,
-  "updated": "2026-12-20T04:14:59Z"
+  }
 }
