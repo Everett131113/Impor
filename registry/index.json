@@ -3,9 +3,9 @@
     "strbox": {
       "0.1.0": {
         "description": "",
-        "published": "2026-12-20T04:11:44Z",
+        "published": "2026-12-20T04:14:59Z",
         "requires": [],
-        "sha256": "0cdeb1ed86bef0d13d00f7871ed7a86046f668b87471212a452b7f44e5eb0653",
+        "sha256": "4d67b71707eef75c1be2be89636878d40594e6b9abf8cba0e2854e3073f148d8",
         "tags": [],
         "url": "strbox-0.1.0.zip",
         "yanked": false
@@ -13,5 +13,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-20T04:11:44Z"
+  "updated": "2026-12-20T04:14:59Z"
 }
