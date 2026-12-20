@@ -1,0 +1,17 @@
+{
+  "packages": {
+    "strbox": {
+      "0.1.0": {
+        "description": "",
+        "published": "2026-12-20T04:08:42Z",
+        "requires": [],
+        "sha256": "36e2f1da9a3fb7e7bf9bc45ecdf4c900fa2262e7db02b7560b4bd115b8f50173",
+        "tags": [],
+        "url": "strbox-0.1.0.zip",
+        "yanked": false
+      }
+    }
+  },
+  "schema": 1,
+  "updated": "2026-12-20T04:08:42Z"
+}
