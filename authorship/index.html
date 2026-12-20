@@ -240,18 +240,24 @@ footer a:hover{color:var(--txt)}
         <span class="strength s-mid">可复核</span>
       </div>
       <p>
-        官方编译器 <b>imporc.exe</b> 的版本输出中包含作者信息。这不是 README 里的文字，是编进二进制的那一份——
+        下载 <a href="https://github.com/Everett131113/Impor/releases/tag/v5.17.3">5.17.3</a> 解压后，
+        官方编译器 <b>impor\imporc.exe</b> 的版本输出里就印着作者。这不是 README 里的文字，是编进二进制的那一份——
         换掉它就得重新编译，而重新编译后的产物与原版哈希不同。
       </p>
-      <code class="cmd">imporc.exe --version
+      <code class="cmd">impor\imporc.exe --version
 
 imporc (Impor 自举编译器) v5.17 · 子集模式
 author: Everett131113  https://github.com/Everett131113  (c) 2026</code>
+      <p>下载后可以先核对整包指纹，确认拿到的是同一份再往下看：</p>
+      <code class="cmd">certutil -hashfile Impor-5.17.3-Windows-x64.zip SHA256
+
+3e368ec7d837d32abd8ef83801e5194983df94ab016c99294d631f61a12b7857</code>
       <p>也可以直接从二进制里找字符串：</p>
-      <code class="cmd">findstr /C:"Everett131113" imporc.exe</code>
+      <code class="cmd">findstr /C:"Everett131113" impor\imporc.exe</code>
       <p>
-        注意：这一条属于<b>可复核但非第三方保管</b>的证据——字符串可以被别人编译进自己的程序。
-        它的作用是配合前三条互相印证，单独使用不作为唯一依据。
+        这一条属于<b>可复核但非第三方保管</b>的证据——字符串可以被别人编译进自己的程序，
+        所以它配合前三条互相印证，单独使用不作为唯一依据。
+        但它也是全部证据里最容易亲自验证的一条：下载、解压、敲一条命令，三十秒就能看到结果。
       </p>
     </article>
   </section>
