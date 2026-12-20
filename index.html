@@ -1348,6 +1348,38 @@ print("sum =", add(42, 8))</pre>
       </div>
     </div>
 
+    <div id="libChannel">
+      <div class="section-head anim" style="--d:140ms;margin-top:52px">
+        <p class="section-kicker"><span>Packages</span></p>
+        <h2 class="section-title">投稿你的库</h2>
+        <p class="quiz-sub">Impor 有包管理器。写好一个库，别人 impor pkg install 你的库名 就能装，import 直接用 —— 不用发邮件，不用等我上架。</p>
+      </div>
+      <div class="rules">
+        <div class="rule anim" style="--d:200ms">
+          <p class="step"><span>01</span></p>
+          <h4>写</h4>
+          <p>impor pkg init 起包，实现写进包根的「库名.impor」，每个要对外用的 def 后面跟一行 export。</p>
+        </div>
+        <div class="rule anim" style="--d:260ms">
+          <p class="step"><span>02</span></p>
+          <h4>打包</h4>
+          <p>impor pkg publish . --registry ./_out，生成 zip 与索引条目，sha256 一起算好。</p>
+        </div>
+        <div class="rule anim" style="--d:320ms">
+          <p class="step"><span>03</span></p>
+          <h4>提 PR</h4>
+          <p>zip 放进 registry/，索引条目并进 index.json；合并后别人一条 install 就能装。</p>
+        </div>
+      </div>
+      <p class="quiz-sub" style="margin-top:18px">
+        官方源：<a href="https://everett131113.github.io/Impor/registry/" target="_blank" rel="noopener" style="color:var(--accent-2)">registry/index.json</a>
+        —— 上面已经有一个包：<b>strbox</b>（字符串小工具），装完 import strbox 就能用。
+        踩过的坑都写在
+        <a href="https://github.com/Everett131113/Impor/blob/main/registry/README.md" target="_blank" rel="noopener" style="color:var(--accent-2)">registry/README.md</a>：
+        模块别放 lib/、别用 __pkg__ 当入口、发布前清掉 _build_tmp。
+      </p>
+    </div>
+
     <div class="quiz anim" id="quiz" style="--d:200ms">
       <div class="quiz-head">
         <p class="section-kicker"><span>Warm-up</span></p>
