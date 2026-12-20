@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作者身份 · Everett131113 | Impor (I++)</title>
+<meta name="description" content="Impor（I++）作者身份的可验证记录：Software Heritage 永久归档、签名提交、包仓库所有权、二进制内嵌署名。每条都可由第三方独立核验。">
+<link rel="me" href="https://github.com/Everett131113">
+<link rel="author" href="https://github.com/Everett131113">
+<meta name="author" content="Everett131113">
+<style>
+:root{
+  --bg:#0c0c10;
+  --surface:rgba(255,255,255,.035);
+  --surface-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);
+  --line-soft:rgba(255,255,255,.05);
+  --txt:#eceaf4;
+  --muted:#95939f;
+  --muted-2:#6f6d7d;
+  --accent:#7b6cf6;
+  --accent-2:#a99bf8;
+  --accent-3:#5b5bd6;
+  --ok:#7fd1b9;
+  --warn:#e0b072;
+  --radius:14px;
+  --sans:"Noto Sans SC","Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--sans);
+  line-height:1.72;-webkit-font-smoothing:antialiased;overflow-x:hidden
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(680px 380px at 12% -8%,rgba(123,108,246,.20),transparent 70%),
+    radial-gradient(560px 340px at 92% 4%,rgba(169,155,248,.12),transparent 72%);
+}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--accent),var(--accent-3));
+  font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;
+  box-shadow:0 6px 20px rgba(123,108,246,.35)
+}
+.back{font-size:13.5px;color:var(--muted);padding:7px 12px;border-radius:9px;border:1px solid transparent;transition:.18s}
+.back:hover{color:var(--txt);border-color:var(--line);background:var(--surface)}
+
+.hero{padding:62px 0 10px}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);
+  border:1px solid rgba(123,108,246,.32);background:rgba(123,108,246,.10);
+  padding:6px 12px;border-radius:999px
+}
+h1{
+  margin:20px 0 0;font-size:clamp(30px,5vw,46px);line-height:1.18;letter-spacing:-.02em;font-weight:800;
+  background:linear-gradient(120deg,#fff 20%,var(--accent-2) 62%,var(--accent) 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.lead{margin:18px 0 0;color:var(--muted);font-size:16px;max-width:680px}
+.lead b{color:var(--txt);font-weight:600}
+
+.verdict{
+  margin:30px 0 0;border:1px solid rgba(127,209,185,.28);background:rgba(127,209,185,.06);
+  border-radius:var(--radius);padding:20px 22px
+}
+.verdict strong{display:block;font-size:15.5px;margin-bottom:6px;color:var(--ok)}
+.verdict p{margin:0;color:var(--muted);font-size:14px}
+.verdict code{font-family:var(--mono);font-size:12.5px;color:var(--accent-2)}
+
+.sec{padding:46px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-head h2{margin:0;font-size:19px;letter-spacing:.01em}
+.sec-head span{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase}
+
+.ev{
+  border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:14px;transition:.2s
+}
+.ev:hover{border-color:rgba(123,108,246,.32);background:var(--surface-2)}
+.ev-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.num{
+  font-family:var(--mono);font-size:12px;color:var(--accent-2);
+  border:1px solid rgba(123,108,246,.28);background:rgba(123,108,246,.08);
+  padding:2px 8px;border-radius:6px;flex:none
+}
+.ev h3{margin:0;font-size:16.5px;font-weight:700}
+.strength{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  padding:2px 8px;border-radius:6px;margin-left:auto
+}
+.s-high{color:var(--ok);border:1px solid rgba(127,209,185,.3);background:rgba(127,209,185,.08)}
+.s-mid{color:var(--warn);border:1px solid rgba(224,176,114,.3);background:rgba(224,176,114,.08)}
+.ev p{margin:12px 0 0;color:var(--muted);font-size:14px}
+.ev p:first-of-type{margin-top:10px}
+.ev b{color:var(--txt);font-weight:600}
+.mono{
+  font-family:var(--mono);font-size:12.5px;color:var(--accent-2);
+  background:rgba(123,108,246,.07);border:1px solid rgba(123,108,246,.16);
+  border-radius:7px;padding:2px 7px;word-break:break-all;display:inline-block;margin-top:4px
+}
+.cmd{
+  display:block;font-family:var(--mono);font-size:12.5px;color:#cfd6e4;
+  background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;
+  padding:10px 13px;margin-top:10px;overflow-x:auto;white-space:pre
+}
+.ev a.link{color:var(--accent-2);border-bottom:1px solid rgba(169,155,248,.25)}
+.ev a.link:hover{color:#fff;border-color:#fff}
+
+.tl{margin-top:8px;border-left:1px solid var(--line);padding-left:22px}
+.tl-item{position:relative;padding:0 0 20px}
+.tl-item::before{
+  content:"";position:absolute;left:-27px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 3px rgba(123,108,246,.16)
+}
+.tl-item:last-child{padding-bottom:0}
+.tl-date{font-family:var(--mono);font-size:11.5px;color:var(--muted-2);letter-spacing:.04em}
+.tl-txt{font-size:14.5px;margin-top:2px}
+.tl-txt span{color:var(--muted)}
+
+.rule{
+  margin-top:44px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(140deg,rgba(123,108,246,.09),rgba(255,255,255,.02));
+  padding:24px 26px
+}
+.rule h3{margin:0 0 10px;font-size:16px}
+.rule p{margin:0;color:var(--muted);font-size:14px}
+.rule p+p{margin-top:10px}
+.rule b{color:var(--txt)}
+
+footer{
+  margin-top:48px;padding:22px 0 46px;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted-2)
+}
+footer a:hover{color:var(--txt)}
+
+@media (max-width:700px){
+  .hero{padding:44px 0 6px}
+  header{flex-direction:column;align-items:flex-start;gap:12px}
+  .strength{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="brand" href="../"><div class="logo">I++</div><span>Everett131113</span></a>
+    <a class="back" href="../">← 返回主页</a>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">Authorship · 作者身份</div>
+    <h1>谁是 Impor 的作者，<br>这件事可以被核验。</h1>
+    <p class="lead">
+      <b>Impor（I++）</b>由 <b>Everett131113</b> 创建并持续维护。下面列出的每一条记录，都由我以外的服务器保存，
+      任何人都能独立复核——不需要相信这段话，只需要点开链接或跑一行命令。
+    </p>
+
+    <div class="verdict">
+      <strong>结论</strong>
+      <p>
+        Impor（I++）首次公开于 <code>2026-11-15</code>。任何声称是该项目作者的个人或组织，
+        若能出示早于该日期、且在第三方平台上可验证的提交或发布记录，请公开指出；否则其声称不予采信。
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>四类证据</h2><span>Evidence</span></div>
+
+    <article class="ev">
+      <div class="ev-top">
+        <span class="num">01</span>
+        <h3>Software Heritage 永久归档</h3>
+        <span class="strength s-high">不可伪造</span>
+      </div>
+      <p>
+        Software Heritage 是受联合国教科文组织支持的源代码存档机构。它在 <b>2026-12-20</b> 抓取并永久保存了本项目的完整快照，
+        归档时间由该机构记录，我无法修改或撤回。
+      </p>
+      <p>项目主页仓库快照标识符：</p>
+      <span class="mono">swh:1:snp:16dd2aaf6999594a15e0c56b72315c727c625fa5</span>
+      <p>全量源码树快照标识符：</p>
+      <span class="mono">swh:1:snp:69b93075896a53d9bf1afc74863f9bd8a5f81735</span>
+      <p>
+        自行核验：<a class="link" href="https://archive.softwareheritage.org/swh:1:snp:16dd2aaf6999594a15e0c56b72315c727c625fa5" target="_blank" rel="noopener">在 Software Heritage 打开该快照 ↗</a>
+      </p>
+    </article>
+
+    <article class="ev">
+      <div class="ev-top">
+        <span class="num">02</span>
+        <h3>Git 提交的密码学签名</h3>
+        <span class="strength s-high">不可伪造</span>
+      </div>
+      <p>
+        仓库中的提交使用 ED25519 密钥签名，GitHub 显示 <b>Verified</b> 徽章。签名私钥仅存在于作者本机，
+        伪造提交需要拿到私钥；公钥公开在仓库的 <span class="mono">.github/signing-key.pub</span>，可离线比对。
+      </p>
+      <p>公钥指纹：</p>
+      <span class="mono">SHA256:qODYjAJP2MeLN+bKw+nlanZdJ6VUV9s1NeYTOk8/99c</span>
+      <p>示例提交（GitHub 已标记为 Verified）：</p>
+      <p><a class="link" href="https://github.com/Everett131113/impor-source/commit/c8829e7d06eded2e64e1f3c84d9aa8f38a3f00cf" target="_blank" rel="noopener">c8829e7 ↗</a></p>
+      <p>自行核验（需要 GitHub CLI，任意机器均可运行）：</p>
+      <code class="cmd">gh api /repos/Everett131113/impor-source/commits/c8829e7 --jq .commit.verification</code>
+    </article>
+
+    <article class="ev">
+      <div class="ev-top">
+        <span class="num">03</span>
+        <h3>包仓库的所有权与首发时间</h3>
+        <span class="strength s-high">不可伪造</span>
+      </div>
+      <p>
+        包名只能由账号持有人发布，上传时间由仓库服务器记录。PyPI 上的 <b>impor-lang</b> 归属于账号
+        <b>Everett131113</b>，首次上传时间为 <b>2026-12-20 02:04 UTC</b>；同账号下还有 <b>impor-mcp</b>（2026-12-14 首发）。
+        这些时间戳无法回溯修改。
+      </p>
+      <p>自行核验：</p>
+      <code class="cmd">curl -s https://pypi.org/pypi/impor-lang/json | python -c "import sys,json; d=json.load(sys.stdin); print(d['info']['author_email']); print([f['upload_time_iso_8601'] for f in d['releases']['5.17']])"</code>
+      <p>
+        或直接查看页面：<a class="link" href="https://pypi.org/project/impor-lang/" target="_blank" rel="noopener">pypi.org/project/impor-lang ↗</a>
+      </p>
+    </article>
+
+    <article class="ev">
+      <div class="ev-top">
+        <span class="num">04</span>
+        <h3>编译产物里印着的署名</h3>
+        <span class="strength s-mid">可复核</span>
+      </div>
+      <p>
+        官方编译器 <b>imporc.exe</b> 的版本输出中包含作者信息。这不是 README 里的文字，是编进二进制的那一份——
+        换掉它就得重新编译，而重新编译后的产物与原版哈希不同。
+      </p>
+      <code class="cmd">imporc.exe --version
+
+imporc (Impor 自举编译器) v5.17 · 子集模式
+author: Everett131113  https://github.com/Everett131113  (c) 2026</code>
+      <p>也可以直接从二进制里找字符串：</p>
+      <code class="cmd">findstr /C:"Everett131113" imporc.exe</code>
+      <p>
+        注意：这一条属于<b>可复核但非第三方保管</b>的证据——字符串可以被别人编译进自己的程序。
+        它的作用是配合前三条互相印证，单独使用不作为唯一依据。
+      </p>
+    </article>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>时间线</h2><span>Timeline</span></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">2026-11-15 08:42 UTC</div>
+        <div class="tl-txt">项目主页仓库 <b>Everett131113/Impor</b> 在 GitHub 创建 <span>— 此时间由 GitHub 记录</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-11-18</div>
+        <div class="tl-txt">源码仓库 <b>Everett131113/impor-lang</b> 创建并公开</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-14 04:51 UTC</div>
+        <div class="tl-txt"><b>impor-mcp</b> 首次发布到 PyPI</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-19</div>
+        <div class="tl-txt">许可统一为 <b>Apache-2.0</b>，名称与图标依 <b>TRADEMARK.md</b> 保留</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-20 02:04 UTC</div>
+        <div class="tl-txt"><b>impor-lang</b> 发布到 PyPI</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2026-12-20</div>
+        <div class="tl-txt">两个仓库被 <b>Software Heritage</b> 永久归档，状态 full</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>官方地址</h2><span>Official</span></div>
+    <article class="ev">
+      <p>
+        只有下列地址代表本项目。其他任何使用「Impor」名称的仓库、网站或软件，均与作者无关。
+      </p>
+      <div style="margin-top:14px;display:grid;gap:10px;font-size:14px;color:var(--muted)">
+        <div>作者主页 · <a class="link" href="https://everett131113.github.io" target="_blank" rel="noopener">everett131113.github.io</a></div>
+        <div>Impor 项目官网 · <a class="link" href="https://everett131113.github.io/Impor/" target="_blank" rel="noopener">everett131113.github.io/Impor/</a></div>
+        <div>Impor 社区与示例 · <a class="link" href="https://everett131113.github.io/impor-site/" target="_blank" rel="noopener">everett131113.github.io/impor-site/</a></div>
+        <div>GitHub · <a class="link" href="https://github.com/Everett131113" target="_blank" rel="noopener">github.com/Everett131113</a></div>
+        <div>源码主仓库 · <a class="link" href="https://github.com/Everett131113/impor-lang" target="_blank" rel="noopener">Everett131113/impor-lang</a></div>
+        <div>全量源码树 · <a class="link" href="https://github.com/Everett131113/impor-source" target="_blank" rel="noopener">Everett131113/impor-source</a></div>
+        <div>项目主页仓库 · <a class="link" href="https://github.com/Everett131113/Impor" target="_blank" rel="noopener">Everett131113/Impor</a></div>
+        <div>PyPI · <a class="link" href="https://pypi.org/project/impor-lang/" target="_blank" rel="noopener">impor-lang</a> · <a class="link" href="https://pypi.org/project/impor-mcp/" target="_blank" rel="noopener">impor-mcp</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="rule">
+    <h3>关于「有人后来也叫 Impor」</h3>
+    <p>
+      如果是别人 fork 本项目的代码：代码依 <b>Apache-2.0</b> 授权，允许修改与再分发，但<b>「Impor」「I++」这两个名称与项目图标不在授权范围内</b>。
+      fork 之后需要改名、换图标，并说明「非官方」。
+    </p>
+    <p>
+      如果是别人从零写的同名软件：那属于另一件作品，作者无权也不应干涉。区分方法只有一个——看谁更早、且记录可被第三方验证。
+      本项目的第一条公开记录是 <b>2026-11-15</b>。
+    </p>
+  </section>
+
+  <footer>
+    <div>© <span id="yr">2026</span> Everett131113 · 最近核验：2026-12-20</div>
+    <div><a href="../">主页</a> · <a href="https://github.com/Everett131113" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/Everett131113/Impor/blob/main/TRADEMARK.md" target="_blank" rel="noopener">商标规则</a></div>
+  </footer>
+
+</div>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
