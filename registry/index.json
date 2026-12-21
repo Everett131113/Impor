@@ -17,7 +17,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "e6f7d86cde9bdc50a1240f6ca6d9a41463e0a39f8cd8f1e4cd0cc435357de7f2",
-        "tags": [],
+        "tags": ["array", "list", "collect"],
         "url": "arrx/arrx.zip",
         "yanked": false
       }
@@ -28,7 +28,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "7daf8e40244ef7fa6902ed74f8a521f1b8732585d7eaaa0d1cdd771506212464",
-        "tags": [],
+        "tags": ["csv", "data", "table"],
         "url": "csvx/csvx.zip",
         "yanked": false
       }
@@ -39,7 +39,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "c2d8dda7ed4358552db2950f742a04d545e1af9efb6b1337f1e9a47c382820ec",
-        "tags": [],
+        "tags": ["date", "calendar", "time"],
         "url": "datex/datex.zip",
         "yanked": false
       }
@@ -50,7 +50,7 @@
         "published": "2026-12-20T02:02:52Z",
         "requires": [],
         "sha256": "0ccd83c608fa483cbe7d34e677a51fdf60d05f6b3774a1e84ff8e10b93eea694",
-        "tags": [],
+        "tags": ["demo", "test"],
         "url": "demo_pkg/demo_pkg-0.1.0.zip",
         "yanked": false
       }
@@ -72,7 +72,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "3b8592ac5a810ba1ed1eb00dc6b34c8eaac50108e5c1ebcc5ff8ae0e6b8500fb",
-        "tags": [],
+        "tags": ["hash", "cache", "shard"],
         "url": "hashx/hashx.zip",
         "yanked": false
       }
@@ -83,7 +83,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "0aa6aa58e7f653a6729065e2a6966413094f83aa6be7deeeb7f0708486ee74d3",
-        "tags": [],
+        "tags": ["ini", "config", "parse"],
         "url": "ini/ini.zip",
         "yanked": false
       }
@@ -94,7 +94,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "e22f9a00567315892ecf1c3a3fc98856d0ef37d24a16ae9ed14bd4b17a4f258b",
-        "tags": [],
+        "tags": ["json", "data", "parse"],
         "url": "jsonx/jsonx.zip",
         "yanked": false
       }
@@ -105,7 +105,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "c70378419bcadb2ce4ba631aaf3af20c890203128d1336d066393f092cc811a5",
-        "tags": [],
+        "tags": ["log", "file", "ops"],
         "url": "logx/logx.zip",
         "yanked": false
       }
@@ -116,7 +116,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "f57eadb4b5cff88a00894d01330623166b939029f71ff1179eb199e1dd2ac272",
-        "tags": [],
+        "tags": ["math", "stats", "number"],
         "url": "mathx/mathx.zip",
         "yanked": false
       }
@@ -127,7 +127,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "7014a2437262847c4152b370ff5ad80626edcde2a29a1c0e49f409d025e2d01f",
-        "tags": [],
+        "tags": ["retry", "error", "resilience"],
         "url": "retryx/retryx.zip",
         "yanked": false
       }
@@ -149,7 +149,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "4679d432d134b3c0041160a17f8a2a7116040bedadfb9ad5b74471dd6a5b329a",
-        "tags": [],
+        "tags": ["string", "text", "format"],
         "url": "strkit/strkit.zip",
         "yanked": false
       }
@@ -160,7 +160,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "77198a49478766b74c9ff3613249ce8248728699eec1bb43f654cf53223bfc1b",
-        "tags": [],
+        "tags": ["url", "http", "parse"],
         "url": "urlx/urlx.zip",
         "yanked": false
       }
@@ -171,7 +171,7 @@
         "published": "2026-12-19T20:40:00Z",
         "requires": [],
         "sha256": "c03a65b1f91e6954a37d58512edfafb1c9e823a916b72bb38ba7f9daa1721186",
-        "tags": [],
+        "tags": ["id", "uuid", "random"],
         "url": "uuidx/uuidx.zip",
         "yanked": false
       }
@@ -189,5 +189,5 @@
     }
   },
   "schema": 1,
-  "updated": "2026-12-20T10:04:36Z"
+  "updated": "2026-12-21T02:37:49Z"
 }
