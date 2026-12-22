@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://everett131113.github.io/Impor/sitemap.xml
+Sitemap: https://everett.is-a.dev/sitemap.xml
